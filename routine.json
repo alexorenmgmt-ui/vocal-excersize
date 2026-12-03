@@ -403,6 +403,43 @@
       "parent": "wk1"
     },
     {
+      "uid": "sf0",
+      "lesson": "Warm-up",
+      "label": "Can't sing softly?: intro",
+      "id": "UL4zauxqUu4",
+      "start": 0,
+      "end": 51,
+      "note": "",
+      "vtitle": "Can't Sing Softly? 2 Simple Exercises That Really Work"
+    },
+    {
+      "uid": "sf1",
+      "lesson": "Warm-up",
+      "label": "Exercise 1",
+      "id": "UL4zauxqUu4",
+      "start": 51,
+      "end": 185,
+      "note": ""
+    },
+    {
+      "uid": "sf2",
+      "lesson": "Warm-up",
+      "label": "Exercise 2",
+      "id": "UL4zauxqUu4",
+      "start": 185,
+      "end": 316,
+      "note": ""
+    },
+    {
+      "uid": "sf3",
+      "lesson": "Warm-up",
+      "label": "Bonus exercise",
+      "id": "UL4zauxqUu4",
+      "start": 316,
+      "end": null,
+      "note": ""
+    },
+    {
       "uid": "l1a",
       "lesson": "Jaw Exercises",
       "label": "Jaw position",
