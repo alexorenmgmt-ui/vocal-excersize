@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "uid": "l1a",
+      "lesson": "Jaw Exercises",
+      "label": "Jaw position",
+      "id": "9_5YxCbHvkc",
+      "start": 60,
+      "end": 210,
+      "note": ""
+    },
+    {
+      "uid": "l1b",
+      "lesson": "Jaw Exercises",
+      "label": "Jaw vowel exercise: AH, EH, EE, OH, OO",
+      "id": "9_5YxCbHvkc",
+      "start": 628,
+      "end": 666,
+      "note": ""
+    },
+    {
+      "uid": "l1c",
+      "lesson": "Jaw Exercises",
+      "label": "Jaw Z-vowel exercise",
+      "id": "9_5YxCbHvkc",
+      "start": 666,
+      "end": null,
+      "note": ""
+    },
+    {
+      "uid": "r1",
+      "lesson": "Resonance",
+      "label": "Resonance: explanation",
+      "id": "IrzrE9bxBfs",
+      "start": 0,
+      "end": 186,
+      "note": ""
+    },
+    {
+      "uid": "r2",
+      "lesson": "Resonance",
+      "label": "Resonance exercise: \"nnn\"",
+      "id": "IrzrE9bxBfs",
+      "start": 225,
+      "end": 275,
+      "note": ""
+    },
+    {
+      "uid": "r3",
+      "lesson": "Resonance",
+      "label": "Resonance exercise: \"nnn\" to AH",
+      "id": "IrzrE9bxBfs",
+      "start": 275,
+      "end": 429,
+      "note": ""
+    },
+    {
+      "uid": "r4",
+      "lesson": "Resonance",
+      "label": "Resonance exercise: sustain YAH",
+      "id": "IrzrE9bxBfs",
+      "start": 429,
+      "end": null,
+      "note": ""
+    }
+  ]
+}
