@@ -76,9 +76,10 @@ body.big .stage{position:sticky;top:16px}
 .small{min-height:40px;padding:0 12px;font-size:14px}
 .editing #editBtn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.lesson{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 2px 2px;font:800 13px Archivo,sans-serif;color:var(--mute);letter-spacing:.02em}
+.lesson{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 2px 4px;font:800 26px/1.1 Archivo,sans-serif;color:var(--ink)}
+.lesson>span:last-child{font-size:14px;color:var(--mute)}
 .lesson:first-child{margin-top:0}
-.lesson i{flex:1;height:2px;background:var(--line);border-radius:2px;position:relative;overflow:hidden}
+.lesson i{flex:1;height:3px;background:var(--line);border-radius:2px;position:relative;overflow:hidden}
 .lesson i b{position:absolute;inset:0 auto 0 0;background:var(--coral)}
 .card{display:grid;grid-template-columns:clamp(120px,38%,170px) minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px;border-radius:16px;border:1px solid var(--line);background:light-dark(#fbfdfd,#0f1a1d);transition:border-color .15s,transform .15s,background .15s}
 .card:hover{border-color:light-dark(#b9cbcc,#36525a);transform:translateY(-1px)}
