@@ -132,6 +132,8 @@ details textarea{min-height:110px;font-size:13px;margin:8px 0}
 .player{background:var(--teal);color:#eaf6f6;border-radius:18px;padding:20px;display:grid;gap:16px;align-content:start}
 .player h2{font-size:24px;color:#fff}
 .ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pht{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bpmBig{white-space:nowrap;font-variant-numeric:tabular-nums}
 .keyrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .key{font:800 clamp(30px,5vw,46px)/1 Archivo,sans-serif;color:#fff}
 .key small{font:600 16px Manrope,sans-serif;color:#a9d3d6;margin-left:8px}
@@ -179,7 +181,7 @@ body.big .player{padding:26px;gap:20px}body.big .key{font-size:clamp(40px,3.4vw,
 @media(max-width:520px){.pats,.set{grid-template-columns:minmax(0,1fr)}.tile span{font-size:12px}}
 </style>
 <section class="player" aria-labelledby="pt">
-  <div class="ph"><h2 id="pt">5-note scale</h2><span class="status" id="rep"></span></div>
+  <div class="ph"><div class="pht"><h2 id="pt">5-note scale</h2><span class="status" id="rep"></span></div><h2 class="bpmBig" aria-live="off"><span id="bpmBig">100</span> BPM</h2></div>
   <div class="keyrow"><div class="key" id="keyName" aria-live="polite">C major<small id="nextKey"></small></div>
     <div class="modes sounds" role="group" aria-label="Sound">
       <button class="ic mode" type="button" data-s="grand" aria-label="Grand piano" title="Grand piano"><svg viewBox="0 0 24 24"><path d="M3 20V9a6 6 0 0 1 12 0c0 2.2 1.6 3.2 3.4 4.2C20 14 21 15.3 21 17v3z"/><path d="M3 16.5h18M6.5 16.5V20M10 16.5V20M13.5 16.5V20M17 16.5V20"/></svg></button>
@@ -364,7 +366,7 @@ function syncRange(){const oct=Math.floor(cfg.start/12)-1;
   $('rangeTxt').textContent=`Rounds start on ${nn(cfg.start)} and climb to ${nn(cfg.top)}. ${MODE_TXT[cfg.atTop]}`}
 function setStart(m){cfg.start=Math.min(84,Math.max(36,m));if(!playing){root=cfg.start;dir=1;reps=0}else if(root>cfg.top||root<cfg.start){root=cfg.start;dir=1}
   saveCfg();syncRange();paintKey(root,null,false)}
-const bind=()=>{$('bpm').value=cfg.bpm;$('bpmVal').textContent=cfg.bpm+' BPM';$('gap').value=cfg.gap;$('vol').value=cfg.vol;$('cue').checked=cfg.cue};
+const bind=()=>{$('bpm').value=cfg.bpm;$('bpmVal').textContent=cfg.bpm+' BPM';$('bpmBig').textContent=cfg.bpm;$('gap').value=cfg.gap;$('vol').value=cfg.vol;$('cue').checked=cfg.cue};
 bind();
 
 let root=cfg.start,dir=1,ctx=null,master=null,playing=false,timer=null,nextT=0,queue=[],visQ=[],raf=null,reps=0;
@@ -445,7 +447,7 @@ document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|TEXTAREA|SE
 $('pats').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;cfg.pat=b.dataset.p;saveCfg();
   document.querySelectorAll('.pat').forEach(x=>x.setAttribute('aria-pressed',x===b));queue=[];paintKey(root,null,false)});
 const on=(id,fn)=>$(id).addEventListener('input',()=>{fn($(id));saveCfg()});
-on('bpm',el=>{cfg.bpm=+el.value;$('bpmVal').textContent=cfg.bpm+' BPM'});
+on('bpm',el=>{cfg.bpm=+el.value;$('bpmVal').textContent=cfg.bpm+' BPM';$('bpmBig').textContent=cfg.bpm});
 $('octs').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)setStart(12*(+b.dataset.o+1))});
 $('minus').addEventListener('click',()=>setStart(cfg.start-1));
 $('plus').addEventListener('click',()=>setStart(cfg.start+1));
