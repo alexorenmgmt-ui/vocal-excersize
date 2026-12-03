@@ -1428,6 +1428,121 @@
       "start": 549,
       "end": null,
       "note": ""
+    },
+    {
+      "uid": "hv0",
+      "lesson": "Head Voice",
+      "label": "Head voice: intro and explanation",
+      "id": "GGLcf7TYaGc",
+      "start": 0,
+      "end": 136,
+      "note": ""
+    },
+    {
+      "uid": "hv0a",
+      "lesson": "Head Voice",
+      "label": "Intro",
+      "id": "GGLcf7TYaGc",
+      "start": 0,
+      "end": 57,
+      "note": "",
+      "parent": "hv0"
+    },
+    {
+      "uid": "hv0b",
+      "lesson": "Head Voice",
+      "label": "Why do we need head voice?",
+      "id": "GGLcf7TYaGc",
+      "start": 57,
+      "end": 76,
+      "note": "",
+      "parent": "hv0"
+    },
+    {
+      "uid": "hv0c",
+      "lesson": "Head Voice",
+      "label": "Falsetto facts",
+      "id": "GGLcf7TYaGc",
+      "start": 76,
+      "end": 136,
+      "note": "",
+      "parent": "hv0"
+    },
+    {
+      "uid": "hv1",
+      "lesson": "Head Voice",
+      "label": "Exercise 1",
+      "id": "GGLcf7TYaGc",
+      "start": 136,
+      "end": 214,
+      "note": ""
+    },
+    {
+      "uid": "hv1a",
+      "lesson": "Head Voice",
+      "label": "Exercise 1a: find it!",
+      "id": "GGLcf7TYaGc",
+      "start": 136,
+      "end": 187,
+      "note": "",
+      "parent": "hv1"
+    },
+    {
+      "uid": "hv1b",
+      "lesson": "Head Voice",
+      "label": "Exercise 1b",
+      "id": "GGLcf7TYaGc",
+      "start": 187,
+      "end": 214,
+      "note": "",
+      "parent": "hv1"
+    },
+    {
+      "uid": "hv2",
+      "lesson": "Head Voice",
+      "label": "Exercise 2",
+      "id": "GGLcf7TYaGc",
+      "start": 214,
+      "end": 254,
+      "note": ""
+    },
+    {
+      "uid": "hv3",
+      "lesson": "Head Voice",
+      "label": "Exercise 3",
+      "id": "GGLcf7TYaGc",
+      "start": 254,
+      "end": 326,
+      "note": ""
+    },
+    {
+      "uid": "hv4",
+      "lesson": "Head Voice",
+      "label": "Exercise 4",
+      "id": "GGLcf7TYaGc",
+      "start": 326,
+      "end": null,
+      "note": ""
+    },
+    {
+      "uid": "hv4a",
+      "lesson": "Head Voice",
+      "label": "Exercise 4a",
+      "id": "GGLcf7TYaGc",
+      "start": 326,
+      "end": 458,
+      "note": "",
+      "parent": "hv4"
+    },
+    {
+      "uid": "hv4b",
+      "lesson": "Head Voice",
+      "label": "Exercise 4b",
+      "id": "GGLcf7TYaGc",
+      "start": 458,
+      "end": null,
+      "note": "",
+      "parent": "hv4"
     }
   ]
 }
