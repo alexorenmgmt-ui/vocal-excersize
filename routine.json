@@ -818,6 +818,69 @@
       "start": 849,
       "end": null,
       "note": ""
+    },
+    {
+      "uid": "b1",
+      "lesson": "Breath Support",
+      "label": "Breath support: intro and explanation (appoggio)",
+      "id": "WR2772TGrgo",
+      "start": 0,
+      "end": 366,
+      "note": ""
+    },
+    {
+      "uid": "b2",
+      "lesson": "Breath Support",
+      "label": "Analogy exercise 1",
+      "id": "WR2772TGrgo",
+      "start": 366,
+      "end": 386,
+      "note": ""
+    },
+    {
+      "uid": "b3",
+      "lesson": "Breath Support",
+      "label": "Analogy exercise 2",
+      "id": "WR2772TGrgo",
+      "start": 386,
+      "end": 422,
+      "note": ""
+    },
+    {
+      "uid": "b4",
+      "lesson": "Breath Support",
+      "label": "Analogy exercise 3",
+      "id": "WR2772TGrgo",
+      "start": 422,
+      "end": 516,
+      "note": ""
+    },
+    {
+      "uid": "b5",
+      "lesson": "Breath Support",
+      "label": "Analogy exercise 4",
+      "id": "WR2772TGrgo",
+      "start": 516,
+      "end": 529,
+      "note": ""
+    },
+    {
+      "uid": "b6",
+      "lesson": "Breath Support",
+      "label": "Analogy exercise 5",
+      "id": "WR2772TGrgo",
+      "start": 529,
+      "end": 539,
+      "note": ""
+    },
+    {
+      "uid": "b7",
+      "lesson": "Breath Support",
+      "label": "Analogy exercise 6",
+      "id": "WR2772TGrgo",
+      "start": 539,
+      "end": null,
+      "note": ""
     }
   ]
 }
