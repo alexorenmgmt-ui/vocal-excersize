@@ -567,6 +567,103 @@
       "note": ""
     },
     {
+      "uid": "tt0",
+      "lesson": "Tongue",
+      "label": "Tongue tension: intro and explanation",
+      "id": "fLE9hfU_K7E",
+      "start": 0,
+      "end": 233,
+      "note": ""
+    },
+    {
+      "uid": "tt0a",
+      "lesson": "Tongue",
+      "label": "Intro",
+      "id": "fLE9hfU_K7E",
+      "start": 0,
+      "end": 50,
+      "note": "",
+      "parent": "tt0"
+    },
+    {
+      "uid": "tt0b",
+      "lesson": "Tongue",
+      "label": "Facts about the tongue",
+      "id": "fLE9hfU_K7E",
+      "start": 50,
+      "end": 95,
+      "note": "",
+      "parent": "tt0"
+    },
+    {
+      "uid": "tt0c",
+      "lesson": "Tongue",
+      "label": "4 rules for the tongue",
+      "id": "fLE9hfU_K7E",
+      "start": 95,
+      "end": 141,
+      "note": "",
+      "parent": "tt0"
+    },
+    {
+      "uid": "tt0d",
+      "lesson": "Tongue",
+      "label": "Common causes of tongue tension",
+      "id": "fLE9hfU_K7E",
+      "start": 141,
+      "end": 233,
+      "note": "",
+      "parent": "tt0"
+    },
+    {
+      "uid": "tt1",
+      "lesson": "Tongue",
+      "label": "Exercise 1: Victoria's favorite tongue exercise",
+      "id": "fLE9hfU_K7E",
+      "start": 233,
+      "end": 355,
+      "note": ""
+    },
+    {
+      "uid": "tt1a",
+      "lesson": "Tongue",
+      "label": "1a: spoken",
+      "id": "fLE9hfU_K7E",
+      "start": 233,
+      "end": 286,
+      "note": "",
+      "parent": "tt1"
+    },
+    {
+      "uid": "tt1b",
+      "lesson": "Tongue",
+      "label": "1b: sung",
+      "id": "fLE9hfU_K7E",
+      "start": 286,
+      "end": 312,
+      "note": "",
+      "parent": "tt1"
+    },
+    {
+      "uid": "tt1c",
+      "lesson": "Tongue",
+      "label": "1c: applied to vowels",
+      "id": "fLE9hfU_K7E",
+      "start": 312,
+      "end": 355,
+      "note": "",
+      "parent": "tt1"
+    },
+    {
+      "uid": "tt2",
+      "lesson": "Tongue",
+      "label": "How to apply to your songs: Victoria's singing demos",
+      "id": "fLE9hfU_K7E",
+      "start": 355,
+      "end": null,
+      "note": ""
+    },
+    {
       "uid": "v1",
       "lesson": "Vowels",
       "label": "Vowels: explanation",
