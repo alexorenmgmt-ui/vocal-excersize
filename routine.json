@@ -2,6 +2,55 @@
   "version": 1,
   "steps": [
     {
+      "uid": "x1",
+      "lesson": "6 Biggest Mistakes",
+      "label": "6 biggest singing practice mistakes",
+      "id": "nCEN1KmKEU4",
+      "start": 0,
+      "end": null,
+      "note": ""
+    },
+    {
+      "uid": "x1a",
+      "lesson": "6 Biggest Mistakes",
+      "label": "Intro",
+      "id": "nCEN1KmKEU4",
+      "start": 0,
+      "end": 100,
+      "note": "",
+      "parent": "x1"
+    },
+    {
+      "uid": "x1b",
+      "lesson": "6 Biggest Mistakes",
+      "label": "Poor warmup",
+      "id": "nCEN1KmKEU4",
+      "start": 100,
+      "end": 250,
+      "note": "",
+      "parent": "x1"
+    },
+    {
+      "uid": "x1c",
+      "lesson": "6 Biggest Mistakes",
+      "label": "No targeted exercises",
+      "id": "nCEN1KmKEU4",
+      "start": 250,
+      "end": 457,
+      "note": "",
+      "parent": "x1"
+    },
+    {
+      "uid": "x1d",
+      "lesson": "6 Biggest Mistakes",
+      "label": "Lack of discipline",
+      "id": "nCEN1KmKEU4",
+      "start": 457,
+      "end": null,
+      "note": "",
+      "parent": "x1"
+    },
+    {
       "uid": "l1a",
       "lesson": "Jaw Exercises",
       "label": "Jaw position",
