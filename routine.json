@@ -155,6 +155,148 @@
       "note": ""
     },
     {
+      "uid": "vm1",
+      "lesson": "Vowels",
+      "label": "Vowel modification: intro and explanation",
+      "id": "omlYX0eauuw",
+      "start": 0,
+      "end": 135,
+      "note": ""
+    },
+    {
+      "uid": "vm1a",
+      "lesson": "Vowels",
+      "label": "Intro",
+      "id": "omlYX0eauuw",
+      "start": 0,
+      "end": 66,
+      "note": "",
+      "parent": "vm1"
+    },
+    {
+      "uid": "vm1b",
+      "lesson": "Vowels",
+      "label": "What is vowel modification?",
+      "id": "omlYX0eauuw",
+      "start": 66,
+      "end": 135,
+      "note": "",
+      "parent": "vm1"
+    },
+    {
+      "uid": "vm2",
+      "lesson": "Vowels",
+      "label": "Exercise 1 on the 5 vowels",
+      "id": "omlYX0eauuw",
+      "start": 135,
+      "end": 624,
+      "note": ""
+    },
+    {
+      "uid": "vm2a",
+      "lesson": "Vowels",
+      "label": "AH",
+      "id": "omlYX0eauuw",
+      "start": 135,
+      "end": 349,
+      "note": "",
+      "parent": "vm2"
+    },
+    {
+      "uid": "vm2b",
+      "lesson": "Vowels",
+      "label": "E (AY)",
+      "id": "omlYX0eauuw",
+      "start": 349,
+      "end": 371,
+      "note": "",
+      "parent": "vm2"
+    },
+    {
+      "uid": "vm2c",
+      "lesson": "Vowels",
+      "label": "EE",
+      "id": "omlYX0eauuw",
+      "start": 371,
+      "end": 473,
+      "note": "",
+      "parent": "vm2"
+    },
+    {
+      "uid": "vm2d",
+      "lesson": "Vowels",
+      "label": "O",
+      "id": "omlYX0eauuw",
+      "start": 473,
+      "end": 501,
+      "note": "",
+      "parent": "vm2"
+    },
+    {
+      "uid": "vm2e",
+      "lesson": "Vowels",
+      "label": "OO",
+      "id": "omlYX0eauuw",
+      "start": 501,
+      "end": 624,
+      "note": "",
+      "parent": "vm2"
+    },
+    {
+      "uid": "vm3",
+      "lesson": "Vowels",
+      "label": "Exercise 2",
+      "id": "omlYX0eauuw",
+      "start": 624,
+      "end": 702,
+      "note": ""
+    },
+    {
+      "uid": "vm4",
+      "lesson": "Vowels",
+      "label": "Exercise 3",
+      "id": "omlYX0eauuw",
+      "start": 702,
+      "end": 731,
+      "note": ""
+    },
+    {
+      "uid": "vm5",
+      "lesson": "Vowels",
+      "label": "Exercise 4",
+      "id": "omlYX0eauuw",
+      "start": 731,
+      "end": 762,
+      "note": ""
+    },
+    {
+      "uid": "vm6",
+      "lesson": "Vowels",
+      "label": "Exercise 5",
+      "id": "omlYX0eauuw",
+      "start": 762,
+      "end": 849,
+      "note": ""
+    },
+    {
+      "uid": "vm7",
+      "lesson": "Vowels",
+      "label": "Victoria's singing demos",
+      "id": "omlYX0eauuw",
+      "start": 849,
+      "end": 961,
+      "note": ""
+    },
+    {
+      "uid": "vm8",
+      "lesson": "Vowels",
+      "label": "Exercise 7",
+      "id": "omlYX0eauuw",
+      "start": 961,
+      "end": null,
+      "note": ""
+    },
+    {
       "uid": "s1",
       "lesson": "Strength Training",
       "label": "Strength training: explanation and intro",
