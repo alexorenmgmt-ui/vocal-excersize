@@ -297,6 +297,51 @@
       "note": ""
     },
     {
+      "uid": "vc1",
+      "lesson": "Vowels",
+      "label": "Singing vowels clearly: introduction to vowels",
+      "id": "eRN9t6yyUUc",
+      "start": 0,
+      "end": 158,
+      "note": ""
+    },
+    {
+      "uid": "vc2",
+      "lesson": "Vowels",
+      "label": "Basic vowel exercises",
+      "id": "eRN9t6yyUUc",
+      "start": 158,
+      "end": 225,
+      "note": ""
+    },
+    {
+      "uid": "vc3",
+      "lesson": "Vowels",
+      "label": "Intermediate vocal training",
+      "id": "eRN9t6yyUUc",
+      "start": 225,
+      "end": 323,
+      "note": ""
+    },
+    {
+      "uid": "vc4",
+      "lesson": "Vowels",
+      "label": "Advanced vowel drills",
+      "id": "eRN9t6yyUUc",
+      "start": 323,
+      "end": 462,
+      "note": ""
+    },
+    {
+      "uid": "vc5",
+      "lesson": "Vowels",
+      "label": "Vowel optimization and conclusion",
+      "id": "eRN9t6yyUUc",
+      "start": 462,
+      "end": null,
+      "note": ""
+    },
+    {
       "uid": "s1",
       "lesson": "Strength Training",
       "label": "Strength training: explanation and intro",
