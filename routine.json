@@ -216,6 +216,142 @@
       "parent": "wf4"
     },
     {
+      "uid": "cs0",
+      "lesson": "Warm-up",
+      "label": "Clean singing: intro and what is vocal control?",
+      "id": "h9OqNHDFMh0",
+      "start": 0,
+      "end": 93,
+      "note": ""
+    },
+    {
+      "uid": "cs1",
+      "lesson": "Warm-up",
+      "label": "Exercise 1",
+      "id": "h9OqNHDFMh0",
+      "start": 93,
+      "end": 616,
+      "note": ""
+    },
+    {
+      "uid": "cs1a",
+      "lesson": "Warm-up",
+      "label": "Exercise 1A",
+      "id": "h9OqNHDFMh0",
+      "start": 93,
+      "end": 387,
+      "note": "",
+      "parent": "cs1"
+    },
+    {
+      "uid": "cs1b",
+      "lesson": "Warm-up",
+      "label": "Exercise 1B",
+      "id": "h9OqNHDFMh0",
+      "start": 387,
+      "end": 501,
+      "note": "",
+      "parent": "cs1"
+    },
+    {
+      "uid": "cs1c",
+      "lesson": "Warm-up",
+      "label": "Exercise 1C",
+      "id": "h9OqNHDFMh0",
+      "start": 501,
+      "end": 537,
+      "note": "",
+      "parent": "cs1"
+    },
+    {
+      "uid": "cs1d",
+      "lesson": "Warm-up",
+      "label": "Exercise 1D",
+      "id": "h9OqNHDFMh0",
+      "start": 537,
+      "end": 616,
+      "note": "",
+      "parent": "cs1"
+    },
+    {
+      "uid": "cs2",
+      "lesson": "Warm-up",
+      "label": "Exercise 2",
+      "id": "h9OqNHDFMh0",
+      "start": 616,
+      "end": 1051,
+      "note": ""
+    },
+    {
+      "uid": "cs2a",
+      "lesson": "Warm-up",
+      "label": "Exercise 2A",
+      "id": "h9OqNHDFMh0",
+      "start": 616,
+      "end": 744,
+      "note": "",
+      "parent": "cs2"
+    },
+    {
+      "uid": "cs2b",
+      "lesson": "Warm-up",
+      "label": "Exercise 2B",
+      "id": "h9OqNHDFMh0",
+      "start": 744,
+      "end": 866,
+      "note": "",
+      "parent": "cs2"
+    },
+    {
+      "uid": "cs2c",
+      "lesson": "Warm-up",
+      "label": "Exercise 2C",
+      "id": "h9OqNHDFMh0",
+      "start": 866,
+      "end": 921,
+      "note": "",
+      "parent": "cs2"
+    },
+    {
+      "uid": "cs2d",
+      "lesson": "Warm-up",
+      "label": "Exercise 2D",
+      "id": "h9OqNHDFMh0",
+      "start": 921,
+      "end": 1051,
+      "note": "",
+      "parent": "cs2"
+    },
+    {
+      "uid": "cs3",
+      "lesson": "Warm-up",
+      "label": "Bonus exercises",
+      "id": "h9OqNHDFMh0",
+      "start": 1051,
+      "end": null,
+      "note": ""
+    },
+    {
+      "uid": "cs3a",
+      "lesson": "Warm-up",
+      "label": "Bonus exercise 1",
+      "id": "h9OqNHDFMh0",
+      "start": 1051,
+      "end": 1089,
+      "note": "",
+      "parent": "cs3"
+    },
+    {
+      "uid": "cs3b",
+      "lesson": "Warm-up",
+      "label": "Bonus exercise 2",
+      "id": "h9OqNHDFMh0",
+      "start": 1089,
+      "end": null,
+      "note": "",
+      "parent": "cs3"
+    },
+    {
       "uid": "l1a",
       "lesson": "Jaw Exercises",
       "label": "Jaw position",
