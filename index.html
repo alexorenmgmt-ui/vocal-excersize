@@ -83,7 +83,7 @@ body.big .stage{position:sticky;top:16px}
 .lesson i b{position:absolute;inset:0 auto 0 0;background:var(--coral)}
 .vgroup{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:light-dark(#fbfdfd,#0f1a1d)}
 .vgroup{margin-left:24px}
-.vgroup>.thumb{width:80%;margin:10px 10px 2px auto;border-radius:12px}
+.vgroup>.thumb{width:86%;margin:12px auto 4px;border-radius:12px}
 .vgroup.now{border-color:var(--coral);box-shadow:0 0 0 1px var(--coral),0 14px 36px -16px rgba(255,107,74,.5)}
 .thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#13646d,#0a3338);color:#fff;text-decoration:none}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
@@ -96,16 +96,16 @@ body.big .stage{position:sticky;top:16px}
 .chaps{list-style:none;margin:0;padding:6px}
 .chap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;border-radius:12px}
 .chap+.chap{border-top:1px solid var(--line)}
-.chap a{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 8px;color:inherit;text-decoration:none;border-radius:10px;min-height:52px}
+.chap a{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 8px 8px 7%;color:inherit;text-decoration:none;border-radius:10px;min-height:52px}
 .chap a:hover{background:light-dark(#eef4f4,#16252a)}
-.chap .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);font:800 13px Archivo,sans-serif}
-.chap b{font-size:16px;line-height:1.25}
-.chap .tc{font:700 13px Manrope,sans-serif;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.chap .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--line);font:800 13px Archivo,sans-serif}
+.chap b{font-size:14px;line-height:1.25}
+.chap .tc{font:700 11.5px Manrope,sans-serif;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
 .chap.now a{background:light-dark(#fff1ec,#2a1a15)}
 .chap.now .n{background:var(--coral);color:#fff}
 .chap.done b{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1px}
 .note{font-size:13px;margin:2px 0 0;color:var(--mute);grid-column:2/4}
-.tick{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--mute);margin-right:4px}
+.tick{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:16px;color:var(--mute);margin-right:calc(7% - 6px)}
 .chap.done .tick{background:var(--coral);border-color:var(--coral);color:#fff}
 .empty{border:2px dashed var(--line);border-radius:14px;padding:22px;color:var(--mute)}
 .addbtn{width:100%;border-style:dashed;color:var(--mute)}
