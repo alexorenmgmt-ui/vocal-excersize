@@ -881,6 +881,60 @@
       "start": 539,
       "end": null,
       "note": ""
+    },
+    {
+      "uid": "bl1",
+      "lesson": "Breath Support",
+      "label": "Intro",
+      "id": "GKAPAJdQ5zw",
+      "start": 0,
+      "end": 95,
+      "note": ""
+    },
+    {
+      "uid": "bl2",
+      "lesson": "Breath Support",
+      "label": "Locking",
+      "id": "GKAPAJdQ5zw",
+      "start": 95,
+      "end": 206,
+      "note": ""
+    },
+    {
+      "uid": "bl3",
+      "lesson": "Breath Support",
+      "label": "Solar plexus",
+      "id": "GKAPAJdQ5zw",
+      "start": 206,
+      "end": 297,
+      "note": ""
+    },
+    {
+      "uid": "bl4",
+      "lesson": "Breath Support",
+      "label": "Solar plexus exercise",
+      "id": "GKAPAJdQ5zw",
+      "start": 297,
+      "end": 371,
+      "note": ""
+    },
+    {
+      "uid": "bl5",
+      "lesson": "Breath Support",
+      "label": "Elastic pulse",
+      "id": "GKAPAJdQ5zw",
+      "start": 371,
+      "end": 527,
+      "note": ""
+    },
+    {
+      "uid": "bl6",
+      "lesson": "Breath Support",
+      "label": "Conclusion",
+      "id": "GKAPAJdQ5zw",
+      "start": 527,
+      "end": null,
+      "note": ""
     }
   ]
 }
