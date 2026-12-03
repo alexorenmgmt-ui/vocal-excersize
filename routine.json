@@ -1474,6 +1474,104 @@
       "note": ""
     },
     {
+      "uid": "bm0",
+      "lesson": "Breath Support",
+      "label": "Breath support myths: intro and myths",
+      "id": "QNZhKBsjtsI",
+      "start": 0,
+      "end": 242,
+      "note": "",
+      "vtitle": "Breath Support LIES That HURT Singers!"
+    },
+    {
+      "uid": "bm0a",
+      "lesson": "Breath Support",
+      "label": "Intro",
+      "id": "QNZhKBsjtsI",
+      "start": 0,
+      "end": 27,
+      "note": "",
+      "parent": "bm0"
+    },
+    {
+      "uid": "bm0b",
+      "lesson": "Breath Support",
+      "label": "Myth 1",
+      "id": "QNZhKBsjtsI",
+      "start": 27,
+      "end": 93,
+      "note": "",
+      "parent": "bm0"
+    },
+    {
+      "uid": "bm0c",
+      "lesson": "Breath Support",
+      "label": "Myth 2",
+      "id": "QNZhKBsjtsI",
+      "start": 93,
+      "end": 242,
+      "note": "",
+      "parent": "bm0"
+    },
+    {
+      "uid": "bm1",
+      "lesson": "Breath Support",
+      "label": "Exercise 1",
+      "id": "QNZhKBsjtsI",
+      "start": 242,
+      "end": 407,
+      "note": ""
+    },
+    {
+      "uid": "bm1a",
+      "lesson": "Breath Support",
+      "label": "Exercise 1a",
+      "id": "QNZhKBsjtsI",
+      "start": 242,
+      "end": 355,
+      "note": "",
+      "parent": "bm1"
+    },
+    {
+      "uid": "bm1b",
+      "lesson": "Breath Support",
+      "label": "Exercise 1b",
+      "id": "QNZhKBsjtsI",
+      "start": 355,
+      "end": 407,
+      "note": "",
+      "parent": "bm1"
+    },
+    {
+      "uid": "bm2",
+      "lesson": "Breath Support",
+      "label": "Exercise 2",
+      "id": "QNZhKBsjtsI",
+      "start": 407,
+      "end": null,
+      "note": ""
+    },
+    {
+      "uid": "bm2a",
+      "lesson": "Breath Support",
+      "label": "Exercise 2a",
+      "id": "QNZhKBsjtsI",
+      "start": 407,
+      "end": 609,
+      "note": "",
+      "parent": "bm2"
+    },
+    {
+      "uid": "bm2b",
+      "lesson": "Breath Support",
+      "label": "Exercise 2b",
+      "id": "QNZhKBsjtsI",
+      "start": 609,
+      "end": null,
+      "note": "",
+      "parent": "bm2"
+    },
+    {
       "uid": "hv0",
       "lesson": "Head Voice",
       "label": "Head voice: intro and explanation",
@@ -1616,6 +1714,209 @@
       "start": 174,
       "end": null,
       "note": ""
+    },
+    {
+      "uid": "vcl0",
+      "lesson": "Vocal Control",
+      "label": "Vocal control: intro and 9 basic elements",
+      "id": "uKRTvNB8Ep4",
+      "start": 0,
+      "end": 102,
+      "note": "",
+      "vtitle": "What Is VOCAL CONTROL? 9 Elements & 2 Challenging Exercises"
+    },
+    {
+      "uid": "vcl0a",
+      "lesson": "Vocal Control",
+      "label": "Intro",
+      "id": "uKRTvNB8Ep4",
+      "start": 0,
+      "end": 21,
+      "note": "",
+      "parent": "vcl0"
+    },
+    {
+      "uid": "vcl0b",
+      "lesson": "Vocal Control",
+      "label": "What is vocal control?",
+      "id": "uKRTvNB8Ep4",
+      "start": 21,
+      "end": 37,
+      "note": "",
+      "parent": "vcl0"
+    },
+    {
+      "uid": "vcl0c",
+      "lesson": "Vocal Control",
+      "label": "9 basic elements",
+      "id": "uKRTvNB8Ep4",
+      "start": 37,
+      "end": 102,
+      "note": "",
+      "parent": "vcl0"
+    },
+    {
+      "uid": "vcl1",
+      "lesson": "Vocal Control",
+      "label": "Exercise 1",
+      "id": "uKRTvNB8Ep4",
+      "start": 102,
+      "end": 575,
+      "note": ""
+    },
+    {
+      "uid": "vcl1a",
+      "lesson": "Vocal Control",
+      "label": "Goals for control",
+      "id": "uKRTvNB8Ep4",
+      "start": 102,
+      "end": 416,
+      "note": "",
+      "parent": "vcl1"
+    },
+    {
+      "uid": "vcl1b",
+      "lesson": "Vocal Control",
+      "label": "Let's do it!",
+      "id": "uKRTvNB8Ep4",
+      "start": 416,
+      "end": 575,
+      "note": "",
+      "parent": "vcl1"
+    },
+    {
+      "uid": "vcl2",
+      "lesson": "Vocal Control",
+      "label": "Exercise 2",
+      "id": "uKRTvNB8Ep4",
+      "start": 575,
+      "end": null,
+      "note": ""
+    },
+    {
+      "uid": "hn0",
+      "lesson": "Singing High Notes",
+      "label": "4 secrets to high notes: intro",
+      "id": "mx8U6EzwVsg",
+      "start": 0,
+      "end": 41,
+      "note": ""
+    },
+    {
+      "uid": "hn1",
+      "lesson": "Singing High Notes",
+      "label": "Secret 1",
+      "id": "mx8U6EzwVsg",
+      "start": 41,
+      "end": 123,
+      "note": ""
+    },
+    {
+      "uid": "hn1a",
+      "lesson": "Singing High Notes",
+      "label": "Secret 1",
+      "id": "mx8U6EzwVsg",
+      "start": 41,
+      "end": 73,
+      "note": "",
+      "parent": "hn1"
+    },
+    {
+      "uid": "hn1b",
+      "lesson": "Singing High Notes",
+      "label": "Exercise 1",
+      "id": "mx8U6EzwVsg",
+      "start": 73,
+      "end": 123,
+      "note": "",
+      "parent": "hn1"
+    },
+    {
+      "uid": "hn2",
+      "lesson": "Singing High Notes",
+      "label": "Secret 2",
+      "id": "mx8U6EzwVsg",
+      "start": 123,
+      "end": 278,
+      "note": ""
+    },
+    {
+      "uid": "hn2a",
+      "lesson": "Singing High Notes",
+      "label": "Secret 2",
+      "id": "mx8U6EzwVsg",
+      "start": 123,
+      "end": 203,
+      "note": "",
+      "parent": "hn2"
+    },
+    {
+      "uid": "hn2b",
+      "lesson": "Singing High Notes",
+      "label": "Exercise 2",
+      "id": "mx8U6EzwVsg",
+      "start": 203,
+      "end": 278,
+      "note": "",
+      "parent": "hn2"
+    },
+    {
+      "uid": "hn3",
+      "lesson": "Singing High Notes",
+      "label": "Secret 3",
+      "id": "mx8U6EzwVsg",
+      "start": 278,
+      "end": 631,
+      "note": ""
+    },
+    {
+      "uid": "hn3a",
+      "lesson": "Singing High Notes",
+      "label": "Secret 3",
+      "id": "mx8U6EzwVsg",
+      "start": 278,
+      "end": 378,
+      "note": "",
+      "parent": "hn3"
+    },
+    {
+      "uid": "hn3b",
+      "lesson": "Singing High Notes",
+      "label": "Exercise 3",
+      "id": "mx8U6EzwVsg",
+      "start": 378,
+      "end": 631,
+      "note": "",
+      "parent": "hn3"
+    },
+    {
+      "uid": "hn4",
+      "lesson": "Singing High Notes",
+      "label": "Secret 4",
+      "id": "mx8U6EzwVsg",
+      "start": 631,
+      "end": null,
+      "note": ""
+    },
+    {
+      "uid": "hn4a",
+      "lesson": "Singing High Notes",
+      "label": "Secret 4",
+      "id": "mx8U6EzwVsg",
+      "start": 631,
+      "end": 692,
+      "note": "",
+      "parent": "hn4"
+    },
+    {
+      "uid": "hn4b",
+      "lesson": "Singing High Notes",
+      "label": "Exercise 4",
+      "id": "mx8U6EzwVsg",
+      "start": 692,
+      "end": null,
+      "note": "",
+      "parent": "hn4"
     }
   ]
 }
