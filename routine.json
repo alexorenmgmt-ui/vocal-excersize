@@ -1588,6 +1588,34 @@
       "end": null,
       "note": "",
       "parent": "hv4"
+    },
+    {
+      "uid": "hw0",
+      "lesson": "Head Voice",
+      "label": "Weak head voice: intro and why we need head voice",
+      "id": "MFF7ie2zGXE",
+      "start": 0,
+      "end": 100,
+      "note": "",
+      "vtitle": "Why Your Head Voice Feels Weak (and How to Strengthen It)"
+    },
+    {
+      "uid": "hw1",
+      "lesson": "Head Voice",
+      "label": "Exercise 1",
+      "id": "MFF7ie2zGXE",
+      "start": 100,
+      "end": 174,
+      "note": ""
+    },
+    {
+      "uid": "hw2",
+      "lesson": "Head Voice",
+      "label": "Exercise 2",
+      "id": "MFF7ie2zGXE",
+      "start": 174,
+      "end": null,
+      "note": ""
     }
   ]
 }
