@@ -126,6 +126,33 @@
       "start": 250,
       "end": null,
       "note": ""
+    },
+    {
+      "uid": "v1",
+      "lesson": "Vowels",
+      "label": "Vowels: explanation",
+      "id": "96KWLPo1Fpg",
+      "start": 0,
+      "end": 212,
+      "note": ""
+    },
+    {
+      "uid": "v2",
+      "lesson": "Vowels",
+      "label": "Vowel exercise",
+      "id": "96KWLPo1Fpg",
+      "start": 212,
+      "end": 265,
+      "note": ""
+    },
+    {
+      "uid": "v3",
+      "lesson": "Vowels",
+      "label": "Vowels: conclusion",
+      "id": "96KWLPo1Fpg",
+      "start": 265,
+      "end": 406,
+      "note": ""
     }
   ]
 }
