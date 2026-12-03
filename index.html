@@ -91,7 +91,8 @@ body.big .stage{position:sticky;top:16px}
 .thumb .pl{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 55%,rgba(0,0,0,.65));transition:background .2s}
 .thumb .pl svg{width:52px;height:52px;fill:#fff;opacity:.92;filter:drop-shadow(0 3px 10px rgba(0,0,0,.5));transition:transform .2s}
 .thumb:hover .pl svg{transform:scale(1.1)}
-.thumb .vt{position:absolute;left:14px;right:14px;bottom:10px;font:700 14px/1.3 Manrope,sans-serif;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.vtitle{margin:8px 3% 2px;font:800 15px/1.3 Archivo,sans-serif;color:var(--ink);text-wrap:balance}
+.vtitle:empty{display:none}
 .vgroup.alldone .thumb img{filter:grayscale(.6) brightness(.55)}
 .chaps{list-style:none;margin:0;padding:4px 3% 6px}
 .chap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px}
@@ -288,6 +289,12 @@ const isDone=s=>{const k=kids(s.uid);return k.length?k.every(isDone):done.ids.in
 const isLeaf=s=>!steps.some(x=>x.parent===s.uid);
 function setDone(s,on){const k=kids(s.uid);if(k.length){k.forEach(c=>setDone(c,on));return}
   const i=done.ids.indexOf(s.uid);if(on&&i<0)done.ids.push(s.uid);if(!on&&i>=0)done.ids.splice(i,1)}
+// Video titles: from routine.json (vtitle) or looked up once and remembered on this device.
+const titles=store.get('vw.titles',{});
+async function lookupTitles(){const need=[...new Set(steps.map(s=>s.id))].filter(id=>!titles[id]&&!steps.some(s=>s.id===id&&s.vtitle));let got=false;
+  for(const id of need){for(const u of[`https://noembed.com/embed?url=${encodeURIComponent('https://www.youtube.com/watch?v='+id)}`,`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent('https://www.youtube.com/watch?v='+id)}`]){
+    try{const r=await fetch(u);if(!r.ok)continue;const j=await r.json();if(j&&typeof j.title==='string'&&j.title){titles[id]=j.title.slice(0,200);got=true;break}}catch{}}}
+  if(got){store.set('vw.titles',titles);renderSteps()}}
 function renderSteps(){
   const leaves=steps.filter(isLeaf),n=leaves.length,d=leaves.filter(isDone).length;
   const numOf={};let c=0;steps.forEach(s=>{if(!s.parent)numOf[s.uid]=++c});
@@ -302,10 +309,11 @@ function renderSteps(){
     let g=i;while(g<j){let h=g;while(h<j&&steps[h].id===steps[g].id)h++;
       const grp=steps.slice(g,h),first=steps[g],allD=grp.every(isDone),isNow=grp.some(s=>s.uid===nowUid);
       const startAt=grp.findIndex(s=>!s.parent&&!isDone(s)),pi=g+(startAt<0?0:startAt);
-      const vt=grp.find(s=>s.vtitle)?.vtitle||'';
+      const vt=grp.find(s=>s.vtitle)?.vtitle||titles[first.id]||'';
       out.push(`<li class="vgroup${allD?' alldone':''}${isNow?' now':''}">
         <a class="thumb" href="${esc(clipUrl(steps[pi]))}" target="_blank" rel="noopener" data-a="open" data-i="${pi}" aria-label="Play ${esc(steps[pi].label)}">
-          <img src="${thumb(first.id)}" alt="" loading="lazy" onerror="this.remove()"><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>${vt?`<span class="vt">${esc(vt)}</span>`:''}</a>
+          <img src="${thumb(first.id)}" alt="" loading="lazy" onerror="this.remove()"><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></a>
+        <h4 class="vtitle">${esc(vt)}</h4>
         <ol class="chaps">${grp.map((s,x)=>{const idx=g+x,isD=isDone(s),sub=!!s.parent,tc=s.end!=null?`${fmt(s.start||0)} – ${fmt(s.end)}`:`${fmt(s.start||0)} – end`;
           return `<li class="chap${sub?' sub':''}${isD?' done':''}${s.uid===nowUid?' now':''}"><a href="${esc(clipUrl(s))}" target="_blank" rel="noopener" data-a="open" data-i="${idx}"><span class="n">${sub?'':numOf[s.uid]}</span><b>${esc(s.label)}</b><span class="tc">${tc}</span>${s.note?`<span class="note">${esc(s.note)}</span>`:''}</a>
             <button class="tick" type="button" data-a="done" data-i="${idx}" aria-label="Mark ${esc(s.label)} ${isD?'not done':'done'}" title="Mark done">✓</button></li>`}).join('')}</ol></li>`);
@@ -321,6 +329,7 @@ const setBig=on=>{document.body.classList.toggle('big',on);$('bigBtn').setAttrib
 const drawKbSoon=()=>setTimeout(()=>window.dispatchEvent(new Event('resize')),50);
 $('bigBtn').addEventListener('click',()=>setBig(!document.body.classList.contains('big')));
 setBig(store.get('vw.big2',true)!==false);
+setTimeout(lookupTitles,300);
 
 /* ---------- Embedded video (local mode) ---------- */
 let yt=null,ytReady=null,curStep=null;
@@ -350,7 +359,7 @@ async function pullFile(){try{const r=await fetch(SRC,{cache:'no-store'});if(!r.
   if(!steps.length){steps=STARTER.map(x=>({...x}));save();renderSteps()}
   document.body.classList.add('local');$('vid').hidden=false;
   if(CANSAVE){$('saved').textContent='· synced with routine.json';fillTitles()}
-  addEventListener('focus',pullFile);
+  addEventListener('focus',pullFile);lookupTitles();
 })();
 
 async function fillTitles(){const ids=[...new Set(steps.filter(s=>!s.vtitle).map(s=>s.id))];let changed=false;
