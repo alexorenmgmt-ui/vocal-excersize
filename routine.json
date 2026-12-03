@@ -386,15 +386,51 @@
       "label": "Exercise 4",
       "id": "Y8JwstQNQsw",
       "start": 428,
-      "end": 492,
+      "end": null,
       "note": ""
     },
     {
-      "uid": "h6",
+      "uid": "w1",
       "lesson": "Throat Tension",
-      "label": "Victoria's wisdom",
-      "id": "Y8JwstQNQsw",
-      "start": 492,
+      "label": "My #1 vocal exercise: intro",
+      "id": "WlwrBV-CZs4",
+      "start": 0,
+      "end": 39,
+      "note": ""
+    },
+    {
+      "uid": "w2",
+      "lesson": "Throat Tension",
+      "label": "The exercise: how to do it",
+      "id": "WlwrBV-CZs4",
+      "start": 39,
+      "end": 138,
+      "note": ""
+    },
+    {
+      "uid": "w3",
+      "lesson": "Throat Tension",
+      "label": "Exercise 1",
+      "id": "WlwrBV-CZs4",
+      "start": 138,
+      "end": 196,
+      "note": ""
+    },
+    {
+      "uid": "w4",
+      "lesson": "Throat Tension",
+      "label": "Exercise 2",
+      "id": "WlwrBV-CZs4",
+      "start": 196,
+      "end": 327,
+      "note": ""
+    },
+    {
+      "uid": "w5",
+      "lesson": "Throat Tension",
+      "label": "How to apply to songs: Victoria's demos",
+      "id": "WlwrBV-CZs4",
+      "start": 327,
       "end": null,
       "note": ""
     }
