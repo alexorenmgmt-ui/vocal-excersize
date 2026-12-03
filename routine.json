@@ -433,6 +433,129 @@
       "start": 327,
       "end": null,
       "note": ""
+    },
+    {
+      "uid": "m1",
+      "lesson": "Master Your Vowels",
+      "label": "Intro and vowel basics",
+      "id": "ALQn0GMT6cQ",
+      "start": 0,
+      "end": 295,
+      "note": ""
+    },
+    {
+      "uid": "m1a",
+      "lesson": "Master Your Vowels",
+      "label": "Intro",
+      "id": "ALQn0GMT6cQ",
+      "start": 0,
+      "end": 87,
+      "note": "",
+      "parent": "m1"
+    },
+    {
+      "uid": "m1b",
+      "lesson": "Master Your Vowels",
+      "label": "5 standard singing vowels, with speaking exercises",
+      "id": "ALQn0GMT6cQ",
+      "start": 87,
+      "end": 210,
+      "note": "",
+      "parent": "m1"
+    },
+    {
+      "uid": "m1c",
+      "lesson": "Master Your Vowels",
+      "label": "Clear and resonant vowels",
+      "id": "ALQn0GMT6cQ",
+      "start": 210,
+      "end": 295,
+      "note": "",
+      "parent": "m1"
+    },
+    {
+      "uid": "m2",
+      "lesson": "Master Your Vowels",
+      "label": "Singing exercise 1",
+      "id": "ALQn0GMT6cQ",
+      "start": 295,
+      "end": 568,
+      "note": ""
+    },
+    {
+      "uid": "m3",
+      "lesson": "Master Your Vowels",
+      "label": "Vowel alignment and exercise 2",
+      "id": "ALQn0GMT6cQ",
+      "start": 568,
+      "end": 716,
+      "note": ""
+    },
+    {
+      "uid": "m3a",
+      "lesson": "Master Your Vowels",
+      "label": "Vowel alignment",
+      "id": "ALQn0GMT6cQ",
+      "start": 568,
+      "end": 623,
+      "note": "",
+      "parent": "m3"
+    },
+    {
+      "uid": "m3b",
+      "lesson": "Master Your Vowels",
+      "label": "Singing exercise 2a",
+      "id": "ALQn0GMT6cQ",
+      "start": 623,
+      "end": 646,
+      "note": "",
+      "parent": "m3"
+    },
+    {
+      "uid": "m3c",
+      "lesson": "Master Your Vowels",
+      "label": "Singing exercise 2b",
+      "id": "ALQn0GMT6cQ",
+      "start": 646,
+      "end": 716,
+      "note": "",
+      "parent": "m3"
+    },
+    {
+      "uid": "m4",
+      "lesson": "Master Your Vowels",
+      "label": "How to apply to a song",
+      "id": "ALQn0GMT6cQ",
+      "start": 716,
+      "end": 772,
+      "note": ""
+    },
+    {
+      "uid": "m5",
+      "lesson": "Master Your Vowels",
+      "label": "Singing exercise 3",
+      "id": "ALQn0GMT6cQ",
+      "start": 772,
+      "end": 809,
+      "note": ""
+    },
+    {
+      "uid": "m6",
+      "lesson": "Master Your Vowels",
+      "label": "Singing exercise 4",
+      "id": "ALQn0GMT6cQ",
+      "start": 809,
+      "end": 849,
+      "note": ""
+    },
+    {
+      "uid": "m7",
+      "lesson": "Master Your Vowels",
+      "label": "Singing exercise 5",
+      "id": "ALQn0GMT6cQ",
+      "start": 849,
+      "end": null,
+      "note": ""
     }
   ]
 }
