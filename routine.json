@@ -63,6 +63,33 @@
       "start": 429,
       "end": null,
       "note": ""
+    },
+    {
+      "uid": "t1",
+      "lesson": "Tongue",
+      "label": "The tongue: where tension often begins in singing",
+      "id": "pfawOn6yFa8",
+      "start": 0,
+      "end": 181,
+      "note": ""
+    },
+    {
+      "uid": "t2",
+      "lesson": "Tongue",
+      "label": "Quick fix and first exercise",
+      "id": "pfawOn6yFa8",
+      "start": 181,
+      "end": 250,
+      "note": ""
+    },
+    {
+      "uid": "t3",
+      "lesson": "Tongue",
+      "label": "Tongue exercises",
+      "id": "pfawOn6yFa8",
+      "start": 250,
+      "end": null,
+      "note": ""
     }
   ]
 }
