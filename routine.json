@@ -313,6 +313,90 @@
       "start": 611,
       "end": 668,
       "note": ""
+    },
+    {
+      "uid": "h1",
+      "lesson": "Throat Tension",
+      "label": "Throat tension: intro and explanation",
+      "id": "Y8JwstQNQsw",
+      "start": 0,
+      "end": 189,
+      "note": ""
+    },
+    {
+      "uid": "h1a",
+      "lesson": "Throat Tension",
+      "label": "Intro",
+      "id": "Y8JwstQNQsw",
+      "start": 0,
+      "end": 35,
+      "note": "",
+      "parent": "h1"
+    },
+    {
+      "uid": "h1b",
+      "lesson": "Throat Tension",
+      "label": "3 main reasons",
+      "id": "Y8JwstQNQsw",
+      "start": 35,
+      "end": 85,
+      "note": "",
+      "parent": "h1"
+    },
+    {
+      "uid": "h1c",
+      "lesson": "Throat Tension",
+      "label": "Favorite exercise for throat tension, explained",
+      "id": "Y8JwstQNQsw",
+      "start": 85,
+      "end": 189,
+      "note": "",
+      "parent": "h1"
+    },
+    {
+      "uid": "h2",
+      "lesson": "Throat Tension",
+      "label": "Exercise 1",
+      "id": "Y8JwstQNQsw",
+      "start": 189,
+      "end": 267,
+      "note": ""
+    },
+    {
+      "uid": "h3",
+      "lesson": "Throat Tension",
+      "label": "Exercise 2",
+      "id": "Y8JwstQNQsw",
+      "start": 267,
+      "end": 370,
+      "note": ""
+    },
+    {
+      "uid": "h4",
+      "lesson": "Throat Tension",
+      "label": "Exercise 3",
+      "id": "Y8JwstQNQsw",
+      "start": 370,
+      "end": 428,
+      "note": ""
+    },
+    {
+      "uid": "h5",
+      "lesson": "Throat Tension",
+      "label": "Exercise 4",
+      "id": "Y8JwstQNQsw",
+      "start": 428,
+      "end": 492,
+      "note": ""
+    },
+    {
+      "uid": "h6",
+      "lesson": "Throat Tension",
+      "label": "Victoria's wisdom",
+      "id": "Y8JwstQNQsw",
+      "start": 492,
+      "end": null,
+      "note": ""
     }
   ]
 }
