@@ -352,6 +352,54 @@
       "parent": "cs3"
     },
     {
+      "uid": "wk0",
+      "lesson": "Warm-up",
+      "label": "Weak singing voice: intro and important principle",
+      "id": "7-yqifrYGR4",
+      "start": 0,
+      "end": 70,
+      "note": ""
+    },
+    {
+      "uid": "wk1",
+      "lesson": "Warm-up",
+      "label": "Exercise 1",
+      "id": "7-yqifrYGR4",
+      "start": 70,
+      "end": null,
+      "note": ""
+    },
+    {
+      "uid": "wk1a",
+      "lesson": "Warm-up",
+      "label": "Exercise 1A",
+      "id": "7-yqifrYGR4",
+      "start": 70,
+      "end": 244,
+      "note": "",
+      "parent": "wk1"
+    },
+    {
+      "uid": "wk1b",
+      "lesson": "Warm-up",
+      "label": "Exercise 1B: upper range",
+      "id": "7-yqifrYGR4",
+      "start": 244,
+      "end": 316,
+      "note": "",
+      "parent": "wk1"
+    },
+    {
+      "uid": "wk1c",
+      "lesson": "Warm-up",
+      "label": "Exercise 1C: no stopping!",
+      "id": "7-yqifrYGR4",
+      "start": 316,
+      "end": null,
+      "note": "",
+      "parent": "wk1"
+    },
+    {
       "uid": "l1a",
       "lesson": "Jaw Exercises",
       "label": "Jaw position",
