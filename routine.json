@@ -405,6 +405,81 @@
       "note": ""
     },
     {
+      "uid": "sv1",
+      "lesson": "Strength Training",
+      "label": "Stronger voice: intro and foundation of vocal strength",
+      "id": "w-qPm2FwNmk",
+      "start": 0,
+      "end": 57,
+      "note": ""
+    },
+    {
+      "uid": "sv2",
+      "lesson": "Strength Training",
+      "label": "Exercise 1",
+      "id": "w-qPm2FwNmk",
+      "start": 57,
+      "end": 143,
+      "note": ""
+    },
+    {
+      "uid": "sv3",
+      "lesson": "Strength Training",
+      "label": "Exercise 2",
+      "id": "w-qPm2FwNmk",
+      "start": 143,
+      "end": 278,
+      "note": ""
+    },
+    {
+      "uid": "sv4",
+      "lesson": "Strength Training",
+      "label": "Exercise 3",
+      "id": "w-qPm2FwNmk",
+      "start": 278,
+      "end": 445,
+      "note": ""
+    },
+    {
+      "uid": "sv4a",
+      "lesson": "Strength Training",
+      "label": "Exercise 3a",
+      "id": "w-qPm2FwNmk",
+      "start": 278,
+      "end": 307,
+      "note": "",
+      "parent": "sv4"
+    },
+    {
+      "uid": "sv4b",
+      "lesson": "Strength Training",
+      "label": "Exercise 3b",
+      "id": "w-qPm2FwNmk",
+      "start": 307,
+      "end": 340,
+      "note": "",
+      "parent": "sv4"
+    },
+    {
+      "uid": "sv4c",
+      "lesson": "Strength Training",
+      "label": "Exercise 3c",
+      "id": "w-qPm2FwNmk",
+      "start": 340,
+      "end": 445,
+      "note": "",
+      "parent": "sv4"
+    },
+    {
+      "uid": "sv5",
+      "lesson": "Strength Training",
+      "label": "Exercise 4",
+      "id": "w-qPm2FwNmk",
+      "start": 445,
+      "end": null,
+      "note": ""
+    },
+    {
       "uid": "o1",
       "lesson": "Vocal Onset",
       "label": "Vocal onset: intro and explanation",
