@@ -313,7 +313,7 @@ let yt=null,ytReady=null,curStep=null;
 function loadYT(){if(ytReady)return ytReady;ytReady=new Promise(res=>{window.onYouTubeIframeAPIReady=()=>res(true);
   const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>res(false);document.head.appendChild(sc);setTimeout(()=>res(!!(window.YT&&YT.Player)),6000)});return ytReady}
 async function playStep(i){const s=steps[i];if(!s)return;curStep=s;nowUid=s.uid;$('vid').hidden=false;$('idle').hidden=true;$('replayBtn').disabled=false;$('nowLabel').textContent=`${i+1}. ${s.label}`;
-  $('nextBtn').disabled=i>=steps.length-1;renderSteps();if(!document.body.classList.contains('big'))$('vid').scrollIntoView({behavior:'smooth',block:'nearest'});
+  $('nextBtn').disabled=i>=steps.length-1;renderSteps();document.querySelector('.chap.now')?.scrollIntoView({behavior:'smooth',block:'nearest'});
   const opts={videoId:s.id,startSeconds:s.start||0};if(s.end!=null)opts.endSeconds=s.end;
   if(await loadYT()){
     if(yt&&yt.loadVideoById){yt.loadVideoById(opts);return}
@@ -467,5 +467,23 @@ root=cfg.start;syncRange();paintKey(root,null,false);
   loadSet(cfg.sound)})();
 }
 </script>
+<style>
+/* Desktop: the page fits the window; only the routine list scrolls. */
+@media(min-width:901px){
+  html,body{height:100%}
+  body{display:flex;flex-direction:column;overflow:hidden}
+  .top{flex:none}
+  main.wrap{flex:1;min-height:0;width:100%;padding-bottom:16px;grid-template-rows:auto minmax(0,1fr);align-items:stretch}
+  body.big main.wrap,body.big:not(.local) main.wrap{grid-template-rows:minmax(0,1fr)}
+  body:not(.local) main.wrap{grid-template-rows:0 minmax(0,1fr)}
+  .routine{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .routine>.rh{flex:none}
+  .steps{flex:1;min-height:0;overflow-y:auto;grid-auto-rows:max-content;align-content:start;overscroll-behavior:contain;padding-right:4px;margin-right:-4px;scrollbar-width:thin}
+  .player{position:static;align-self:start;max-height:100%;overflow:auto}
+  .stage{position:static;align-self:start}
+  .credit{flex:none;padding-bottom:10px}
+}
+@media(min-width:901px) and (max-width:1100px){body.big main.wrap{grid-template-rows:auto minmax(0,1fr)}}
+</style>
 </body>
 </html>
