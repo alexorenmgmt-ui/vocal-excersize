@@ -75,35 +75,36 @@ body.big .stage{position:sticky;top:16px}
 .sub{font-size:13px;color:var(--mute);margin-top:2px}
 .small{min-height:40px;padding:0 12px;font-size:14px}
 .editing #editBtn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .lesson{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 2px 4px;font:800 26px/1.1 Archivo,sans-serif;color:var(--ink)}
 .lesson>span:last-child{font-size:14px;color:var(--mute)}
 .lesson:first-child{margin-top:0}
 .lesson i{flex:1;height:3px;background:var(--line);border-radius:2px;position:relative;overflow:hidden}
 .lesson i b{position:absolute;inset:0 auto 0 0;background:var(--coral)}
-.card{display:grid;grid-template-columns:clamp(120px,38%,170px) minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px;border-radius:16px;border:1px solid var(--line);background:light-dark(#fbfdfd,#0f1a1d);transition:border-color .15s,transform .15s,background .15s}
-.card:hover{border-color:light-dark(#b9cbcc,#36525a);transform:translateY(-1px)}
-.card.now{border-color:var(--coral);background:light-dark(#fff4f1,#221612);box-shadow:0 0 0 1px var(--coral),0 10px 30px -12px rgba(255,107,74,.45)}
-.thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:11px;overflow:hidden;background:linear-gradient(135deg,#13646d,#0a3338);color:#fff;text-decoration:none}
-.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
-.card:hover .thumb img{transform:scale(1.05)}
-.thumb .n{position:absolute;left:6px;top:6px;min-width:24px;height:24px;padding:0 6px;border-radius:8px;background:rgba(0,0,0,.7);font:800 13px/24px Archivo,sans-serif;text-align:center}
-.thumb .tc{position:absolute;right:6px;bottom:6px;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.78);font:700 12px Manrope,sans-serif;white-space:nowrap}
-.thumb .pl{position:absolute;inset:0;display:grid;place-items:center;opacity:0;background:rgba(0,0,0,.35);transition:opacity .15s}
-.thumb .pl svg{width:38px;height:38px;fill:#fff;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
-.card:hover .pl,.card.now .pl{opacity:1}
-.card.done .thumb img{filter:grayscale(.7) brightness(.6)}
-.card.done .thumb::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font:800 34px Archivo,sans-serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)}
-.card.done .pl{display:none}
-.card h3{font-size:17px;line-height:1.2;margin:0 0 4px}
-.card.done h3{color:var(--mute)}
-.vt{font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-.note{font-size:13px;margin:4px 0 0}
-.tick{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--mute)}
-.card.done .tick{background:var(--coral);border-color:var(--coral);color:#fff}
-.tools{display:none;gap:4px;margin-top:8px;flex-wrap:wrap}
-.editing .tools{display:flex}
-.tools button{min-height:36px;min-width:36px;padding:0 10px;font-size:13px}
+.vgroup{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:light-dark(#fbfdfd,#0f1a1d)}
+.vgroup.now{border-color:var(--coral);box-shadow:0 0 0 1px var(--coral),0 14px 36px -16px rgba(255,107,74,.5)}
+.thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#13646d,#0a3338);color:#fff;text-decoration:none}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.thumb:hover img{transform:scale(1.04)}
+.thumb .pl{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 55%,rgba(0,0,0,.65));transition:background .2s}
+.thumb .pl svg{width:58px;height:58px;fill:#fff;opacity:.92;filter:drop-shadow(0 3px 10px rgba(0,0,0,.5));transition:transform .2s}
+.thumb:hover .pl svg{transform:scale(1.1)}
+.thumb .vt{position:absolute;left:14px;right:14px;bottom:10px;font:700 14px/1.3 Manrope,sans-serif;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.vgroup.alldone .thumb img{filter:grayscale(.6) brightness(.55)}
+.chaps{list-style:none;margin:0;padding:6px}
+.chap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;border-radius:12px}
+.chap+.chap{border-top:1px solid var(--line)}
+.chap a{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 8px;color:inherit;text-decoration:none;border-radius:10px;min-height:52px}
+.chap a:hover{background:light-dark(#eef4f4,#16252a)}
+.chap .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);font:800 13px Archivo,sans-serif}
+.chap b{font-size:16px;line-height:1.25}
+.chap .tc{font:700 13px Manrope,sans-serif;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.chap.now a{background:light-dark(#fff1ec,#2a1a15)}
+.chap.now .n{background:var(--coral);color:#fff}
+.chap.done b{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1px}
+.note{font-size:13px;margin:2px 0 0;color:var(--mute);grid-column:2/4}
+.tick{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--mute);margin-right:4px}
+.chap.done .tick{background:var(--coral);border-color:var(--coral);color:#fff}
 .empty{border:2px dashed var(--line);border-radius:14px;padding:22px;color:var(--mute)}
 .addbtn{width:100%;border-style:dashed;color:var(--mute)}
 .add{border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px}
@@ -119,7 +120,7 @@ body.big .stage{position:sticky;top:16px}
 .primary{background:var(--teal);color:var(--on);border-color:var(--teal)}
 details{font-size:14px}summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;color:var(--mute)}
 details textarea{min-height:110px;font-size:13px;margin:8px 0}
-@media(max-width:520px){.card{grid-template-columns:110px minmax(0,1fr) auto}.preview{grid-template-columns:110px minmax(0,1fr)}}
+@media(max-width:520px){.preview{grid-template-columns:110px minmax(0,1fr)}}
 </style>
 <section class="routine" id="routine" aria-labelledby="rt">
   <div class="rh"><div><h2 id="rt">Routine</h2><div class="sub"><span id="count"></span> <span id="saved"></span></div></div>
@@ -272,22 +273,30 @@ function save(){store.set('vw.steps',steps);store.set('vw.done',done);
     try{const r=await fetch('api/routine',{method:'POST',headers:{'Content-Type':'application/json'},body});if(!r.ok)throw 0;lastJson=body;$('saved').textContent='· saved'}
     catch{$('saved').textContent='· couldn’t save, is the warm-up window still open?'}},250)}
 const norm=a=>a.filter(s=>s&&typeof s.id==='string'&&/^[\w-]+$/.test(s.id)).map(s=>({uid:String(s.uid||Math.random().toString(36).slice(2)),lesson:String(s.lesson||''),label:String(s.label||'Step'),id:s.id,start:+s.start||0,end:s.end!=null&&Number.isFinite(+s.end)?+s.end:null,note:String(s.note||''),...(s.vtitle?{vtitle:String(s.vtitle)}:{})}));
-const thumb=id=>`https://i.ytimg.com/vi/${encodeURIComponent(id)}/mqdefault.jpg`;
+const thumb=id=>`https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
 function renderSteps(){
   const n=steps.length,d=steps.filter(s=>done.ids.includes(s.uid)).length;
   $('count').textContent=n?`${d} of ${n} done today`:'';
   $('ring').style.setProperty('--p',n?Math.round(d/n*100):0);$('ringTxt').textContent=n?`${d}/${n}`:'0';
-  const lessonStats={};steps.forEach(s=>{const k=s.lesson||'Other';(lessonStats[k]??={n:0,d:0}).n++;if(done.ids.includes(s.uid))lessonStats[k].d++});
-  $('steps').innerHTML=n?steps.map((s,i)=>{const isD=done.ids.includes(s.uid),k=s.lesson||'Other';
-    const head=i===0||k!==(steps[i-1].lesson||'Other')?`<li class="lesson"><span>${esc(k)}</span><i><b style="width:${lessonStats[k].d/lessonStats[k].n*100}%"></b></i><span>${lessonStats[k].d}/${lessonStats[k].n}</span></li>`:'';
-    const tc=s.end!=null?`${fmt(s.start||0)}–${fmt(s.end)}`:`from ${fmt(s.start||0)}`;
-    return head+`<li class="card${isD?' done':''}${s.uid===nowUid?' now':''}">
-      <a class="thumb" href="${esc(clipUrl(s))}" target="_blank" rel="noopener" data-a="open" data-i="${i}" aria-label="Play ${esc(s.label)}">
-        <img src="${thumb(s.id)}" alt="" loading="lazy" onerror="this.remove()"><span class="n">${i+1}</span><span class="tc">${tc}</span>
-        <span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></a>
-      <div><h3>${esc(s.label)}</h3>${s.vtitle?`<div class="vt">${esc(s.vtitle)}</div>`:''}${s.note?`<p class="note">${esc(s.note)}</p>`:''}</div>
-      <button class="tick" type="button" data-a="done" data-i="${i}" aria-label="Mark ${esc(s.label)} ${isD?'not done':'done'}" title="Mark done">✓</button>
-    </li>`}).join(''):`<li class="empty">No clips yet. Add them to routine.json in this folder.</li>`;
+  if(!n){$('steps').innerHTML='<li class="empty">No clips yet. Add them to routine.json.</li>';return}
+  // sections → runs of consecutive clips from the same video
+  const out=[];let i=0;
+  while(i<n){const k=steps[i].lesson||'Other';let j=i;while(j<n&&(steps[j].lesson||'Other')===k)j++;
+    const sec=steps.slice(i,j),sd=sec.filter(s=>done.ids.includes(s.uid)).length;
+    out.push(`<li class="lesson"><span>${esc(k)}</span><i><b style="width:${sd/sec.length*100}%"></b></i><span>${sd}/${sec.length}</span></li>`);
+    let g=i;while(g<j){let h=g;while(h<j&&steps[h].id===steps[g].id)h++;
+      const grp=steps.slice(g,h),first=steps[g],allD=grp.every(s=>done.ids.includes(s.uid)),isNow=grp.some(s=>s.uid===nowUid);
+      const startAt=grp.findIndex(s=>!done.ids.includes(s.uid)),pi=g+(startAt<0?0:startAt);
+      const vt=grp.find(s=>s.vtitle)?.vtitle||'';
+      out.push(`<li class="vgroup${allD?' alldone':''}${isNow?' now':''}">
+        <a class="thumb" href="${esc(clipUrl(steps[pi]))}" target="_blank" rel="noopener" data-a="open" data-i="${pi}" aria-label="Play ${esc(steps[pi].label)}">
+          <img src="${thumb(first.id)}" alt="" loading="lazy" onerror="this.remove()"><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>${vt?`<span class="vt">${esc(vt)}</span>`:''}</a>
+        <ol class="chaps">${grp.map((s,x)=>{const idx=g+x,isD=done.ids.includes(s.uid),tc=s.end!=null?`${fmt(s.start||0)} – ${fmt(s.end)}`:`${fmt(s.start||0)} – end`;
+          return `<li class="chap${isD?' done':''}${s.uid===nowUid?' now':''}"><a href="${esc(clipUrl(s))}" target="_blank" rel="noopener" data-a="open" data-i="${idx}"><span class="n">${idx+1}</span><b>${esc(s.label)}</b><span class="tc">${tc}</span>${s.note?`<span class="note">${esc(s.note)}</span>`:''}</a>
+            <button class="tick" type="button" data-a="done" data-i="${idx}" aria-label="Mark ${esc(s.label)} ${isD?'not done':'done'}" title="Mark done">✓</button></li>`}).join('')}</ol></li>`);
+      g=h}
+    i=j}
+  $('steps').innerHTML=out.join('');
 }
 $('steps').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=+b.dataset.i,a=b.dataset.a,s=steps[i];
   if(a==='open'&&LOCAL){e.preventDefault();playStep(i);return}
