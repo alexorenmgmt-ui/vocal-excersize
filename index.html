@@ -112,7 +112,7 @@ body.big .stage{position:sticky;top:16px}
 .chap.sub .n{width:7px;height:7px;justify-self:center;background:var(--mute)}
 .chap.sub b{font-size:10.9px;font-weight:600}
 .chap.sub .tc{font-size:9.5px}
-.chap.sub .tick{width:26px;height:26px;min-height:26px;font-size:12px}
+.tick-sp{width:32px}
 .chap.sub.now .n{background:var(--coral)}
 .chap.done .tick{background:var(--coral);border-color:var(--coral);color:#fff}
 .empty{border:2px dashed var(--line);border-radius:14px;padding:22px;color:var(--mute)}
@@ -296,7 +296,7 @@ async function lookupTitles(){const need=[...new Set(steps.map(s=>s.id))].filter
     try{const r=await fetch(u);if(!r.ok)continue;const j=await r.json();if(j&&typeof j.title==='string'&&j.title){titles[id]=j.title.slice(0,200);got=true;break}}catch{}}}
   if(got){store.set('vw.titles',titles);renderSteps()}}
 function renderSteps(){
-  const leaves=steps.filter(isLeaf),n=leaves.length,d=leaves.filter(isDone).length;
+  const leaves=steps.filter(s=>!s.parent),n=leaves.length,d=leaves.filter(isDone).length;
   const numOf={};let c=0;steps.forEach(s=>{if(!s.parent)numOf[s.uid]=++c});
   $('count').textContent=n?`${d} of ${n} done today`:'';
   $('ring').style.setProperty('--p',n?Math.round(d/n*100):0);$('ringTxt').textContent=n?`${d}/${n}`:'0';
@@ -304,7 +304,7 @@ function renderSteps(){
   // sections → runs of consecutive clips from the same video
   const out=[];let i=0;
   const N=steps.length;while(i<N){const k=steps[i].lesson||'Other';let j=i;while(j<N&&(steps[j].lesson||'Other')===k)j++;
-    const sec=steps.slice(i,j).filter(isLeaf),sd=sec.filter(isDone).length;
+    const sec=steps.slice(i,j).filter(s=>!s.parent),sd=sec.filter(isDone).length;
     out.push(`<li class="lesson"><span>${esc(k)}</span><i><b style="width:${sd/sec.length*100}%"></b></i><span>${sd}/${sec.length}</span></li>`);
     let g=i;while(g<j){let h=g;while(h<j&&steps[h].id===steps[g].id)h++;
       const grp=steps.slice(g,h),first=steps[g],allD=grp.every(isDone),isNow=grp.some(s=>s.uid===nowUid);
@@ -316,7 +316,7 @@ function renderSteps(){
         <h4 class="vtitle">${esc(vt)}</h4>
         <ol class="chaps">${grp.map((s,x)=>{const idx=g+x,isD=isDone(s),sub=!!s.parent,tc=s.end!=null?`${fmt(s.start||0)} – ${fmt(s.end)}`:`${fmt(s.start||0)} – end`;
           return `<li class="chap${sub?' sub':''}${isD?' done':''}${s.uid===nowUid?' now':''}"><a href="${esc(clipUrl(s))}" target="_blank" rel="noopener" data-a="open" data-i="${idx}"><span class="n">${sub?'':numOf[s.uid]}</span><b>${esc(s.label)}</b><span class="tc">${tc}</span>${s.note?`<span class="note">${esc(s.note)}</span>`:''}</a>
-            <button class="tick" type="button" data-a="done" data-i="${idx}" aria-label="Mark ${esc(s.label)} ${isD?'not done':'done'}" title="Mark done">✓</button></li>`}).join('')}</ol></li>`);
+            ${sub?'<span class="tick-sp" aria-hidden="true"></span>':`<button class="tick" type="button" data-a="done" data-i="${idx}" aria-label="Mark ${esc(s.label)} ${isD?'not done':'done'}" title="Mark done">✓</button>`}</li>`}).join('')}</ol></li>`);
       g=h}
     i=j}
   $('steps').innerHTML=out.join('');
