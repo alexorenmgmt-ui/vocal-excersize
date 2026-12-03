@@ -935,6 +935,101 @@
       "start": 527,
       "end": null,
       "note": ""
+    },
+    {
+      "uid": "bg1",
+      "lesson": "Breath Support",
+      "label": "Good vs. bad breath support: intro and explanation",
+      "id": "fLUYuhYrxd8",
+      "start": 0,
+      "end": 260,
+      "note": ""
+    },
+    {
+      "uid": "bg1a",
+      "lesson": "Breath Support",
+      "label": "Intro",
+      "id": "fLUYuhYrxd8",
+      "start": 0,
+      "end": 48,
+      "note": "",
+      "parent": "bg1"
+    },
+    {
+      "uid": "bg1b",
+      "lesson": "Breath Support",
+      "label": "What is breath support?",
+      "id": "fLUYuhYrxd8",
+      "start": 48,
+      "end": 115,
+      "note": "",
+      "parent": "bg1"
+    },
+    {
+      "uid": "bg1c",
+      "lesson": "Breath Support",
+      "label": "No support",
+      "id": "fLUYuhYrxd8",
+      "start": 115,
+      "end": 190,
+      "note": "",
+      "parent": "bg1"
+    },
+    {
+      "uid": "bg1d",
+      "lesson": "Breath Support",
+      "label": "Bad support",
+      "id": "fLUYuhYrxd8",
+      "start": 190,
+      "end": 243,
+      "note": "",
+      "parent": "bg1"
+    },
+    {
+      "uid": "bg1e",
+      "lesson": "Breath Support",
+      "label": "Good support",
+      "id": "fLUYuhYrxd8",
+      "start": 243,
+      "end": 260,
+      "note": "",
+      "parent": "bg1"
+    },
+    {
+      "uid": "bg2",
+      "lesson": "Breath Support",
+      "label": "Exercise 1",
+      "id": "fLUYuhYrxd8",
+      "start": 260,
+      "end": 346,
+      "note": ""
+    },
+    {
+      "uid": "bg3",
+      "lesson": "Breath Support",
+      "label": "Exercise 2",
+      "id": "fLUYuhYrxd8",
+      "start": 346,
+      "end": 490,
+      "note": ""
+    },
+    {
+      "uid": "bg4",
+      "lesson": "Breath Support",
+      "label": "Exercise 3",
+      "id": "fLUYuhYrxd8",
+      "start": 490,
+      "end": 549,
+      "note": ""
+    },
+    {
+      "uid": "bg5",
+      "lesson": "Breath Support",
+      "label": "Bonus tip",
+      "id": "fLUYuhYrxd8",
+      "start": 549,
+      "end": null,
+      "note": ""
     }
   ]
 }
