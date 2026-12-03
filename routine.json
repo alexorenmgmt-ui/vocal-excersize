@@ -153,6 +153,69 @@
       "start": 265,
       "end": 406,
       "note": ""
+    },
+    {
+      "uid": "s1",
+      "lesson": "Strength Training",
+      "label": "Strength training: explanation and intro",
+      "id": "Jk-ItSzlRjI",
+      "start": 0,
+      "end": 103,
+      "note": ""
+    },
+    {
+      "uid": "s2",
+      "lesson": "Strength Training",
+      "label": "Descending \"E\" with a light glottal",
+      "id": "Jk-ItSzlRjI",
+      "start": 108,
+      "end": 202,
+      "note": ""
+    },
+    {
+      "uid": "s3",
+      "lesson": "Strength Training",
+      "label": "Continuous \"EE\", light glottal on the first note",
+      "id": "Jk-ItSzlRjI",
+      "start": 202,
+      "end": 277,
+      "note": ""
+    },
+    {
+      "uid": "s4",
+      "lesson": "Strength Training",
+      "label": "Continuous \"EE\", no glottal",
+      "id": "Jk-ItSzlRjI",
+      "start": 277,
+      "end": 330,
+      "note": ""
+    },
+    {
+      "uid": "s5",
+      "lesson": "Strength Training",
+      "label": "\"EH\" and \"AH\" with a light glottal on each note",
+      "id": "Jk-ItSzlRjI",
+      "start": 330,
+      "end": 408,
+      "note": ""
+    },
+    {
+      "uid": "s6",
+      "lesson": "Strength Training",
+      "label": "\"EE\" to \"AH\" with a light glottal on \"EE\"",
+      "id": "Jk-ItSzlRjI",
+      "start": 408,
+      "end": 458,
+      "note": ""
+    },
+    {
+      "uid": "s7",
+      "lesson": "Strength Training",
+      "label": "\"EE\" to \"AH\" without a glottal",
+      "id": "Jk-ItSzlRjI",
+      "start": 458,
+      "end": null,
+      "note": ""
     }
   ]
 }
