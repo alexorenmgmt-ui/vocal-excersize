@@ -216,6 +216,103 @@
       "start": 458,
       "end": null,
       "note": ""
+    },
+    {
+      "uid": "o1",
+      "lesson": "Vocal Onset",
+      "label": "Vocal onset: intro and explanation",
+      "id": "zD93yklO9yE",
+      "start": 0,
+      "end": 545,
+      "note": ""
+    },
+    {
+      "uid": "o1a",
+      "lesson": "Vocal Onset",
+      "label": "Intro",
+      "id": "zD93yklO9yE",
+      "start": 0,
+      "end": 32,
+      "note": "",
+      "parent": "o1"
+    },
+    {
+      "uid": "o1b",
+      "lesson": "Vocal Onset",
+      "label": "Importance of the onset",
+      "id": "zD93yklO9yE",
+      "start": 32,
+      "end": 80,
+      "note": "",
+      "parent": "o1"
+    },
+    {
+      "uid": "o1c",
+      "lesson": "Vocal Onset",
+      "label": "4 types of onsets",
+      "id": "zD93yklO9yE",
+      "start": 80,
+      "end": 111,
+      "note": "",
+      "parent": "o1"
+    },
+    {
+      "uid": "o1d",
+      "lesson": "Vocal Onset",
+      "label": "Breathy onset",
+      "id": "zD93yklO9yE",
+      "start": 111,
+      "end": 266,
+      "note": "",
+      "parent": "o1"
+    },
+    {
+      "uid": "o1e",
+      "lesson": "Vocal Onset",
+      "label": "Glottal onset",
+      "id": "zD93yklO9yE",
+      "start": 266,
+      "end": 353,
+      "note": "",
+      "parent": "o1"
+    },
+    {
+      "uid": "o1f",
+      "lesson": "Vocal Onset",
+      "label": "Vocal fry",
+      "id": "zD93yklO9yE",
+      "start": 353,
+      "end": 400,
+      "note": "",
+      "parent": "o1"
+    },
+    {
+      "uid": "o1g",
+      "lesson": "Vocal Onset",
+      "label": "Balanced onset and exercises",
+      "id": "zD93yklO9yE",
+      "start": 400,
+      "end": 545,
+      "note": "",
+      "parent": "o1"
+    },
+    {
+      "uid": "o2",
+      "lesson": "Vocal Onset",
+      "label": "Exercise 1",
+      "id": "zD93yklO9yE",
+      "start": 545,
+      "end": 611,
+      "note": ""
+    },
+    {
+      "uid": "o3",
+      "lesson": "Vocal Onset",
+      "label": "Exercise 2",
+      "id": "zD93yklO9yE",
+      "start": 611,
+      "end": 668,
+      "note": ""
     }
   ]
 }
