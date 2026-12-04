@@ -751,6 +751,130 @@
       "note": ""
     },
     {
+      "uid": "vp0",
+      "lesson": "Resonance",
+      "label": "Vocal placement: explanation",
+      "id": "xx_3LbFqif8",
+      "start": 0,
+      "end": 316,
+      "note": ""
+    },
+    {
+      "uid": "vp0a",
+      "lesson": "Resonance",
+      "label": "What vocal placement is, and why it matters",
+      "id": "xx_3LbFqif8",
+      "start": 0,
+      "end": 55,
+      "note": "",
+      "parent": "vp0"
+    },
+    {
+      "uid": "vp0b",
+      "lesson": "Resonance",
+      "label": "What throat placement sounds like",
+      "id": "xx_3LbFqif8",
+      "start": 55,
+      "end": 104,
+      "note": "",
+      "parent": "vp0"
+    },
+    {
+      "uid": "vp0c",
+      "lesson": "Resonance",
+      "label": "Why throat and nasal habits cause strain",
+      "id": "xx_3LbFqif8",
+      "start": 104,
+      "end": 231,
+      "note": "",
+      "parent": "vp0"
+    },
+    {
+      "uid": "vp0d",
+      "lesson": "Resonance",
+      "label": "Forward placement explained",
+      "id": "xx_3LbFqif8",
+      "start": 231,
+      "end": 316,
+      "note": "",
+      "parent": "vp0"
+    },
+    {
+      "uid": "vp1",
+      "lesson": "Resonance",
+      "label": "Exercise 1: humming to find the vibration",
+      "id": "xx_3LbFqif8",
+      "start": 316,
+      "end": 431,
+      "note": ""
+    },
+    {
+      "uid": "vp2",
+      "lesson": "Resonance",
+      "label": "Exercise 2: hum to MO",
+      "id": "xx_3LbFqif8",
+      "start": 431,
+      "end": 475,
+      "note": ""
+    },
+    {
+      "uid": "vp3",
+      "lesson": "Resonance",
+      "label": "Exercise 3: hum to AH",
+      "id": "xx_3LbFqif8",
+      "start": 475,
+      "end": 552,
+      "note": ""
+    },
+    {
+      "uid": "vp4",
+      "lesson": "Resonance",
+      "label": "Exercise 4: NG to OO",
+      "id": "xx_3LbFqif8",
+      "start": 552,
+      "end": 733,
+      "note": ""
+    },
+    {
+      "uid": "vp5",
+      "lesson": "Resonance",
+      "label": "Placement tips",
+      "id": "xx_3LbFqif8",
+      "start": 733,
+      "end": null,
+      "note": ""
+    },
+    {
+      "uid": "vp5a",
+      "lesson": "Resonance",
+      "label": "Feel it, don't just listen",
+      "id": "xx_3LbFqif8",
+      "start": 733,
+      "end": 801,
+      "note": "",
+      "parent": "vp5"
+    },
+    {
+      "uid": "vp5b",
+      "lesson": "Resonance",
+      "label": "Breath: the engine behind placement",
+      "id": "xx_3LbFqif8",
+      "start": 801,
+      "end": 870,
+      "note": "",
+      "parent": "vp5"
+    },
+    {
+      "uid": "vp5c",
+      "lesson": "Resonance",
+      "label": "Tricks to stop singing from your throat",
+      "id": "xx_3LbFqif8",
+      "start": 870,
+      "end": null,
+      "note": "",
+      "parent": "vp5"
+    },
+    {
       "uid": "t1",
       "lesson": "Tongue",
       "label": "The tongue: where tension often begins in singing",
@@ -1228,6 +1352,138 @@
       "note": ""
     },
     {
+      "uid": "wv0",
+      "lesson": "Strength Training",
+      "label": "Weak voice: intro and explanation",
+      "id": "Q9vzjP4hjPM",
+      "start": 0,
+      "end": 220,
+      "note": ""
+    },
+    {
+      "uid": "wv0a",
+      "lesson": "Strength Training",
+      "label": "Intro",
+      "id": "Q9vzjP4hjPM",
+      "start": 0,
+      "end": 55,
+      "note": "",
+      "parent": "wv0"
+    },
+    {
+      "uid": "wv0b",
+      "lesson": "Strength Training",
+      "label": "The weak voice",
+      "id": "Q9vzjP4hjPM",
+      "start": 55,
+      "end": 220,
+      "note": "",
+      "parent": "wv0"
+    },
+    {
+      "uid": "wv1",
+      "lesson": "Strength Training",
+      "label": "Causes of weak singing",
+      "id": "Q9vzjP4hjPM",
+      "start": 220,
+      "end": 314,
+      "note": ""
+    },
+    {
+      "uid": "wv1a",
+      "lesson": "Strength Training",
+      "label": "Cause 1",
+      "id": "Q9vzjP4hjPM",
+      "start": 220,
+      "end": 240,
+      "note": "",
+      "parent": "wv1"
+    },
+    {
+      "uid": "wv1b",
+      "lesson": "Strength Training",
+      "label": "Cause 2",
+      "id": "Q9vzjP4hjPM",
+      "start": 240,
+      "end": 267,
+      "note": "",
+      "parent": "wv1"
+    },
+    {
+      "uid": "wv1c",
+      "lesson": "Strength Training",
+      "label": "Cause 3",
+      "id": "Q9vzjP4hjPM",
+      "start": 267,
+      "end": 291,
+      "note": "",
+      "parent": "wv1"
+    },
+    {
+      "uid": "wv1d",
+      "lesson": "Strength Training",
+      "label": "Cause 4",
+      "id": "Q9vzjP4hjPM",
+      "start": 291,
+      "end": 314,
+      "note": "",
+      "parent": "wv1"
+    },
+    {
+      "uid": "wv2",
+      "lesson": "Strength Training",
+      "label": "Solutions",
+      "id": "Q9vzjP4hjPM",
+      "start": 314,
+      "end": 439,
+      "note": ""
+    },
+    {
+      "uid": "wv3",
+      "lesson": "Strength Training",
+      "label": "Exercise 1",
+      "id": "Q9vzjP4hjPM",
+      "start": 439,
+      "end": 525,
+      "note": ""
+    },
+    {
+      "uid": "wv4",
+      "lesson": "Strength Training",
+      "label": "Exercise 2",
+      "id": "Q9vzjP4hjPM",
+      "start": 525,
+      "end": 626,
+      "note": ""
+    },
+    {
+      "uid": "wv5",
+      "lesson": "Strength Training",
+      "label": "Exercise 3",
+      "id": "Q9vzjP4hjPM",
+      "start": 626,
+      "end": 658,
+      "note": ""
+    },
+    {
+      "uid": "wv6",
+      "lesson": "Strength Training",
+      "label": "Exercise 4",
+      "id": "Q9vzjP4hjPM",
+      "start": 658,
+      "end": 704,
+      "note": ""
+    },
+    {
+      "uid": "wv7",
+      "lesson": "Strength Training",
+      "label": "Troubleshooting",
+      "id": "Q9vzjP4hjPM",
+      "start": 704,
+      "end": null,
+      "note": ""
+    },
+    {
       "uid": "o1",
       "lesson": "Vocal Onset",
       "label": "Vocal onset: intro and explanation",
@@ -1325,6 +1581,51 @@
       "note": ""
     },
     {
+      "uid": "w1",
+      "lesson": "Throat Tension",
+      "label": "My #1 vocal exercise: intro",
+      "id": "WlwrBV-CZs4",
+      "start": 0,
+      "end": 39,
+      "note": ""
+    },
+    {
+      "uid": "w2",
+      "lesson": "Throat Tension",
+      "label": "The exercise: how to do it",
+      "id": "WlwrBV-CZs4",
+      "start": 39,
+      "end": 138,
+      "note": ""
+    },
+    {
+      "uid": "w3",
+      "lesson": "Throat Tension",
+      "label": "Exercise 1",
+      "id": "WlwrBV-CZs4",
+      "start": 138,
+      "end": 196,
+      "note": ""
+    },
+    {
+      "uid": "w4",
+      "lesson": "Throat Tension",
+      "label": "Exercise 2",
+      "id": "WlwrBV-CZs4",
+      "start": 196,
+      "end": 327,
+      "note": ""
+    },
+    {
+      "uid": "w5",
+      "lesson": "Throat Tension",
+      "label": "How to apply to songs: Victoria's demos",
+      "id": "WlwrBV-CZs4",
+      "start": 327,
+      "end": null,
+      "note": ""
+    },
+    {
       "uid": "h1",
       "lesson": "Throat Tension",
       "label": "Throat tension: intro and explanation",
@@ -1400,47 +1701,96 @@
       "note": ""
     },
     {
-      "uid": "w1",
-      "lesson": "Throat Tension",
-      "label": "My #1 vocal exercise: intro",
-      "id": "WlwrBV-CZs4",
+      "uid": "nk0",
+      "lesson": "Neck Tension",
+      "label": "Neck tension: intro and the main cause",
+      "id": "Eb74aHkk29M",
       "start": 0,
-      "end": 39,
+      "end": 220,
       "note": ""
     },
     {
-      "uid": "w2",
-      "lesson": "Throat Tension",
-      "label": "The exercise: how to do it",
-      "id": "WlwrBV-CZs4",
-      "start": 39,
-      "end": 138,
-      "note": ""
+      "uid": "nk0a",
+      "lesson": "Neck Tension",
+      "label": "Intro",
+      "id": "Eb74aHkk29M",
+      "start": 0,
+      "end": 81,
+      "note": "",
+      "parent": "nk0"
     },
     {
-      "uid": "w3",
-      "lesson": "Throat Tension",
+      "uid": "nk0b",
+      "lesson": "Neck Tension",
+      "label": "The main reason for neck tension while singing",
+      "id": "Eb74aHkk29M",
+      "start": 81,
+      "end": 220,
+      "note": "",
+      "parent": "nk0"
+    },
+    {
+      "uid": "nk1",
+      "lesson": "Neck Tension",
       "label": "Exercise 1",
-      "id": "WlwrBV-CZs4",
-      "start": 138,
-      "end": 196,
+      "id": "Eb74aHkk29M",
+      "start": 220,
+      "end": 325,
       "note": ""
     },
     {
-      "uid": "w4",
-      "lesson": "Throat Tension",
+      "uid": "nk2",
+      "lesson": "Neck Tension",
       "label": "Exercise 2",
-      "id": "WlwrBV-CZs4",
-      "start": 196,
-      "end": 327,
+      "id": "Eb74aHkk29M",
+      "start": 325,
+      "end": 466,
       "note": ""
     },
     {
-      "uid": "w5",
-      "lesson": "Throat Tension",
-      "label": "How to apply to songs: Victoria's demos",
-      "id": "WlwrBV-CZs4",
-      "start": 327,
+      "uid": "nk2a",
+      "lesson": "Neck Tension",
+      "label": "Exercise 2",
+      "id": "Eb74aHkk29M",
+      "start": 325,
+      "end": 374,
+      "note": "",
+      "parent": "nk2"
+    },
+    {
+      "uid": "nk2b",
+      "lesson": "Neck Tension",
+      "label": "Exercise 2a",
+      "id": "Eb74aHkk29M",
+      "start": 374,
+      "end": 466,
+      "note": "",
+      "parent": "nk2"
+    },
+    {
+      "uid": "nk3",
+      "lesson": "Neck Tension",
+      "label": "Another tip to relieve neck tension",
+      "id": "Eb74aHkk29M",
+      "start": 466,
+      "end": 509,
+      "note": ""
+    },
+    {
+      "uid": "nk4",
+      "lesson": "Neck Tension",
+      "label": "Exercise 3",
+      "id": "Eb74aHkk29M",
+      "start": 509,
+      "end": 577,
+      "note": ""
+    },
+    {
+      "uid": "nk5",
+      "lesson": "Neck Tension",
+      "label": "Victoria's demos",
+      "id": "Eb74aHkk29M",
+      "start": 577,
       "end": null,
       "note": ""
     },
@@ -1878,6 +2228,422 @@
       "end": null,
       "note": "",
       "parent": "bm2"
+    },
+    {
+      "uid": "bv0",
+      "lesson": "Breath Support",
+      "label": "Breathing: intro and explanation",
+      "id": "Tgt9lyZIbo0",
+      "start": 0,
+      "end": 310,
+      "note": ""
+    },
+    {
+      "uid": "bv0a",
+      "lesson": "Breath Support",
+      "label": "Introduction to vocal issues",
+      "id": "Tgt9lyZIbo0",
+      "start": 0,
+      "end": 36,
+      "note": "",
+      "parent": "bv0"
+    },
+    {
+      "uid": "bv0b",
+      "lesson": "Breath Support",
+      "label": "The impact of poor breathing",
+      "id": "Tgt9lyZIbo0",
+      "start": 36,
+      "end": 98,
+      "note": "",
+      "parent": "bv0"
+    },
+    {
+      "uid": "bv0c",
+      "lesson": "Breath Support",
+      "label": "Proper singing posture",
+      "id": "Tgt9lyZIbo0",
+      "start": 98,
+      "end": 122,
+      "note": "",
+      "parent": "bv0"
+    },
+    {
+      "uid": "bv0d",
+      "lesson": "Breath Support",
+      "label": "Techniques for inhalation",
+      "id": "Tgt9lyZIbo0",
+      "start": 122,
+      "end": 201,
+      "note": "",
+      "parent": "bv0"
+    },
+    {
+      "uid": "bv0e",
+      "lesson": "Breath Support",
+      "label": "Fixing the collapsed chest",
+      "id": "Tgt9lyZIbo0",
+      "start": 201,
+      "end": 265,
+      "note": "",
+      "parent": "bv0"
+    },
+    {
+      "uid": "bv0f",
+      "lesson": "Breath Support",
+      "label": "Understanding breath support",
+      "id": "Tgt9lyZIbo0",
+      "start": 265,
+      "end": 310,
+      "note": "",
+      "parent": "bv0"
+    },
+    {
+      "uid": "bv1",
+      "lesson": "Breath Support",
+      "label": "Vocal exercises for breathing",
+      "id": "Tgt9lyZIbo0",
+      "start": 310,
+      "end": 449,
+      "note": ""
+    },
+    {
+      "uid": "bv2",
+      "lesson": "Breath Support",
+      "label": "Conclusion and practice tips",
+      "id": "Tgt9lyZIbo0",
+      "start": 449,
+      "end": null,
+      "note": ""
+    },
+    {
+      "uid": "bo0",
+      "lesson": "Breath Support",
+      "label": "Intro and the omnidirectional breath",
+      "id": "43VUzocnNcQ",
+      "start": 0,
+      "end": 163,
+      "note": ""
+    },
+    {
+      "uid": "bo0a",
+      "lesson": "Breath Support",
+      "label": "Introduction",
+      "id": "43VUzocnNcQ",
+      "start": 0,
+      "end": 63,
+      "note": "",
+      "parent": "bo0"
+    },
+    {
+      "uid": "bo0b",
+      "lesson": "Breath Support",
+      "label": "Problems with belly breath",
+      "id": "43VUzocnNcQ",
+      "start": 63,
+      "end": 108,
+      "note": "",
+      "parent": "bo0"
+    },
+    {
+      "uid": "bo0c",
+      "lesson": "Breath Support",
+      "label": "The omnidirectional breath",
+      "id": "43VUzocnNcQ",
+      "start": 108,
+      "end": 163,
+      "note": "",
+      "parent": "bo0"
+    },
+    {
+      "uid": "bo1",
+      "lesson": "Breath Support",
+      "label": "Breathing exercise 1",
+      "id": "43VUzocnNcQ",
+      "start": 163,
+      "end": 244,
+      "note": ""
+    },
+    {
+      "uid": "bo2",
+      "lesson": "Breath Support",
+      "label": "Breath support techniques",
+      "id": "43VUzocnNcQ",
+      "start": 244,
+      "end": 298,
+      "note": ""
+    },
+    {
+      "uid": "bo3",
+      "lesson": "Breath Support",
+      "label": "Breathing exercise 2",
+      "id": "43VUzocnNcQ",
+      "start": 298,
+      "end": 364,
+      "note": ""
+    },
+    {
+      "uid": "bo4",
+      "lesson": "Breath Support",
+      "label": "Progressive upright training",
+      "id": "43VUzocnNcQ",
+      "start": 364,
+      "end": 417,
+      "note": ""
+    },
+    {
+      "uid": "bo5",
+      "lesson": "Breath Support",
+      "label": "Applying breath to singing",
+      "id": "43VUzocnNcQ",
+      "start": 417,
+      "end": null,
+      "note": ""
+    },
+    {
+      "uid": "bf0",
+      "lesson": "Breath Support",
+      "label": "Support: intro and how it works",
+      "id": "b27MFq1f0VM",
+      "start": 0,
+      "end": 227,
+      "note": ""
+    },
+    {
+      "uid": "bf0a",
+      "lesson": "Breath Support",
+      "label": "Intro and fundamentals of breathing",
+      "id": "b27MFq1f0VM",
+      "start": 0,
+      "end": 150,
+      "note": "",
+      "parent": "bf0"
+    },
+    {
+      "uid": "bf0b",
+      "lesson": "Breath Support",
+      "label": "Support mechanisms",
+      "id": "b27MFq1f0VM",
+      "start": 150,
+      "end": 227,
+      "note": "",
+      "parent": "bf0"
+    },
+    {
+      "uid": "bf1",
+      "lesson": "Breath Support",
+      "label": "Light support exercises",
+      "id": "b27MFq1f0VM",
+      "start": 227,
+      "end": 345,
+      "note": ""
+    },
+    {
+      "uid": "bf2",
+      "lesson": "Breath Support",
+      "label": "Firm support exercises",
+      "id": "b27MFq1f0VM",
+      "start": 345,
+      "end": 439,
+      "note": ""
+    },
+    {
+      "uid": "bf3",
+      "lesson": "Breath Support",
+      "label": "Athletic vocal control",
+      "id": "b27MFq1f0VM",
+      "start": 439,
+      "end": 518,
+      "note": ""
+    },
+    {
+      "uid": "bf4",
+      "lesson": "Breath Support",
+      "label": "Applying support in a song",
+      "id": "b27MFq1f0VM",
+      "start": 518,
+      "end": 623,
+      "note": ""
+    },
+    {
+      "uid": "bf5",
+      "lesson": "Breath Support",
+      "label": "Conclusion and wrap-up",
+      "id": "b27MFq1f0VM",
+      "start": 623,
+      "end": null,
+      "note": ""
+    },
+    {
+      "uid": "bk0",
+      "lesson": "Breath Support",
+      "label": "Understanding breath support",
+      "id": "p1zgbWpuMvE",
+      "start": 0,
+      "end": 120,
+      "note": ""
+    },
+    {
+      "uid": "bk1",
+      "lesson": "Breath Support",
+      "label": "5 breath support mistakes",
+      "id": "p1zgbWpuMvE",
+      "start": 120,
+      "end": 529,
+      "note": ""
+    },
+    {
+      "uid": "bk1a",
+      "lesson": "Breath Support",
+      "label": "Mistake 1: collapsing chest",
+      "id": "p1zgbWpuMvE",
+      "start": 120,
+      "end": 218,
+      "note": "",
+      "parent": "bk1"
+    },
+    {
+      "uid": "bk1b",
+      "lesson": "Breath Support",
+      "label": "Mistake 2: collapsing ribs",
+      "id": "p1zgbWpuMvE",
+      "start": 218,
+      "end": 379,
+      "note": "",
+      "parent": "bk1"
+    },
+    {
+      "uid": "bk1c",
+      "lesson": "Breath Support",
+      "label": "Mistakes 3 and 4: abdominal",
+      "id": "p1zgbWpuMvE",
+      "start": 379,
+      "end": 452,
+      "note": "",
+      "parent": "bk1"
+    },
+    {
+      "uid": "bk1d",
+      "lesson": "Breath Support",
+      "label": "Mistake 5: locking the abs",
+      "id": "p1zgbWpuMvE",
+      "start": 452,
+      "end": 529,
+      "note": "",
+      "parent": "bk1"
+    },
+    {
+      "uid": "bk2",
+      "lesson": "Breath Support",
+      "label": "Guided support exercises",
+      "id": "p1zgbWpuMvE",
+      "start": 529,
+      "end": 776,
+      "note": ""
+    },
+    {
+      "uid": "bk3",
+      "lesson": "Breath Support",
+      "label": "Singing with support",
+      "id": "p1zgbWpuMvE",
+      "start": 776,
+      "end": null,
+      "note": ""
+    },
+    {
+      "uid": "bs0",
+      "lesson": "Breath Support",
+      "label": "3 breathing secrets: intro",
+      "id": "ioY7qMSuFKY",
+      "start": 0,
+      "end": 35,
+      "note": ""
+    },
+    {
+      "uid": "bs1",
+      "lesson": "Breath Support",
+      "label": "Secret 1: air requirements",
+      "id": "ioY7qMSuFKY",
+      "start": 35,
+      "end": 244,
+      "note": ""
+    },
+    {
+      "uid": "bs1a",
+      "lesson": "Breath Support",
+      "label": "Air requirements",
+      "id": "ioY7qMSuFKY",
+      "start": 35,
+      "end": 92,
+      "note": "",
+      "parent": "bs1"
+    },
+    {
+      "uid": "bs1b",
+      "lesson": "Breath Support",
+      "label": "Breathing exercises",
+      "id": "ioY7qMSuFKY",
+      "start": 92,
+      "end": 244,
+      "note": "",
+      "parent": "bs1"
+    },
+    {
+      "uid": "bs2",
+      "lesson": "Breath Support",
+      "label": "Secret 2: using air",
+      "id": "ioY7qMSuFKY",
+      "start": 244,
+      "end": 365,
+      "note": ""
+    },
+    {
+      "uid": "bs3",
+      "lesson": "Breath Support",
+      "label": "Secret 3: diaphragm myths",
+      "id": "ioY7qMSuFKY",
+      "start": 365,
+      "end": 648,
+      "note": ""
+    },
+    {
+      "uid": "bs3a",
+      "lesson": "Breath Support",
+      "label": "Diaphragm myths",
+      "id": "ioY7qMSuFKY",
+      "start": 365,
+      "end": 462,
+      "note": "",
+      "parent": "bs3"
+    },
+    {
+      "uid": "bs3b",
+      "lesson": "Breath Support",
+      "label": "Support exercises",
+      "id": "ioY7qMSuFKY",
+      "start": 462,
+      "end": 553,
+      "note": "",
+      "parent": "bs3"
+    },
+    {
+      "uid": "bs3c",
+      "lesson": "Breath Support",
+      "label": "Advanced breath control",
+      "id": "ioY7qMSuFKY",
+      "start": 553,
+      "end": 648,
+      "note": "",
+      "parent": "bs3"
+    },
+    {
+      "uid": "bs4",
+      "lesson": "Breath Support",
+      "label": "Conclusion",
+      "id": "ioY7qMSuFKY",
+      "start": 648,
+      "end": null,
+      "note": ""
     },
     {
       "uid": "hv0",

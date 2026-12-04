@@ -216,6 +216,7 @@ body.big .player{padding:26px;gap:20px}body.big .key{font-size:clamp(30px,2.3vw,
 .dirs button[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
 .pat.has-left{padding-left:48px}
 .pat.has-one{padding-right:48px}
+.pats .pat{order:3}.pats [data-p=scale]{order:1}.pats [data-p=long]{order:2}.pats [data-p=chords]{order:5}
 .pat.has-three{padding-right:90px;padding-left:44px}
 .dirs button.txt{min-width:28px}
 .pat.has-three .asc{width:28px;height:28px;min-height:28px;left:7px}
@@ -310,7 +311,8 @@ const PATTERNS={
   arch:{name:'1 2 3 4 5 4 3 2 1',sub:'Up and back down',deg:[1,2,3,4,5,4,3,2,1],len:1},
   five:{name:'1 5 1',sub:'Slowed down, long notes',deg:[1,5,1],len:2},
   three:{name:'1 3 1',sub:'Short arch',deg:[1,3,1],len:1},
-  intervals:{name:'1 2 1 2 1 … 1 7 1 7 1',sub:'Intervals, 2nd to 7th, with a pause between each',phrases:[2,3,4,5,6,7].map(k=>[1,k,1,k,1]),len:1}
+  intervals:{name:'1 2 1 2 1 … 1 7 1 7 1',sub:'Intervals, 2nd to 7th, with a pause between each',phrases:[2,3,4,5,6,7].map(k=>[1,k,1,k,1]),len:1},
+  chords:{name:'Chord climb',sub:'1-3-5 chord, 2 beats each',deg:[1,3,5],len:2,chordOnly:true}
 };
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -497,6 +499,7 @@ function renderPats(){const isScale=cfg.pat==='up'||cfg.pat==='arch',sh=cfg.pat=
    `<div class="pat has-dirs" role="button" tabindex="0" data-p="ivl" aria-pressed="${cfg.pat==='five'||cfg.pat==='three'}">${IVL[iv].name}<small>${IVL[iv].sub}</small>
       <span class="dirs" role="group" aria-label="Interval"><button type="button" class="txt" data-ivl="three" aria-pressed="${iv==='three'}" aria-label="Major 3rd">3rd</button><button type="button" class="txt" data-ivl="five" aria-pressed="${iv==='five'}" aria-label="Perfect 5th">5th</button></span></div>`+
    `<div class="pat" role="button" tabindex="0" data-p="intervals" aria-pressed="${cfg.pat==='intervals'}">Intervals<small>2nds to 7ths</small></div>`+
+   `<div class="pat" role="button" tabindex="0" data-p="chords" aria-pressed="${cfg.pat==='chords'}">Chord climb<small>1-3-5 chord · 2 beats</small></div>`+
    `<div class="pat has-left has-three" role="button" tabindex="0" data-p="long" aria-pressed="${cfg.pat==='long'}">
       <button type="button" class="asc" data-lasc aria-label="${cfg.longDesc?'Descending: switch to ascending':'Ascending: switch to descending'}" title="${cfg.longDesc?'Descending':'Ascending'}">${cfg.longDesc?IC.down:IC.up}</button>
       <span class="t">${cfg.longN||7}-note scale</span><small>${longSeq()}</small>
@@ -518,6 +521,7 @@ bind();
 let root=cfg.start,dir=1,ctx=null,master=null,playing=false,timer=null,nextT=0,queue=[],visQ=[],raf=null,reps=0;
 function buildRound(){ // events for one round at current root
   const p=curPat(),ev=[];
+  if(p.chordOnly){ev.push({chord:true,main:true,beats:p.len,root,end:true,dir});return ev}
   if(cfg.cue)ev.push({chord:true,beats:1.5,root});
   let phrases=p.phrases||[p.deg];
   if((cfg.pat==='up'||cfg.pat==='arch')&&cfg.desc)phrases=phrases.map(ph=>ph.map(d=>6-d));
@@ -556,7 +560,7 @@ function schedule(){if(!playing){clearInterval(timer);timer=null;return}const be
   while(nextT<ctx.currentTime+.15){
     if(!queue.length)queue=buildRound();
     const e=queue.shift(),dur=e.beats*beat;
-    if(e.chord)chordDegs().map(d=>MAJ[d-1]).forEach(x=>tone(e.root+x,nextT,dur*.8,.13));
+    if(e.chord)chordDegs().map(d=>MAJ[d-1]).forEach(x=>tone(e.root+x,nextT,dur*(e.main?.92:.8),e.main?.2:.13));
     else if(!e.rest)tone(e.midi,nextT,dur*.9,.3);
     visQ.push({t:nextT,e});nextT+=dur;
     if(e.end){reps++;if(!advance()){visQ.push({t:nextT,stop:true});timer&&clearInterval(timer);timer=null;return}}
@@ -566,7 +570,7 @@ function frame(){if(!playing)return;const now=ctx.currentTime;
   raf=requestAnimationFrame(frame)}
 let shownRoot=null,shownDir=1,taps=[],tapResume=false,tapDone=null;
 function show(e){shownRoot=e.root;shownDir=e.dir;paintKey(e.root,e.rest?null:e.deg,e.chord);
-  if(e.rest)$('status').textContent='Breathe…';else if(e.chord)$('status').textContent='Listen for the key';else $('status').textContent='Sing: '+NAMES[e.midi%12]}
+  if(e.rest)$('status').textContent='Breathe…';else if(e.chord)$('status').textContent=e.main?`Chord: ${NAMES[e.root%12]} major`:'Listen for the key';else $('status').textContent='Sing: '+NAMES[e.midi%12]}
 function paintKey(r,deg,chord){
   $('keyName').firstChild.textContent=NAMES[r%12]+' major';
   const P=curPat(),pd=P.phrases?P.phrases.flat():P.deg,nd=Math.max(5,...pd),sc=MAJ.slice(0,nd);
