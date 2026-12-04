@@ -32,41 +32,46 @@ label{font-size:13px;color:var(--mute);font-weight:700;display:block;margin-bott
 .bigbtn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;font-size:15px}
 .bigbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bigbtn[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
-.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"vid player" "routine player";gap:20px;padding:16px max(4vw,16px) 40px;max-width:1320px;align-items:start}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"vid player" "routine player";gap:20px;padding:20px max(4vw,16px) 40px;max-width:1320px;align-items:start}
 .routine{grid-area:routine}.player{grid-area:player}.stage{grid-area:vid}
 body.big .wrap{max-width:none;grid-template-columns:minmax(320px,.9fr) minmax(0,2.4fr) minmax(380px,1fr);grid-template-areas:"routine vid player"}
 body.big:not(.local) .wrap{grid-template-columns:minmax(0,1fr) minmax(380px,.8fr);grid-template-areas:"routine player"}
 @media(max-width:1100px){body.big .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"vid vid" "routine player"}}
 @media(max-width:900px){.wrap,body.big .wrap,body.big:not(.local) .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"vid" "player" "routine"}}
 </style>
-<header class="top">
-  <h1>Daily vocal warm-up</h1>
-  <button type="button" class="bigbtn" id="bigBtn" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Big screen</span></button>
-</header>
 <main class="wrap">
 
 <style>
-.stage{display:grid;gap:12px}
+.stage{display:flex;flex-direction:column;gap:12px}
 .stage[hidden]{display:none}
 .frame{position:relative;aspect-ratio:16/9;background:#05090a;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
 .frame iframe,.frame>#yt{position:absolute;inset:0;width:100%;height:100%;border:0}
 .idle{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#9fb3b5;padding:20px;background:radial-gradient(ellipse at 50% 40%,#17363b,#05090a 70%)}
 .idle b{display:block;font:800 clamp(20px,2.4vw,30px) Archivo,sans-serif;color:#fff;margin-bottom:6px}
 .idle[hidden]{display:none}
-.notes{border:1px solid var(--line);border-left:4px solid var(--coral);border-radius:12px;padding:10px 14px;background:light-dark(#fffaf8,#121c1f);display:grid;gap:8px}
+.notes{flex:1;min-height:160px;overflow:auto;border:1px solid var(--line);border-radius:16px;padding:18px 22px;background:light-dark(#fffaf8,#111b1e);display:grid;align-content:start;gap:16px}
 .notes[hidden]{display:none}
-.notes .nk{font:800 12px Archivo,sans-serif;color:var(--coral);letter-spacing:.02em;display:block;margin-bottom:2px}
-.notes p{margin:0;font-size:15px;line-height:1.5;white-space:pre-line}
+.notes h3{margin:0;font:800 18px Archivo,sans-serif;display:flex;align-items:center;gap:8px}
+.notes h3::before{content:'';width:4px;height:18px;border-radius:2px;background:var(--coral)}
+.notes .nk{font:800 13px Archivo,sans-serif;color:var(--coral);display:block;margin-bottom:4px}
+.notes .none{color:var(--mute);font-size:16px}
+.notes p{margin:0;font-size:18px;line-height:1.6;white-space:pre-line;max-width:70ch}
 .speeds{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .speeds .k{font-size:13px;color:var(--mute);font-weight:700;margin-right:4px}
-.speeds button{min-height:38px;min-width:54px;padding:0 10px;font-size:14px;font-variant-numeric:tabular-nums}
+.speeds button{min-height:36px;min-width:44px;padding:0 7px;font-size:13px;font-variant-numeric:tabular-nums}
+.speeds{gap:4px;flex-wrap:nowrap}
 .speeds .cur{font:800 18px Archivo,sans-serif;min-width:3.2em;font-variant-numeric:tabular-nums}
 .speeds button[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
 .speeds button:disabled{opacity:.4}
-.nowbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nowbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.nowbar .np{flex:1 1 220px;min-width:0}
+.nowbar .speeds{flex:0 0 auto}
+.nowbar .btns{flex:0 0 auto;flex-wrap:nowrap;margin-left:auto}
 .nowbar .k{font-size:13px;color:var(--mute);font-weight:700}
-.nowbar b{display:block;font:800 clamp(17px,1.6vw,24px)/1.15 Archivo,sans-serif}
-.nowbar .btns button{font-size:15px}
+.nowbar b{display:block;font:800 clamp(15px,1.2vw,20px)/1.2 Archivo,sans-serif;overflow:hidden;text-overflow:ellipsis}
+.nowbar .btns button{font-size:14px;padding:0 12px;white-space:nowrap}
+.nowbar .btns{gap:6px}
+.auto{white-space:nowrap}
 .nowbar .btns{align-items:center}
 .auto{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mute);margin:0 4px 0 0;cursor:pointer}
 .auto input{width:18px;height:18px;min-height:18px;accent-color:var(--coral)}
@@ -74,8 +79,8 @@ body.big .stage{position:sticky;top:16px}
 </style>
 <section class="stage" id="vid" hidden aria-label="Video">
   <div class="frame"><div id="yt"></div><div class="idle" id="idle"><div><b>Pick a step to start</b>Your clips play here, and each one stops at its end time.</div></div></div>
-  <div class="speeds" id="speeds" role="group" aria-label="Video speed"></div>
-  <div class="nowbar"><div><span class="k">Now playing</span><b id="nowLabel">Nothing yet</b></div>
+  <div class="nowbar"><div class="np"><span class="k">Now playing</span><b id="nowLabel">Nothing yet</b></div>
+    <div class="speeds" id="speeds" role="group" aria-label="Video speed"></div>
     <div class="btns"><label class="auto" title="When a clip ends, start the next one"><input type="checkbox" id="autoNext"> Auto-play next</label><button type="button" id="keepBtn" disabled title="Keep playing the video past this clip">▶ Keep watching</button><button type="button" id="replayBtn" disabled>↺ Replay clip</button><button type="button" class="primary" id="nextBtn">Next step →</button></div></div>
   <div class="notes" id="notes" hidden aria-live="polite"></div>
 </section>
@@ -84,6 +89,11 @@ body.big .stage{position:sticky;top:16px}
 .routine{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px}
 .rh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .rh h2{font-size:22px}
+.rtl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.rtl h1{font-size:22px;margin:0;white-space:nowrap}
+.rtl .bigbtn{min-height:34px;padding:0 10px;font-size:13px}
+.rtl .bigbtn svg{width:16px;height:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .rh .right{display:flex;align-items:center;gap:8px}
 .ring{--p:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--coral) calc(var(--p)*1%),var(--line) 0);font:800 12px Archivo,sans-serif}
 .ring span{width:33px;height:33px;border-radius:50%;background:var(--card);display:grid;place-items:center}
@@ -149,7 +159,7 @@ details textarea{min-height:110px;font-size:13px;margin:8px 0}
 @media(max-width:520px){.preview{grid-template-columns:110px minmax(0,1fr)}}
 </style>
 <section class="routine" id="routine" aria-labelledby="rt">
-  <div class="rh"><div><h2 id="rt">Routine</h2><div class="sub"><span id="count"></span> <span id="saved"></span></div></div>
+  <div class="rh"><div class="rtl"><h1 id="rt">Daily Vocal Warm-up</h1><button type="button" class="bigbtn" id="bigBtn" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Big screen</span></button><div class="sub sr"><span id="count"></span> <span id="saved"></span></div></div>
     <div class="right"><div class="ring" id="ring" aria-hidden="true"><span id="ringTxt">0</span></div></div></div>
   <ol class="steps" id="steps"></ol>
 </section>
@@ -386,7 +396,7 @@ renderSpeeds();
 // Notes panel: the video's note, the group's note, and this clip's note, whichever exist.
 function showNotes(s){const par=s.parent?steps.find(x=>x.uid===s.parent):null,v=steps.find(x=>x.id===s.id&&x.vnote),out=[];
   if(v)out.push(['This video',v.vnote]);if(par&&par.note)out.push([par.label,par.note]);if(s.note)out.push([s.label,s.note]);
-  $('notes').innerHTML=out.map(([k,t])=>`<div><span class="nk">${esc(k)}</span><p>${esc(t)}</p></div>`).join('');$('notes').hidden=!out.length}
+  $('notes').innerHTML='<h3>Notes</h3>'+(out.length?out.map(([k,t])=>`<div><span class="nk">${esc(k)}</span><p>${esc(t)}</p></div>`).join(''):'<p class="none">No notes for this clip yet.</p>');$('notes').hidden=false}
 async function playStep(i){const s=steps[i];if(!s)return;curStep=s;nowUid=s.uid;$('vid').hidden=false;$('idle').hidden=true;$('replayBtn').disabled=false;freeRun=false;$('keepBtn').disabled=s.end==null;showNotes(s);$('nowLabel').textContent=s.parent?`${(steps.find(x=>x.uid===s.parent)||{}).label||''} › ${s.label}`:s.label;
   $('nextBtn').disabled=i>=steps.length-1;renderSteps();document.querySelector('.chap.now')?.scrollIntoView({behavior:'smooth',block:'nearest'});
   const opts={videoId:s.id,startSeconds:s.start||0};if(s.end!=null)opts.endSeconds=s.end;
@@ -625,7 +635,7 @@ root=cfg.start;syncRange();paintKey(root,null,false);
   .routine>.rh{flex:none}
   .steps{flex:1;min-height:0;overflow-y:auto;grid-auto-rows:max-content;align-content:start;overscroll-behavior:contain;padding-right:4px;margin-right:-4px;scrollbar-width:thin}
   .player{position:static;align-self:start;max-height:100%;overflow:auto}
-  .stage{position:static;align-self:start}
+  .stage{position:static;align-self:stretch;min-height:0}
   .credit{flex:none;padding-bottom:10px}
 }
 @media(min-width:901px) and (max-width:1100px){body.big main.wrap{grid-template-rows:auto minmax(0,1fr)}}
