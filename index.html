@@ -483,6 +483,8 @@ function scaleSeq(){const sh=cfg.pat==='arch'?'arch':(cfg.scaleDir||'arch');
 // Full-scale card: 7 or 9 notes, ascending/descending, one way or there and back (its own settings).
 function longPat(){const n=cfg.longN||7,up=Array.from({length:n},(_,i)=>i+1);let d=cfg.longBack!==false?up.concat(up.slice(0,-1).reverse()):up;
   if(cfg.longDesc)d=d.map(x=>n+1-x);return {deg:d,len:1}}
+// Chord before each round: 1-3-5, plus the top note when a 7- or 9-note scale starts from the top.
+const chordDegs=()=>cfg.pat==='long'&&cfg.longDesc?[1,3,5,cfg.longN||7]:[1,3,5];
 const curPat=()=>cfg.pat==='long'?longPat():PATTERNS[cfg.pat];
 function longSeq(){return cfg.longBack!==false?(cfg.longDesc?'Down & back':'Up & back'):(cfg.longDesc?'Descending':'Ascending')}
 function renderPats(){const isScale=cfg.pat==='up'||cfg.pat==='arch',sh=cfg.pat==='arch'?'arch':(cfg.scaleDir||'arch'),iv=cfg.pat==='five'||cfg.pat==='three'?cfg.pat:(cfg.ivl||'three');
@@ -553,7 +555,7 @@ function schedule(){if(!playing){clearInterval(timer);timer=null;return}const be
   while(nextT<ctx.currentTime+.15){
     if(!queue.length)queue=buildRound();
     const e=queue.shift(),dur=e.beats*beat;
-    if(e.chord)[0,4,7].forEach(x=>tone(e.root+x,nextT,dur*.8,.13));
+    if(e.chord)chordDegs().map(d=>MAJ[d-1]).forEach(x=>tone(e.root+x,nextT,dur*.8,.13));
     else if(!e.rest)tone(e.midi,nextT,dur*.9,.3);
     visQ.push({t:nextT,e});nextT+=dur;
     if(e.end){reps++;if(!advance()){visQ.push({t:nextT,stop:true});timer&&clearInterval(timer);timer=null;return}}
@@ -568,13 +570,13 @@ function paintKey(r,deg,chord){
   $('keyName').firstChild.textContent=NAMES[r%12]+' major';
   const P=curPat(),pd=P.phrases?P.phrases.flat():P.deg,nd=Math.max(5,...pd),sc=MAJ.slice(0,nd);
   $('tiles').style.gridTemplateColumns=`repeat(${nd},minmax(0,1fr))`;
-  $('tiles').innerHTML=sc.map((o,i)=>`<div class="tile${pd.includes(i+1)?'':' off'}${deg===i+1||(chord&&[1,3,5].includes(i+1))?' hit':''}">${nn(r+o)}</div>`).join('');
+  $('tiles').innerHTML=sc.map((o,i)=>`<div class="tile${pd.includes(i+1)?'':' off'}${deg===i+1||(chord&&chordDegs().includes(i+1))?' hit':''}">${nn(r+o)}</div>`).join('');
   $('rep').textContent=playing?`Round ${reps+1}`:'';
   drawKb(r,deg,chord,sc)}
 function drawKb(r,deg,chord,sc=MAJ.slice(0,5)){const s=$('kb'),W=s.clientWidth||600,H=s.clientHeight||86;
   const lo=Math.max(24,Math.min(r,cfg.start)-5),hi=Math.min(108,Math.max(r+MAJ[Math.min(8,Math.max(4,...(curPat().phrases?curPat().phrases.flat():curPat().deg))-1)],cfg.top+7)+4);
   const white=[];for(let m=lo;m<=hi;m++)if(![1,3,6,8,10].includes(m%12))white.push(m);
-  const w=W/white.length,cur=new Set(sc.map(o=>r+o)),act=new Set(chord?[r,r+4,r+7]:deg?[r+MAJ[deg-1]]:[]);
+  const w=W/white.length,cur=new Set(sc.map(o=>r+o)),act=new Set(chord?chordDegs().map(d=>r+MAJ[d-1]):deg?[r+MAJ[deg-1]]:[]);
   let h='';white.forEach((m,i)=>{const on=cur.has(m);h+=`<rect x="${i*w+1}" y="0" width="${w-2}" height="${H}" rx="3" fill="${act.has(m)?'#ff6b4a':on?'#9fe3e6':'#f4fbfb'}"/>`;
     if(m%12===0&&w>14)h+=`<text x="${i*w+w/2}" y="${H-8}" font-size="10" text-anchor="middle" fill="#44686b" font-family="Manrope">${nn(m)}</text>`});
   white.forEach((m,i)=>{const b=m+1;if(b<=hi&&[1,3,6,8,10].includes(b%12)){const on=cur.has(b);h+=`<rect x="${(i+1)*w-w*.3}" y="0" width="${w*.6}" height="${H*.6}" rx="2" fill="${act.has(b)?'#ff6b4a':on?'#3fb6bd':'#0d2224'}"/>`}});
