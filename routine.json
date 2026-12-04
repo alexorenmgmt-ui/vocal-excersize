@@ -675,6 +675,81 @@
       "note": ""
     },
     {
+      "uid": "ng0",
+      "lesson": "Resonance",
+      "label": "NG exercise: intro and how to do it",
+      "id": "76z_avMsbQM",
+      "start": 0,
+      "end": 127,
+      "note": ""
+    },
+    {
+      "uid": "ng0a",
+      "lesson": "Resonance",
+      "label": "You must have ring in your singing!",
+      "id": "76z_avMsbQM",
+      "start": 0,
+      "end": 49,
+      "note": "",
+      "parent": "ng0"
+    },
+    {
+      "uid": "ng0b",
+      "lesson": "Resonance",
+      "label": "NG exercise: benefits",
+      "id": "76z_avMsbQM",
+      "start": 49,
+      "end": 88,
+      "note": "",
+      "parent": "ng0"
+    },
+    {
+      "uid": "ng0c",
+      "lesson": "Resonance",
+      "label": "How to do the NG exercise correctly",
+      "id": "76z_avMsbQM",
+      "start": 88,
+      "end": 127,
+      "note": "",
+      "parent": "ng0"
+    },
+    {
+      "uid": "ng1",
+      "lesson": "Resonance",
+      "label": "Exercises 1 and 2",
+      "id": "76z_avMsbQM",
+      "start": 127,
+      "end": 165,
+      "note": ""
+    },
+    {
+      "uid": "ng2",
+      "lesson": "Resonance",
+      "label": "Exercise 3",
+      "id": "76z_avMsbQM",
+      "start": 165,
+      "end": 246,
+      "note": ""
+    },
+    {
+      "uid": "ng3",
+      "lesson": "Resonance",
+      "label": "Exercise 4",
+      "id": "76z_avMsbQM",
+      "start": 246,
+      "end": 341,
+      "note": ""
+    },
+    {
+      "uid": "ng4",
+      "lesson": "Resonance",
+      "label": "How to apply to your songs",
+      "id": "76z_avMsbQM",
+      "start": 341,
+      "end": null,
+      "note": ""
+    },
+    {
       "uid": "t1",
       "lesson": "Tongue",
       "label": "The tongue: where tension often begins in singing",
