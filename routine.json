@@ -2126,6 +2126,78 @@
       "start": 267,
       "end": null,
       "note": ""
+    },
+    {
+      "uid": "rr0",
+      "lesson": "Riffs & Runs",
+      "label": "Riffs and runs: introduction to the formula",
+      "id": "gECKPIROveQ",
+      "start": 0,
+      "end": 105,
+      "note": ""
+    },
+    {
+      "uid": "rr1",
+      "lesson": "Riffs & Runs",
+      "label": "Step 1: know the notes",
+      "id": "gECKPIROveQ",
+      "start": 105,
+      "end": 139,
+      "note": ""
+    },
+    {
+      "uid": "rr2",
+      "lesson": "Riffs & Runs",
+      "label": "Step 2: slow staccato",
+      "id": "gECKPIROveQ",
+      "start": 139,
+      "end": 193,
+      "note": ""
+    },
+    {
+      "uid": "rr3",
+      "lesson": "Riffs & Runs",
+      "label": "Step 3: exercises with pulse",
+      "id": "gECKPIROveQ",
+      "start": 193,
+      "end": 393,
+      "note": ""
+    },
+    {
+      "uid": "rr4",
+      "lesson": "Riffs & Runs",
+      "label": "Step 4: smooth and even notes",
+      "id": "gECKPIROveQ",
+      "start": 393,
+      "end": 486,
+      "note": ""
+    },
+    {
+      "uid": "rr5",
+      "lesson": "Riffs & Runs",
+      "label": "Step 5: increase speed",
+      "id": "gECKPIROveQ",
+      "start": 486,
+      "end": 675,
+      "note": ""
+    },
+    {
+      "uid": "rr6",
+      "lesson": "Riffs & Runs",
+      "label": "Step 6: internal pulse",
+      "id": "gECKPIROveQ",
+      "start": 675,
+      "end": 757,
+      "note": ""
+    },
+    {
+      "uid": "rr7",
+      "lesson": "Riffs & Runs",
+      "label": "Conclusion and practice",
+      "id": "gECKPIROveQ",
+      "start": 757,
+      "end": null,
+      "note": ""
     }
   ]
 }
