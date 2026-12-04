@@ -185,6 +185,7 @@ details textarea{min-height:110px;font-size:13px;margin:8px 0}
 .kb svg{position:absolute;inset:0;width:100%;height:100%}
 .status{font-size:14px;color:#a9d3d6;min-height:1.4em}
 .go{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.go .status{flex:1 1 140px;text-align:right;line-height:1.3;min-height:0}
 .ic{width:52px;height:52px;min-height:52px;padding:0;display:grid;place-items:center;border-radius:12px;background:transparent;color:#fff;border:1px solid #3d7f86;font-size:24px;line-height:1}
 .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ic.big{background:var(--coral);border-color:var(--coral)}
@@ -223,6 +224,17 @@ body.big .player{padding:26px;gap:20px}body.big .key{font-size:clamp(30px,2.3vw,
 .player label{color:#a9d3d6}
 .player select,.player input[type=number]{background:#0a3338;border-color:#3d7f86;color:#fff}
 .player input[type=range]{padding:0;border:0;background:none;accent-color:var(--coral)}
+/* Custom sliders: coral fill up to the handle, notches behind the track */
+.rng{position:relative;height:44px;--p:0%}
+.rng input[type=range]{-webkit-appearance:none;appearance:none;position:relative;z-index:1;width:100%;height:28px;min-height:0;margin:0;background:transparent;cursor:pointer}
+.rng input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--coral) var(--p),#0a3338 var(--p))}
+.rng input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:#0a3338}
+.rng input[type=range]::-moz-range-progress{height:8px;border-radius:8px;background:var(--coral)}
+.rng input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-6px;border-radius:50%;background:#fff;border:3px solid var(--coral);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.rng input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--coral)}
+.rng .tk{position:absolute;top:20px;width:2px;height:8px;margin-left:-1px;border-radius:1px;background:#4d8a90;pointer-events:none}
+.rng .tk.lab{height:11px;background:#7fb4b9}
+.rng .tl{position:absolute;top:31px;transform:translateX(-50%);font:600 10px Manrope,sans-serif;color:#8fbcc0;pointer-events:none;font-variant-numeric:tabular-nums}
 .bpm{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#a9d3d6;font-weight:700}
 .bpmR{display:flex;align-items:center;gap:10px}
 .tempoTop{display:flex;align-items:center;gap:12px}
@@ -255,14 +267,14 @@ body.big .player{padding:26px;gap:20px}body.big .key{font-size:clamp(30px,2.3vw,
       <button class="ic mode" type="button" data-m="restart" aria-label="Repeat from the bottom" title="Repeat from the bottom"><svg viewBox="0 0 24 24"><path d="M4 12V10a3 3 0 0 1 3-3h13M17 4l3 3-3 3M20 12v2a3 3 0 0 1-3 3H4M7 20l-3-3 3-3"/></svg></button>
       <button class="ic mode" type="button" data-m="stop" aria-label="Go up once, then stop" title="Once, then stop"><svg viewBox="0 0 24 24"><path d="M4 12V10a3 3 0 0 1 3-3h13M17 4l3 3-3 3M20 12v2a3 3 0 0 1-3 3H4M7 20l-3-3 3-3"/><text x="12" y="14.6" text-anchor="middle" font-size="8" font-weight="800" fill="currentColor" stroke="none" font-family="Manrope,sans-serif">1</text></svg></button>
     </div>
+    <div class="status" id="status">Press play or the space bar.</div>
   </div>
-  <div class="status" id="status">Press play or the space bar. Each round climbs a half step.</div>
 
   <div class="pats" id="pats" role="group" aria-label="Pattern"></div>
 
   <div>
     <div class="bpm"><label for="bpm" style="margin:0">Tempo</label><span class="bpmR"><span id="bpmVal">100 BPM</span><button type="button" class="tap small-tap" data-tap aria-label="Tap tempo" title="Tap tempo (T)">Tap</button></span></div>
-    <input type="range" id="bpm" min="70" max="250" step="1" value="100">
+    <div class="rng" data-ticks="80,100,120,140,160,180,200,220,240" data-labels="80,120,160,200,240"><input type="range" id="bpm" min="70" max="250" step="1" value="100"></div>
   </div>
   <div class="range">
     <div><label id="octL">Start note</label><div class="seg" id="octs" role="group" aria-labelledby="octL"></div></div>
@@ -272,7 +284,7 @@ body.big .player{padding:26px;gap:20px}body.big .key{font-size:clamp(30px,2.3vw,
   <div class="status" id="rangeTxt" style="margin-top:-8px"></div>
   <div class="set">
     <div><label for="gap">Pause length</label><select id="gap"><option value="1">1 beat</option><option value="2" selected>2 beats</option><option value="3">3 beats</option><option value="4">4 beats</option></select></div>
-    <div><label for="vol">Volume</label><input type="range" id="vol" min="0" max="1" step="0.05" value="0.7"></div>
+    <div><label for="vol">Volume</label><div class="rng" data-ticks="0.25,0.5,0.75"><input type="range" id="vol" min="0" max="1" step="0.05" value="0.7"></div></div>
   </div>
   <label class="chk"><input type="checkbox" id="cue" checked> Play the chord before each round</label>
 </section>
@@ -577,7 +589,7 @@ on('bpm',el=>{cfg.bpm=+el.value;$('bpmVal').textContent=cfg.bpm+' BPM';$('bpmBig
 /* Tap tempo: tapping pauses the scale and clicks on each tap; once tapping stops,
    the current key restarts from its beginning at the new tempo (if it was playing). */
 
-function setBpm(v){cfg.bpm=Math.round(Math.min(250,Math.max(70,v)));$('bpm').value=cfg.bpm;$('bpmVal').textContent=cfg.bpm+' BPM';$('bpmBig').textContent=cfg.bpm;saveCfg()}
+function setBpm(v){cfg.bpm=Math.round(Math.min(250,Math.max(70,v)));$('bpm').value=cfg.bpm;fillRng($('bpm'));$('bpmVal').textContent=cfg.bpm+' BPM';$('bpmBig').textContent=cfg.bpm;saveCfg()}
 function click(){try{ensureCtx();ctx.resume();const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.value=1800;
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35*Math.max(.2,cfg.vol),t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.05);
   o.connect(g).connect(comp);o.start(t);o.stop(t+.06)}catch{}}
@@ -595,6 +607,13 @@ function tap(){const now=performance.now();click();
     if(tapResume){tapResume=false;start()}else $('status').textContent=n>=2?`Tempo set to ${cfg.bpm} BPM.`:'Tap at least twice to set a tempo.'},wait)}
 document.querySelectorAll('[data-tap]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();tap()}));
 /* Double-click the big BPM to type a tempo (Enter to set, Esc to cancel). */
+function fillRng(el){const p=(el.value-el.min)/(el.max-el.min)*100;el.parentNode.style.setProperty('--p',p+'%')}
+document.querySelectorAll('.rng').forEach(w=>{const el=w.querySelector('input'),mn=+el.min,mx=+el.max,labs=(w.dataset.labels||'').split(',').filter(Boolean);
+  // thumb is 20px wide, so the track runs from 10px to (100% - 10px)
+  const pos=v=>`calc(10px + ${(v-mn)/(mx-mn)} * (100% - 20px))`;
+  (w.dataset.ticks||'').split(',').filter(Boolean).forEach(v=>{const t=document.createElement('i');t.className='tk'+(labs.includes(v)?' lab':'');t.style.left=pos(+v);w.appendChild(t);
+    if(labs.includes(v)){const l=document.createElement('span');l.className='tl';l.textContent=v;l.style.left=pos(+v);w.appendChild(l)}});
+  fillRng(el);el.addEventListener('input',()=>fillRng(el))});
 $('bpmBig').closest('.bpmBig').addEventListener('dblclick',()=>{const h=$('bpmBig').closest('.bpmBig');if(h.querySelector('input'))return;
   const inp=document.createElement('input');inp.type='number';inp.min=70;inp.max=250;inp.value=cfg.bpm;inp.className='bpmIn';inp.setAttribute('aria-label','Tempo in BPM');
   $('bpmBig').hidden=true;h.insertBefore(inp,$('bpmBig'));inp.focus();inp.select();let done=false;
