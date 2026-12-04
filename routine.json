@@ -2,6 +2,121 @@
   "version": 1,
   "steps": [
     {
+      "uid": "ef0",
+      "lesson": "Exercise Formula",
+      "label": "Exercise formula: intro",
+      "id": "3UL3aQpTh_U",
+      "start": 0,
+      "end": 94,
+      "note": ""
+    },
+    {
+      "uid": "ef1",
+      "lesson": "Exercise Formula",
+      "label": "Step 1: descending scales",
+      "id": "3UL3aQpTh_U",
+      "start": 94,
+      "end": 215,
+      "note": ""
+    },
+    {
+      "uid": "ef1a",
+      "lesson": "Exercise Formula",
+      "label": "Step 1 explained",
+      "id": "3UL3aQpTh_U",
+      "start": 94,
+      "end": 144,
+      "note": "",
+      "parent": "ef1"
+    },
+    {
+      "uid": "ef1b",
+      "lesson": "Exercise Formula",
+      "label": "Descending 5-tone scale",
+      "id": "3UL3aQpTh_U",
+      "start": 144,
+      "end": 185,
+      "note": "",
+      "parent": "ef1"
+    },
+    {
+      "uid": "ef1c",
+      "lesson": "Exercise Formula",
+      "label": "Descending full scale",
+      "id": "3UL3aQpTh_U",
+      "start": 185,
+      "end": 215,
+      "note": "",
+      "parent": "ef1"
+    },
+    {
+      "uid": "ef2",
+      "lesson": "Exercise Formula",
+      "label": "Step 2: ascending and descending scales",
+      "id": "3UL3aQpTh_U",
+      "start": 215,
+      "end": 316,
+      "note": ""
+    },
+    {
+      "uid": "ef2a",
+      "lesson": "Exercise Formula",
+      "label": "5-tone scale",
+      "id": "3UL3aQpTh_U",
+      "start": 215,
+      "end": 270,
+      "note": "",
+      "parent": "ef2"
+    },
+    {
+      "uid": "ef2b",
+      "lesson": "Exercise Formula",
+      "label": "Ascending full scale",
+      "id": "3UL3aQpTh_U",
+      "start": 270,
+      "end": 287,
+      "note": "",
+      "parent": "ef2"
+    },
+    {
+      "uid": "ef2c",
+      "lesson": "Exercise Formula",
+      "label": "Ascending and descending full scale",
+      "id": "3UL3aQpTh_U",
+      "start": 287,
+      "end": 298,
+      "note": "",
+      "parent": "ef2"
+    },
+    {
+      "uid": "ef2d",
+      "lesson": "Exercise Formula",
+      "label": "Ascending and descending 9-tone scale",
+      "id": "3UL3aQpTh_U",
+      "start": 298,
+      "end": 316,
+      "note": "",
+      "parent": "ef2"
+    },
+    {
+      "uid": "ef3",
+      "lesson": "Exercise Formula",
+      "label": "Step 3: sustained exercise",
+      "id": "3UL3aQpTh_U",
+      "start": 316,
+      "end": 364,
+      "note": ""
+    },
+    {
+      "uid": "ef4",
+      "lesson": "Exercise Formula",
+      "label": "Warm-ups vs. targeted exercises",
+      "id": "3UL3aQpTh_U",
+      "start": 364,
+      "end": null,
+      "note": ""
+    },
+    {
       "uid": "x1",
       "lesson": "6 Biggest Mistakes",
       "label": "6 biggest singing practice mistakes",
