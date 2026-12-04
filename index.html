@@ -183,13 +183,19 @@ body.big .player{padding:26px;gap:20px}body.big .key{font-size:clamp(40px,3.4vw,
 .player label{color:#a9d3d6}
 .player select,.player input[type=number]{background:#0a3338;border-color:#3d7f86;color:#fff}
 .player input[type=range]{padding:0;border:0;background:none;accent-color:var(--coral)}
-.bpm{display:flex;justify-content:space-between;font-size:13px;color:#a9d3d6;font-weight:700}
+.bpm{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#a9d3d6;font-weight:700}
+.bpmR{display:flex;align-items:center;gap:10px}
+.tempoTop{display:flex;align-items:center;gap:12px}
+.tap{min-height:40px;padding:0 14px;border-radius:10px;background:transparent;color:#fff;border:1px solid #3d7f86;font:800 14px Archivo,sans-serif;letter-spacing:.02em}
+.tap.small-tap{min-height:32px;padding:0 10px;font-size:12px}
+.tap.hit{background:var(--coral);border-color:var(--coral);transform:scale(.96)}
+.tapping .bpmBig{color:var(--coral)}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;color:#eaf6f6;font-size:15px;font-weight:500;margin:0}
 .chk input{width:22px;min-height:22px;height:22px;accent-color:var(--coral)}
 @media(max-width:520px){.pats,.set{grid-template-columns:minmax(0,1fr)}.tile span{font-size:12px}}
 </style>
 <section class="player" aria-labelledby="pt">
-  <div class="ph"><div class="pht"><h2 id="pt">5-note scale</h2><span class="status" id="rep"></span></div><h2 class="bpmBig" aria-live="off"><span id="bpmBig">100</span> BPM</h2></div>
+  <div class="ph"><div class="pht"><h2 id="pt">5-note scale</h2><span class="status" id="rep"></span></div><div class="tempoTop"><button type="button" class="tap" data-tap aria-label="Tap tempo" title="Tap tempo (T)">Tap</button><h2 class="bpmBig" aria-live="off"><span id="bpmBig">100</span> BPM</h2></div></div>
   <div class="keyrow"><div class="key" id="keyName" aria-live="polite">C major<small id="nextKey"></small></div>
     <div class="modes sounds" role="group" aria-label="Sound">
       <button class="ic mode" type="button" data-s="grand" aria-label="Grand piano" title="Grand piano"><svg viewBox="0 0 24 24"><path d="M3 20V9a6 6 0 0 1 12 0c0 2.2 1.6 3.2 3.4 4.2C20 14 21 15.3 21 17v3z"/><path d="M3 16.5h18M6.5 16.5V20M10 16.5V20M13.5 16.5V20M17 16.5V20"/></svg></button>
@@ -213,7 +219,7 @@ body.big .player{padding:26px;gap:20px}body.big .key{font-size:clamp(40px,3.4vw,
   <div class="pats" id="pats" role="group" aria-label="Pattern"></div>
 
   <div>
-    <div class="bpm"><label for="bpm" style="margin:0">Tempo</label><span id="bpmVal">100 BPM</span></div>
+    <div class="bpm"><label for="bpm" style="margin:0">Tempo</label><span class="bpmR"><span id="bpmVal">100 BPM</span><button type="button" class="tap small-tap" data-tap aria-label="Tap tempo" title="Tap tempo (T)">Tap</button></span></div>
     <input type="range" id="bpm" min="70" max="250" step="1" value="100">
   </div>
   <div class="range">
@@ -400,6 +406,7 @@ function buildRound(){ // events for one round at current root
   const phrases=p.phrases||[p.deg];
   phrases.forEach((ph,k)=>{ph.forEach((d,j)=>ev.push({midi:root+MAJ[d-1],deg:d,beats:p.len*(j===ph.length-1?2:1),root}));
     ev.push({rest:true,beats:+cfg.gap,root,end:k===phrases.length-1})});
+  ev.forEach(x=>x.dir=dir);
   return ev}
 function advance(){let n=root+dir;
   if(dir>0&&n>cfg.top){if(cfg.atTop==='down'){dir=-1;n=root-1}else if(cfg.atTop==='restart')n=cfg.start;else return false}
@@ -440,7 +447,8 @@ function schedule(){const beat=60/cfg.bpm;
 function frame(){const now=ctx.currentTime;
   while(visQ.length&&visQ[0].t<=now){const v=visQ.shift();if(v.stop){stop('Reached the top — nice work.');return}show(v.e)}
   raf=requestAnimationFrame(frame)}
-function show(e){paintKey(e.root,e.rest?null:e.deg,e.chord);
+let shownRoot=null,shownDir=1;
+function show(e){shownRoot=e.root;shownDir=e.dir;paintKey(e.root,e.rest?null:e.deg,e.chord);
   if(e.rest)$('status').textContent='Breathe…';else if(e.chord)$('status').textContent='Listen for the key';else $('status').textContent='Sing: '+NAMES[e.midi%12]}
 function paintKey(r,deg,chord){
   $('keyName').firstChild.textContent=NAMES[r%12]+' major';
@@ -461,11 +469,12 @@ new ResizeObserver(()=>paintKey(root,null,false)).observe($('kb'));
 function start(){
   try{ensureCtx();ctx.resume();}catch{$('status').textContent='Audio isn’t available in this browser.';return}
   if(!master){master=ctx.createGain();master.connect(comp)}master.gain.value=cfg.vol;
-  playing=true;queue=[];visQ=[];nextT=ctx.currentTime+.12;$('playBtn').innerHTML=ICON.stop;$('playBtn').setAttribute('aria-label','Stop');
+  shownRoot=null;playing=true;queue=[];visQ=[];nextT=ctx.currentTime+.12;$('playBtn').innerHTML=ICON.stop;$('playBtn').setAttribute('aria-label','Stop');
   schedule();timer=setInterval(schedule,25);raf=requestAnimationFrame(frame)}
 function stop(msg){playing=false;clearInterval(timer);timer=null;cancelAnimationFrame(raf);
   if(master&&ctx){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(master.gain.value,ctx.currentTime);master.gain.linearRampToValueAtTime(0,ctx.currentTime+.08);const old=master;setTimeout(()=>old.disconnect(),200);master=null}
-  // resume from the round that was showing
+  // resume from the start of the round that was showing
+  if(shownRoot!=null){root=shownRoot;dir=shownDir}
   queue=[];visQ=[];$('playBtn').innerHTML=ICON.play;$('playBtn').setAttribute('aria-label','Start');$('status').textContent=msg||`Paused on ${NAMES[root%12]} major.`;paintKey(root,null,false)}
 $('playBtn').addEventListener('click',()=>playing?stop():start());
 $('resetBtn').addEventListener('click',()=>{const was=playing;if(was)stop();root=cfg.start;dir=1;reps=0;paintKey(root,null,false);$('status').textContent='Back at '+nn(root)+'.';if(was)start()});
@@ -474,6 +483,28 @@ $('pats').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!
   document.querySelectorAll('.pat').forEach(x=>x.setAttribute('aria-pressed',x===b));queue=[];paintKey(root,null,false)});
 const on=(id,fn)=>$(id).addEventListener('input',()=>{fn($(id));saveCfg()});
 on('bpm',el=>{cfg.bpm=+el.value;$('bpmVal').textContent=cfg.bpm+' BPM';$('bpmBig').textContent=cfg.bpm});
+/* Tap tempo: tapping pauses the scale and clicks on each tap; once tapping stops,
+   the current key restarts from its beginning at the new tempo (if it was playing). */
+let taps=[],tapResume=false,tapDone=null;
+function setBpm(v){cfg.bpm=Math.round(Math.min(250,Math.max(70,v)));$('bpm').value=cfg.bpm;$('bpmVal').textContent=cfg.bpm+' BPM';$('bpmBig').textContent=cfg.bpm;saveCfg()}
+function click(){try{ensureCtx();ctx.resume();const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.value=1800;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35*Math.max(.2,cfg.vol),t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.05);
+  o.connect(g).connect(comp);o.start(t);o.stop(t+.06)}catch{}}
+function tap(){const now=performance.now();click();
+  document.querySelectorAll('[data-tap]').forEach(b=>{b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),90)});
+  if(playing){tapResume=true;stop('Tapping… keep going')}
+  if(taps.length&&now-taps[taps.length-1]>2000)taps=[];
+  taps.push(now);if(taps.length>5)taps.shift();
+  document.querySelector('.player').classList.add('tapping');
+  if(taps.length>=2){const gaps=taps.slice(1).map((t,i)=>t-taps[i]),avg=gaps.reduce((a,b)=>a+b,0)/gaps.length;setBpm(60000/avg);
+    $('status').textContent=`Tapping… ${cfg.bpm} BPM`}
+  else $('status').textContent=tapResume?'Tapping… keep going':'Tap a few times to set the tempo';
+  clearTimeout(tapDone);const wait=Math.max(1500,taps.length>=2?2*(taps.at(-1)-taps.at(-2)):1500);
+  tapDone=setTimeout(()=>{document.querySelector('.player').classList.remove('tapping');const n=taps.length;taps=[];
+    if(tapResume){tapResume=false;start()}else $('status').textContent=n>=2?`Tempo set to ${cfg.bpm} BPM.`:'Tap at least twice to set a tempo.'},wait)}
+document.querySelectorAll('[data-tap]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();tap()}));
+document.querySelectorAll('[data-tap]').forEach(b=>b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}}));
+document.addEventListener('keydown',e=>{if((e.key==='t'||e.key==='T')&&!e.repeat&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();tap()}});
 $('octs').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)setStart(12*(+b.dataset.o+1))});
 $('minus').addEventListener('click',()=>setStart(cfg.start-1));
 $('plus').addEventListener('click',()=>setStart(cfg.start+1));
