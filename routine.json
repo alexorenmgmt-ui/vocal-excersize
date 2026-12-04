@@ -670,6 +670,142 @@
       "note": ""
     },
     {
+      "uid": "kw0",
+      "lesson": "Warm-up",
+      "label": "Intro, posture and breath",
+      "id": "_JPcotyWzO0",
+      "start": 0,
+      "end": 70,
+      "note": ""
+    },
+    {
+      "uid": "kw1",
+      "lesson": "Warm-up",
+      "label": "Exercise 1: five-note scale on \"miaam\"",
+      "id": "_JPcotyWzO0",
+      "start": 70,
+      "end": 302,
+      "note": ""
+    },
+    {
+      "uid": "kw2",
+      "lesson": "Warm-up",
+      "label": "Exercise 2: chromatic hum, five semitones",
+      "id": "_JPcotyWzO0",
+      "start": 302,
+      "end": 453,
+      "note": ""
+    },
+    {
+      "uid": "kw3",
+      "lesson": "Warm-up",
+      "label": "Exercise 3: head voice, descend onto the note from above",
+      "id": "_JPcotyWzO0",
+      "start": 453,
+      "end": 596,
+      "note": ""
+    },
+    {
+      "uid": "kw4",
+      "lesson": "Warm-up",
+      "label": "Exercise 4: full descending release",
+      "id": "_JPcotyWzO0",
+      "start": 596,
+      "end": 659,
+      "note": ""
+    },
+    {
+      "uid": "kp1",
+      "lesson": "Warm-up",
+      "label": "Exercise 1: hum to place your voice",
+      "id": "RPxkWAOF6W8",
+      "start": 0,
+      "end": 62,
+      "note": "",
+      "vtitle": "The Vocal Warm Up to Do Once You're Past the Basics (Follow Along)"
+    },
+    {
+      "uid": "kp2",
+      "lesson": "Warm-up",
+      "label": "Exercise 2: up and down a fifth on \"me\"",
+      "id": "RPxkWAOF6W8",
+      "start": 62,
+      "end": 149,
+      "note": ""
+    },
+    {
+      "uid": "kp3",
+      "lesson": "Warm-up",
+      "label": "Exercise 3: chest voice release on \"z\"",
+      "id": "RPxkWAOF6W8",
+      "start": 149,
+      "end": 205,
+      "note": ""
+    },
+    {
+      "uid": "kp4",
+      "lesson": "Warm-up",
+      "label": "Exercise 4: five notes up on \"moo\"",
+      "id": "RPxkWAOF6W8",
+      "start": 205,
+      "end": 252,
+      "note": ""
+    },
+    {
+      "uid": "kp5",
+      "lesson": "Warm-up",
+      "label": "Exercise 5: 1-5-4-3-2-1 on \"yaw\"",
+      "id": "RPxkWAOF6W8",
+      "start": 252,
+      "end": 312,
+      "note": ""
+    },
+    {
+      "uid": "kp6",
+      "lesson": "Warm-up",
+      "label": "Exercise 6: through the passaggio on \"ma\"",
+      "id": "RPxkWAOF6W8",
+      "start": 312,
+      "end": 502,
+      "note": ""
+    },
+    {
+      "uid": "kp7",
+      "lesson": "Warm-up",
+      "label": "Exercise 7: octave arpeggio on \"yaw\"",
+      "id": "RPxkWAOF6W8",
+      "start": 502,
+      "end": 657,
+      "note": ""
+    },
+    {
+      "uid": "kp8",
+      "lesson": "Warm-up",
+      "label": "Exercise 8: staccato \"ba\" for agility and pitch",
+      "id": "RPxkWAOF6W8",
+      "start": 657,
+      "end": 818,
+      "note": ""
+    },
+    {
+      "uid": "kp9",
+      "lesson": "Warm-up",
+      "label": "Exercise 9: small and precise above the passaggio",
+      "id": "RPxkWAOF6W8",
+      "start": 818,
+      "end": 944,
+      "note": ""
+    },
+    {
+      "uid": "kp10",
+      "lesson": "Warm-up",
+      "label": "Exercise 10: \"me\" moving up the scale",
+      "id": "RPxkWAOF6W8",
+      "start": 944,
+      "end": 1026,
+      "note": ""
+    },
+    {
       "uid": "l1a",
       "lesson": "Jaw Exercises",
       "label": "Jaw position",
