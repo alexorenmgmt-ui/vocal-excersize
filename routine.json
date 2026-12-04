@@ -2014,6 +2014,42 @@
       "end": null,
       "note": "",
       "parent": "hn4"
+    },
+    {
+      "uid": "pf0",
+      "lesson": "Pitch",
+      "label": "Singing flat: intro",
+      "id": "Eas8C32SJZY",
+      "start": 0,
+      "end": 120,
+      "note": ""
+    },
+    {
+      "uid": "pf1",
+      "lesson": "Pitch",
+      "label": "Flat singing causes",
+      "id": "Eas8C32SJZY",
+      "start": 120,
+      "end": 310,
+      "note": ""
+    },
+    {
+      "uid": "pf2",
+      "lesson": "Pitch",
+      "label": "Quick fix solutions",
+      "id": "Eas8C32SJZY",
+      "start": 310,
+      "end": 400,
+      "note": ""
+    },
+    {
+      "uid": "pf3",
+      "lesson": "Pitch",
+      "label": "Long-term solutions",
+      "id": "Eas8C32SJZY",
+      "start": 400,
+      "end": null,
+      "note": ""
     }
   ]
 }
