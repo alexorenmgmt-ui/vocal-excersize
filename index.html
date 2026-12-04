@@ -292,7 +292,7 @@ body.big .player{padding:26px;gap:20px}body.big .key{font-size:clamp(30px,2.3vw,
   </div>
   <div class="status" id="rangeTxt" style="margin-top:-8px"></div>
   <div class="set">
-    <div><label for="gap">Pause length</label><select id="gap"><option value="1">1 beat</option><option value="2" selected>2 beats</option><option value="3">3 beats</option><option value="4">4 beats</option></select></div>
+    <div><label for="gap">Pause length</label><select id="gap"><option value="1" selected>1 beat</option><option value="2">2 beats</option><option value="3">3 beats</option><option value="4">4 beats</option></select></div>
     <div><label for="vol">Volume</label><div class="rng" data-ticks="0.25,0.5,0.75"><input type="range" id="vol" min="0" max="1" step="0.05" value="0.7"></div></div>
   </div>
   <label class="chk"><input type="checkbox" id="cue" checked> Play the chord before each round</label>
@@ -462,17 +462,18 @@ async function fillTitles(){const ids=[...new Set(steps.filter(s=>!s.vtitle).map
   if(changed){save();renderSteps()}}
 
 /* ---------- Scale player ---------- */
-const cfg=Object.assign({pat:'arch',bpm:100,start:48,octs:1,gap:2,atTop:'down',sound:'grand',vol:.7,cue:true},store.get('vw.cfg',{}));
+const cfg=Object.assign({pat:'arch',bpm:100,start:48,octs:1.5,gap:1,atTop:'down',sound:'grand',vol:.7,cue:true},store.get('vw.cfg',{}));
 if(!cfg.v){cfg.sound='grand';cfg.v=2}
 if(!['grand','mallet','pure'].includes(cfg.sound))cfg.sound='grand';
-cfg.start=Math.min(84,Math.max(36,+cfg.start||48));cfg.bpm=Math.min(250,Math.max(70,+cfg.bpm||100));cfg.octs=[1,2,3].includes(+cfg.octs)?+cfg.octs:1;
+cfg.start=Math.min(84,Math.max(36,+cfg.start||48));cfg.bpm=Math.min(250,Math.max(70,+cfg.bpm||100));if(!cfg.v4){cfg.gap=1;cfg.octs=1.5;cfg.v4=1} // new defaults: 1-beat pause, 1.5-octave range
+cfg.octs=[1,1.5,2].includes(+cfg.octs)?+cfg.octs:1.5;
 Object.defineProperty(cfg,'top',{get(){return this.start+12*this.octs},enumerable:false});
 const saveCfg=()=>store.set('vw.cfg',cfg);
 const ICON={play:'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>',stop:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'};
 const MODE_TXT={down:'Goes up the range, then comes back down.',restart:'Goes up the range, then repeats from the bottom.',stop:'Goes up the range once, then stops.'};
 $('playBtn').innerHTML=ICON.play;
 $('octs').innerHTML=[3,4,5].map(o=>`<button type="button" data-o="${o}">C${o}</button>`).join('');
-$('span').innerHTML=[1,2,3].map(n=>`<button type="button" data-n="${n}" aria-label="${n} octave${n>1?'s':''}">${n}</button>`).join('');
+$('span').innerHTML=[1,1.5,2].map(n=>`<button type="button" data-n="${n}" aria-label="${n} octave${n>1?'s':''}">${n}</button>`).join('');
 // Pattern cards. Card 1 = 5-note scale (left: ascending/descending; right: one way / there and back).
 // Card 2 = one interval to the root and back (major 3rd or perfect 5th). Card 3 = Intervals. A 4th slot is free.
 const IC={up:'<svg viewBox="0 0 24 24"><path d="M12 20V4M6 10l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></svg>',
