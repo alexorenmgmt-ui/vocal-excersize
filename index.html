@@ -53,6 +53,10 @@ body.big:not(.local) .wrap{grid-template-columns:minmax(0,1fr) minmax(380px,.8fr
 .idle{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#9fb3b5;padding:20px;background:radial-gradient(ellipse at 50% 40%,#17363b,#05090a 70%)}
 .idle b{display:block;font:800 clamp(20px,2.4vw,30px) Archivo,sans-serif;color:#fff;margin-bottom:6px}
 .idle[hidden]{display:none}
+.notes{border:1px solid var(--line);border-left:4px solid var(--coral);border-radius:12px;padding:10px 14px;background:light-dark(#fffaf8,#121c1f);display:grid;gap:8px}
+.notes[hidden]{display:none}
+.notes .nk{font:800 12px Archivo,sans-serif;color:var(--coral);letter-spacing:.02em;display:block;margin-bottom:2px}
+.notes p{margin:0;font-size:15px;line-height:1.5;white-space:pre-line}
 .speeds{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .speeds .k{font-size:13px;color:var(--mute);font-weight:700;margin-right:4px}
 .speeds button{min-height:38px;min-width:54px;padding:0 10px;font-size:14px;font-variant-numeric:tabular-nums}
@@ -73,6 +77,7 @@ body.big .stage{position:sticky;top:16px}
   <div class="speeds" id="speeds" role="group" aria-label="Video speed"></div>
   <div class="nowbar"><div><span class="k">Now playing</span><b id="nowLabel">Nothing yet</b></div>
     <div class="btns"><label class="auto" title="When a clip ends, start the next one"><input type="checkbox" id="autoNext"> Auto-play next</label><button type="button" id="keepBtn" disabled title="Keep playing the video past this clip">▶ Keep watching</button><button type="button" id="replayBtn" disabled>↺ Replay clip</button><button type="button" class="primary" id="nextBtn">Next step →</button></div></div>
+  <div class="notes" id="notes" hidden aria-live="polite"></div>
 </section>
 
 <style>
@@ -101,6 +106,7 @@ body.big .stage{position:sticky;top:16px}
 .thumb .pl{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 55%,rgba(0,0,0,.65));transition:background .2s}
 .thumb .pl svg{width:52px;height:52px;fill:#fff;opacity:.92;filter:drop-shadow(0 3px 10px rgba(0,0,0,.5));transition:transform .2s}
 .thumb:hover .pl svg{transform:scale(1.1)}
+.vnote{margin:2px 3% 6px;font-size:12.5px;line-height:1.45;color:var(--mute);white-space:pre-line}
 .vtitle{margin:8px 3% 2px;font:800 15px/1.3 Archivo,sans-serif;color:var(--ink);text-wrap:balance}
 .vtitle:empty{display:none}
 .vgroup.alldone .thumb img{filter:grayscale(.6) brightness(.55)}
@@ -312,7 +318,7 @@ function save(){store.set('vw.steps',steps);store.set('vw.done',done);
   if(!CANSAVE)return;clearTimeout(saveT);saveT=setTimeout(async()=>{const body=JSON.stringify({version:1,steps},null,2);if(body===lastJson)return;
     try{const r=await fetch('api/routine',{method:'POST',headers:{'Content-Type':'application/json'},body});if(!r.ok)throw 0;lastJson=body;$('saved').textContent='· saved'}
     catch{$('saved').textContent='· couldn’t save, is the warm-up window still open?'}},250)}
-const norm=a=>a.filter(s=>s&&typeof s.id==='string'&&/^[\w-]+$/.test(s.id)).map(s=>({uid:String(s.uid||Math.random().toString(36).slice(2)),lesson:String(s.lesson||''),label:String(s.label||'Step'),id:s.id,start:+s.start||0,end:s.end!=null&&Number.isFinite(+s.end)?+s.end:null,note:String(s.note||''),...(s.vtitle?{vtitle:String(s.vtitle)}:{}),...(s.parent?{parent:String(s.parent)}:{})}));
+const norm=a=>a.filter(s=>s&&typeof s.id==='string'&&/^[\w-]+$/.test(s.id)).map(s=>({uid:String(s.uid||Math.random().toString(36).slice(2)),lesson:String(s.lesson||''),label:String(s.label||'Step'),id:s.id,start:+s.start||0,end:s.end!=null&&Number.isFinite(+s.end)?+s.end:null,note:String(s.note||''),...(s.vtitle?{vtitle:String(s.vtitle)}:{}),...(s.parent?{parent:String(s.parent)}:{}),...(s.vnote?{vnote:String(s.vnote)}:{})}));
 const thumb=id=>`https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
 // A clip can hold sub-clips (steps whose parent is its uid). Progress counts the smallest clips only.
 const kids=u=>steps.filter(s=>s.parent===u);
@@ -340,11 +346,11 @@ function renderSteps(){
     let g=i;while(g<j){let h=g;while(h<j&&steps[h].id===steps[g].id)h++;
       const grp=steps.slice(g,h),first=steps[g],allD=grp.every(isDone),isNow=grp.some(s=>s.uid===nowUid);
       const startAt=grp.findIndex(s=>!s.parent&&!isDone(s)),pi=g+(startAt<0?0:startAt);
-      const vt=grp.find(s=>s.vtitle)?.vtitle||titles[first.id]||'';
+      const vt=grp.find(s=>s.vtitle)?.vtitle||titles[first.id]||'',vn=grp.find(s=>s.vnote)?.vnote||'';
       out.push(`<li class="vgroup${allD?' alldone':''}${isNow?' now':''}">
         <a class="thumb" href="${esc(clipUrl(steps[pi]))}" target="_blank" rel="noopener" data-a="open" data-i="${pi}" aria-label="Play ${esc(steps[pi].label)}">
           <img src="${thumb(first.id)}" alt="" loading="lazy" onerror="this.remove()"><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></a>
-        <h4 class="vtitle">${esc(vt)}</h4>
+        <h4 class="vtitle">${esc(vt)}</h4>${vn?`<p class="vnote">${esc(vn)}</p>`:''}
         <ol class="chaps">${grp.map((s,x)=>{const idx=g+x,isD=isDone(s),sub=!!s.parent,tc=s.end!=null?`${fmt(s.start||0)} – ${fmt(s.end)}`:`${fmt(s.start||0)} – end`;
           return `<li class="chap${sub?' sub':''}${isD?' done':''}${s.uid===nowUid?' now':''}"><a href="${esc(clipUrl(s))}" target="_blank" rel="noopener" data-a="open" data-i="${idx}"><span class="n">${sub?'':numOf[s.uid]}</span><b>${esc(s.label)}</b><span class="tc">${tc}</span>${s.note?`<span class="note">${esc(s.note)}</span>`:''}</a>
             ${sub?'<span class="tick-sp" aria-hidden="true"></span>':`<button class="tick" type="button" data-a="done" data-i="${idx}" aria-label="Mark ${esc(s.label)} ${isD?'not done':'done'}" title="Mark done">✓</button>`}</li>`}).join('')}</ol></li>`);
@@ -377,7 +383,11 @@ $('speeds').addEventListener('click',e=>{const b=e.target.closest('[data-speed]'
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||$('vid').hidden)return;const i=SPEEDS.indexOf(vSpeed);
   if(e.key==='['&&i>0){e.preventDefault();setSpeed(SPEEDS[i-1])}else if(e.key===']'&&i<SPEEDS.length-1){e.preventDefault();setSpeed(SPEEDS[i+1])}});
 renderSpeeds();
-async function playStep(i){const s=steps[i];if(!s)return;curStep=s;nowUid=s.uid;$('vid').hidden=false;$('idle').hidden=true;$('replayBtn').disabled=false;freeRun=false;$('keepBtn').disabled=s.end==null;$('nowLabel').textContent=s.parent?`${(steps.find(x=>x.uid===s.parent)||{}).label||''} › ${s.label}`:s.label;
+// Notes panel: the video's note, the group's note, and this clip's note, whichever exist.
+function showNotes(s){const par=s.parent?steps.find(x=>x.uid===s.parent):null,v=steps.find(x=>x.id===s.id&&x.vnote),out=[];
+  if(v)out.push(['This video',v.vnote]);if(par&&par.note)out.push([par.label,par.note]);if(s.note)out.push([s.label,s.note]);
+  $('notes').innerHTML=out.map(([k,t])=>`<div><span class="nk">${esc(k)}</span><p>${esc(t)}</p></div>`).join('');$('notes').hidden=!out.length}
+async function playStep(i){const s=steps[i];if(!s)return;curStep=s;nowUid=s.uid;$('vid').hidden=false;$('idle').hidden=true;$('replayBtn').disabled=false;freeRun=false;$('keepBtn').disabled=s.end==null;showNotes(s);$('nowLabel').textContent=s.parent?`${(steps.find(x=>x.uid===s.parent)||{}).label||''} › ${s.label}`:s.label;
   $('nextBtn').disabled=i>=steps.length-1;renderSteps();document.querySelector('.chap.now')?.scrollIntoView({behavior:'smooth',block:'nearest'});
   const opts={videoId:s.id,startSeconds:s.start||0};if(s.end!=null)opts.endSeconds=s.end;
   if(await loadYT()){
