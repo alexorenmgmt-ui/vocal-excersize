@@ -194,12 +194,15 @@ body.big .player{padding:26px;gap:20px}body.big .key{font-size:clamp(40px,3.4vw,
 .tap.small-tap{min-height:32px;padding:0 10px;font-size:12px}
 .tap.hit{background:var(--coral);border-color:var(--coral);transform:scale(.96)}
 .tapping .bpmBig{color:var(--coral)}
+.bpmBig{cursor:text;user-select:none}
+.bpmIn{width:3.4em;min-height:0;padding:0 4px;font:inherit;color:inherit;background:#0a3338;border:2px solid var(--coral);border-radius:8px;text-align:right;-moz-appearance:textfield}
+.bpmIn::-webkit-inner-spin-button{display:none}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;color:#eaf6f6;font-size:15px;font-weight:500;margin:0}
 .chk input{width:22px;min-height:22px;height:22px;accent-color:var(--coral)}
 @media(max-width:520px){.pats,.set{grid-template-columns:minmax(0,1fr)}.tile span{font-size:12px}}
 </style>
 <section class="player" aria-labelledby="pt">
-  <div class="ph"><div class="pht"><h2 id="pt">5-note scale</h2><span class="status" id="rep"></span></div><div class="tempoTop"><button type="button" class="tap" data-tap aria-label="Tap tempo" title="Tap tempo (T)">Tap</button><h2 class="bpmBig" aria-live="off"><span id="bpmBig">100</span> BPM</h2></div></div>
+  <div class="ph"><div class="pht"><h2 id="pt">5-note scale</h2><span class="status" id="rep"></span></div><div class="tempoTop"><button type="button" class="tap" data-tap aria-label="Tap tempo" title="Tap tempo (T)">Tap</button><h2 class="bpmBig" aria-live="off" title="Double-click to type a tempo"><span id="bpmBig">100</span> BPM</h2></div></div>
   <div class="keyrow"><div class="key" id="keyName" aria-live="polite">C major<small id="nextKey"></small></div>
     <div class="modes sounds" role="group" aria-label="Sound">
       <button class="ic mode" type="button" data-s="grand" aria-label="Grand piano" title="Grand piano"><svg viewBox="0 0 24 24"><path d="M3 20V9a6 6 0 0 1 12 0c0 2.2 1.6 3.2 3.4 4.2C20 14 21 15.3 21 17v3z"/><path d="M3 16.5h18M6.5 16.5V20M10 16.5V20M13.5 16.5V20M17 16.5V20"/></svg></button>
@@ -519,6 +522,14 @@ function tap(){const now=performance.now();click();
   tapDone=setTimeout(()=>{document.querySelector('.player').classList.remove('tapping');const n=taps.length;taps=[];
     if(tapResume){tapResume=false;start()}else $('status').textContent=n>=2?`Tempo set to ${cfg.bpm} BPM.`:'Tap at least twice to set a tempo.'},wait)}
 document.querySelectorAll('[data-tap]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();tap()}));
+/* Double-click the big BPM to type a tempo (Enter to set, Esc to cancel). */
+$('bpmBig').closest('.bpmBig').addEventListener('dblclick',()=>{const h=$('bpmBig').closest('.bpmBig');if(h.querySelector('input'))return;
+  const inp=document.createElement('input');inp.type='number';inp.min=70;inp.max=250;inp.value=cfg.bpm;inp.className='bpmIn';inp.setAttribute('aria-label','Tempo in BPM');
+  $('bpmBig').hidden=true;h.insertBefore(inp,$('bpmBig'));inp.focus();inp.select();let done=false;
+  const finish=ok=>{if(done)return;done=true;const v=parseInt(inp.value,10);inp.remove();$('bpmBig').hidden=false;
+    if(ok&&Number.isFinite(v)){setBpm(v);$('status').textContent=`Tempo set to ${cfg.bpm} BPM.`+(v<70||v>250?' (Range is 70–250.)':'')}};
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();finish(true)}else if(e.key==='Escape'){e.preventDefault();finish(false)}e.stopPropagation()});
+  inp.addEventListener('blur',()=>finish(true))});
 document.querySelectorAll('[data-tap]').forEach(b=>b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}}));
 document.addEventListener('keydown',e=>{if((e.key==='t'||e.key==='T')&&!e.repeat&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();tap()}});
 $('octs').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)setStart(12*(+b.dataset.o+1))});
