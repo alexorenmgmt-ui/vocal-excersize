@@ -450,7 +450,7 @@ function tone(m,t,dur,lvl){if(sample(m,t,dur,lvl))return;const g=ctx.createGain(
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(lvl,t+.015);
   if(cfg.sound==='piano'){g.gain.exponentialRampToValueAtTime(lvl*.35,t+Math.min(.5,dur));g.gain.setValueAtTime(lvl*.35,t+dur);}else g.gain.setValueAtTime(lvl*.85,t+dur);
   g.gain.exponentialRampToValueAtTime(.0001,t+dur+.35)}
-function schedule(){const beat=60/cfg.bpm;
+function schedule(){if(!playing){clearInterval(timer);timer=null;return}const beat=60/cfg.bpm;
   while(nextT<ctx.currentTime+.15){
     if(!queue.length)queue=buildRound();
     const e=queue.shift(),dur=e.beats*beat;
@@ -459,10 +459,10 @@ function schedule(){const beat=60/cfg.bpm;
     visQ.push({t:nextT,e});nextT+=dur;
     if(e.end){reps++;if(!advance()){visQ.push({t:nextT,stop:true});timer&&clearInterval(timer);timer=null;return}}
   }}
-function frame(){const now=ctx.currentTime;
+function frame(){if(!playing)return;const now=ctx.currentTime;
   while(visQ.length&&visQ[0].t<=now){const v=visQ.shift();if(v.stop){stop('Reached the top — nice work.');return}show(v.e)}
   raf=requestAnimationFrame(frame)}
-let shownRoot=null,shownDir=1;
+let shownRoot=null,shownDir=1,taps=[],tapResume=false,tapDone=null;
 function show(e){shownRoot=e.root;shownDir=e.dir;paintKey(e.root,e.rest?null:e.deg,e.chord);
   if(e.rest)$('status').textContent='Breathe…';else if(e.chord)$('status').textContent='Listen for the key';else $('status').textContent='Sing: '+NAMES[e.midi%12]}
 function paintKey(r,deg,chord){
@@ -482,6 +482,8 @@ function drawKb(r,deg,chord,sc=MAJ.slice(0,5)){const s=$('kb'),W=s.clientWidth||
   s.innerHTML=h}
 new ResizeObserver(()=>paintKey(root,null,false)).observe($('kb'));
 function start(){
+  if(playing)return; // never run two players at once
+  clearTimeout(tapDone);tapResume=false;clearInterval(timer);cancelAnimationFrame(raf);
   try{ensureCtx();ctx.resume();}catch{$('status').textContent='Audio isn’t available in this browser.';return}
   if(!master){master=ctx.createGain();master.connect(comp)}master.gain.value=cfg.vol;
   shownRoot=null;playing=true;queue=[];visQ=[];nextT=ctx.currentTime+.12;$('playBtn').innerHTML=ICON.stop;$('playBtn').setAttribute('aria-label','Stop');
@@ -504,7 +506,7 @@ const on=(id,fn)=>$(id).addEventListener('input',()=>{fn($(id));saveCfg()});
 on('bpm',el=>{cfg.bpm=+el.value;$('bpmVal').textContent=cfg.bpm+' BPM';$('bpmBig').textContent=cfg.bpm});
 /* Tap tempo: tapping pauses the scale and clicks on each tap; once tapping stops,
    the current key restarts from its beginning at the new tempo (if it was playing). */
-let taps=[],tapResume=false,tapDone=null;
+
 function setBpm(v){cfg.bpm=Math.round(Math.min(250,Math.max(70,v)));$('bpm').value=cfg.bpm;$('bpmVal').textContent=cfg.bpm+' BPM';$('bpmBig').textContent=cfg.bpm;saveCfg()}
 function click(){try{ensureCtx();ctx.resume();const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.value=1800;
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35*Math.max(.2,cfg.vol),t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.05);
