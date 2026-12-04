@@ -2313,6 +2313,110 @@
       "start": 757,
       "end": null,
       "note": ""
+    },
+    {
+      "uid": "bt0",
+      "lesson": "Belting",
+      "label": "Healthy belting: intro and steps",
+      "id": "9eH9JB3KaHY",
+      "start": 0,
+      "end": 218,
+      "note": ""
+    },
+    {
+      "uid": "bt0a",
+      "lesson": "Belting",
+      "label": "Intro",
+      "id": "9eH9JB3KaHY",
+      "start": 0,
+      "end": 90,
+      "note": "",
+      "parent": "bt0"
+    },
+    {
+      "uid": "bt0b",
+      "lesson": "Belting",
+      "label": "Prerequisites for belting",
+      "id": "9eH9JB3KaHY",
+      "start": 90,
+      "end": 123,
+      "note": "",
+      "parent": "bt0"
+    },
+    {
+      "uid": "bt0c",
+      "lesson": "Belting",
+      "label": "Steps 1 to 5 for healthy belting",
+      "id": "9eH9JB3KaHY",
+      "start": 123,
+      "end": 218,
+      "note": "",
+      "parent": "bt0"
+    },
+    {
+      "uid": "bt1",
+      "lesson": "Belting",
+      "label": "Belting exercise 1",
+      "id": "9eH9JB3KaHY",
+      "start": 218,
+      "end": 278,
+      "note": ""
+    },
+    {
+      "uid": "bt2",
+      "lesson": "Belting",
+      "label": "Exercise 2",
+      "id": "9eH9JB3KaHY",
+      "start": 278,
+      "end": 317,
+      "note": ""
+    },
+    {
+      "uid": "bt3",
+      "lesson": "Belting",
+      "label": "Exercise 3",
+      "id": "9eH9JB3KaHY",
+      "start": 317,
+      "end": 378,
+      "note": ""
+    },
+    {
+      "uid": "bt4",
+      "lesson": "Belting",
+      "label": "Exercise 4",
+      "id": "9eH9JB3KaHY",
+      "start": 378,
+      "end": 461,
+      "note": ""
+    },
+    {
+      "uid": "bt5",
+      "lesson": "Belting",
+      "label": "Troubleshooting and tips",
+      "id": "9eH9JB3KaHY",
+      "start": 461,
+      "end": null,
+      "note": ""
+    },
+    {
+      "uid": "bt5a",
+      "lesson": "Belting",
+      "label": "Troubleshooting",
+      "id": "9eH9JB3KaHY",
+      "start": 461,
+      "end": 544,
+      "note": "",
+      "parent": "bt5"
+    },
+    {
+      "uid": "bt5b",
+      "lesson": "Belting",
+      "label": "Other things to remember",
+      "id": "9eH9JB3KaHY",
+      "start": 544,
+      "end": null,
+      "note": "",
+      "parent": "bt5"
     }
   ]
 }
