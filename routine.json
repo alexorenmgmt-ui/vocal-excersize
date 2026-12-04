@@ -219,12 +219,32 @@
     {
       "uid": "cs0",
       "lesson": "Warm-up",
-      "label": "Clean singing: intro and what is vocal control?",
+      "label": "Clean singing: intro and explanation",
       "id": "h9OqNHDFMh0",
       "start": 0,
       "end": 93,
       "note": "",
       "vtitle": "Be a CLEAN Singer (vs SLOPPY) - My INTENSE Exercises!"
+    },
+    {
+      "uid": "cs0a",
+      "lesson": "Warm-up",
+      "label": "Intro",
+      "id": "h9OqNHDFMh0",
+      "start": 0,
+      "end": 47,
+      "note": "",
+      "parent": "cs0"
+    },
+    {
+      "uid": "cs0b",
+      "lesson": "Warm-up",
+      "label": "What is vocal control?",
+      "id": "h9OqNHDFMh0",
+      "start": 47,
+      "end": 93,
+      "note": "",
+      "parent": "cs0"
     },
     {
       "uid": "cs1",
