@@ -576,6 +576,100 @@
       "note": ""
     },
     {
+      "uid": "yg0",
+      "lesson": "Warm-up",
+      "label": "Getting into flow",
+      "id": "0yQNpFgrtbs",
+      "start": 0,
+      "end": 94,
+      "note": "",
+      "vtitle": "The Vocal Warm Up That's Like Yoga For Your Voice"
+    },
+    {
+      "uid": "yg1",
+      "lesson": "Warm-up",
+      "label": "MOU",
+      "id": "0yQNpFgrtbs",
+      "start": 94,
+      "end": 221,
+      "note": ""
+    },
+    {
+      "uid": "yg2",
+      "lesson": "Warm-up",
+      "label": "Mi Me Ma Mo Mou",
+      "id": "0yQNpFgrtbs",
+      "start": 221,
+      "end": 410,
+      "note": ""
+    },
+    {
+      "uid": "yg3",
+      "lesson": "Warm-up",
+      "label": "Vocal yoga",
+      "id": "0yQNpFgrtbs",
+      "start": 410,
+      "end": 535,
+      "note": ""
+    },
+    {
+      "uid": "yg4",
+      "lesson": "Warm-up",
+      "label": "Mia: Do Mi Re Fa Mi Sol Fa Re Do",
+      "id": "0yQNpFgrtbs",
+      "start": 535,
+      "end": 795,
+      "note": ""
+    },
+    {
+      "uid": "yg4a",
+      "lesson": "Warm-up",
+      "label": "Mia",
+      "id": "0yQNpFgrtbs",
+      "start": 535,
+      "end": 695,
+      "note": "",
+      "parent": "yg4"
+    },
+    {
+      "uid": "yg4b",
+      "lesson": "Warm-up",
+      "label": "Connecting",
+      "id": "0yQNpFgrtbs",
+      "start": 695,
+      "end": 723,
+      "note": "",
+      "parent": "yg4"
+    },
+    {
+      "uid": "yg4c",
+      "lesson": "Warm-up",
+      "label": "Mia higher",
+      "id": "0yQNpFgrtbs",
+      "start": 723,
+      "end": 795,
+      "note": "",
+      "parent": "yg4"
+    },
+    {
+      "uid": "yg5",
+      "lesson": "Warm-up",
+      "label": "Stretching",
+      "id": "0yQNpFgrtbs",
+      "start": 795,
+      "end": 834,
+      "note": ""
+    },
+    {
+      "uid": "yg6",
+      "lesson": "Warm-up",
+      "label": "Staccato on BA",
+      "id": "0yQNpFgrtbs",
+      "start": 834,
+      "end": 974,
+      "note": ""
+    },
+    {
       "uid": "l1a",
       "lesson": "Jaw Exercises",
       "label": "Jaw position",
