@@ -207,7 +207,7 @@ details textarea{min-height:110px;font-size:13px;margin:8px 0}
 @media(max-width:600px){.range{grid-template-columns:minmax(0,1fr)}.sep{display:none}}
 body.big .player{padding:26px;gap:20px}body.big .key{font-size:clamp(30px,2.3vw,40px)}body.big .tile{font-size:clamp(16px,1.2vw,21px)}body.big .kb{height:120px}body.big .player h2{font-size:28px}
 @media(min-width:901px){.player{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}}
-.pats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pats{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
 .pat{position:relative;background:var(--teal2);color:#fff;border:2px solid transparent;border-radius:10px;text-align:left;padding:10px 12px;line-height:1.3;min-height:44px;font-weight:700;cursor:pointer}
 .pat.has-dirs{padding-right:80px}
 .dirs{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;gap:4px}
@@ -216,6 +216,13 @@ body.big .player{padding:26px;gap:20px}body.big .key{font-size:clamp(30px,2.3vw,
 .dirs button[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
 .pat.has-left{padding-left:48px}
 .pat.has-one{padding-right:48px}
+.pat.has-three{padding-right:90px;padding-left:44px}
+.dirs button.txt{min-width:28px}
+.pat.has-three .asc{width:28px;height:28px;min-height:28px;left:7px}
+.pat.has-three .dirs{gap:3px;right:7px}
+.pat.has-three .dirs button{width:26px;height:28px;min-height:28px}
+.pat.has-three .dirs button.txt{min-width:0;padding:0;font-size:12px}
+.pat.has-three .dirs button svg{width:16px;height:16px}
 .pat .t{white-space:nowrap}
 .asc{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;min-height:32px;padding:0;display:grid;place-items:center;border-radius:9px;background:#0a3338;border:1px solid #3d7f86;color:#fff}
 .asc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -297,7 +304,7 @@ body.big .player{padding:26px;gap:20px}body.big .key{font-size:clamp(30px,2.3vw,
 <script>
 {
 const NAMES=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
-const MAJ=[0,2,4,5,7,9,11]; // major scale degrees 1–7
+const MAJ=[0,2,4,5,7,9,11,12,14]; // major scale degrees 1–9 (8 = octave, 9 = the 2nd above it)
 const PATTERNS={
   up:{name:'1 2 3 4 5',sub:'Straight up',deg:[1,2,3,4,5],len:1},
   arch:{name:'1 2 3 4 5 4 3 2 1',sub:'Up and back down',deg:[1,2,3,4,5,4,3,2,1],len:1},
@@ -473,6 +480,11 @@ both:'<svg viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4
 const IVL={three:{name:'Major 3rd',sub:'1–3–1'},five:{name:'Perfect 5th',sub:'1–5–1 · held'}};
 function scaleSeq(){const sh=cfg.pat==='arch'?'arch':(cfg.scaleDir||'arch');
   return sh==='arch'?(cfg.desc?'Down & back':'Up & back'):(cfg.desc?'Descending':'Ascending')}
+// Full-scale card: 7 or 9 notes, ascending/descending, one way or there and back (its own settings).
+function longPat(){const n=cfg.longN||7,up=Array.from({length:n},(_,i)=>i+1);let d=cfg.longBack!==false?up.concat(up.slice(0,-1).reverse()):up;
+  if(cfg.longDesc)d=d.map(x=>n+1-x);return {deg:d,len:1}}
+const curPat=()=>cfg.pat==='long'?longPat():PATTERNS[cfg.pat];
+function longSeq(){return cfg.longBack!==false?(cfg.longDesc?'Down & back':'Up & back'):(cfg.longDesc?'Descending':'Ascending')}
 function renderPats(){const isScale=cfg.pat==='up'||cfg.pat==='arch',sh=cfg.pat==='arch'?'arch':(cfg.scaleDir||'arch'),iv=cfg.pat==='five'||cfg.pat==='three'?cfg.pat:(cfg.ivl||'three');
   $('pats').innerHTML=
    `<div class="pat has-left has-one" role="button" tabindex="0" data-p="scale" aria-pressed="${isScale}">
@@ -481,7 +493,11 @@ function renderPats(){const isScale=cfg.pat==='up'||cfg.pat==='arch',sh=cfg.pat=
       <span class="dirs one"><button type="button" data-back aria-pressed="${sh==='arch'}" aria-label="There and back" title="There and back: ${sh==='arch'?'on':'off'}">${IC.both}</button></span></div>`+
    `<div class="pat has-dirs" role="button" tabindex="0" data-p="ivl" aria-pressed="${cfg.pat==='five'||cfg.pat==='three'}">${IVL[iv].name}<small>${IVL[iv].sub}</small>
       <span class="dirs" role="group" aria-label="Interval"><button type="button" class="txt" data-ivl="three" aria-pressed="${iv==='three'}" aria-label="Major 3rd">3rd</button><button type="button" class="txt" data-ivl="five" aria-pressed="${iv==='five'}" aria-label="Perfect 5th">5th</button></span></div>`+
-   `<div class="pat" role="button" tabindex="0" data-p="intervals" aria-pressed="${cfg.pat==='intervals'}">Intervals<small>2nds to 7ths</small></div>`}
+   `<div class="pat" role="button" tabindex="0" data-p="intervals" aria-pressed="${cfg.pat==='intervals'}">Intervals<small>2nds to 7ths</small></div>`+
+   `<div class="pat has-left has-three" role="button" tabindex="0" data-p="long" aria-pressed="${cfg.pat==='long'}">
+      <button type="button" class="asc" data-lasc aria-label="${cfg.longDesc?'Descending: switch to ascending':'Ascending: switch to descending'}" title="${cfg.longDesc?'Descending':'Ascending'}">${cfg.longDesc?IC.down:IC.up}</button>
+      <span class="t">${cfg.longN||7}-note scale</span><small>${longSeq()}</small>
+      <span class="dirs"><button type="button" class="txt" data-ln="7" aria-pressed="${(cfg.longN||7)===7}" aria-label="7-note scale">7</button><button type="button" class="txt" data-ln="9" aria-pressed="${cfg.longN===9}" aria-label="9-note scale">9</button><button type="button" data-lback aria-pressed="${cfg.longBack!==false}" aria-label="There and back" title="There and back: ${cfg.longBack!==false?'on':'off'}">${IC.both}</button></span></div>`}
 if(cfg.pat==='arch')cfg.scaleDir='arch';
 if(cfg.pat==='five'||cfg.pat==='three')cfg.ivl=cfg.pat;
 renderPats();
@@ -498,7 +514,7 @@ bind();
 
 let root=cfg.start,dir=1,ctx=null,master=null,playing=false,timer=null,nextT=0,queue=[],visQ=[],raf=null,reps=0;
 function buildRound(){ // events for one round at current root
-  const p=PATTERNS[cfg.pat],ev=[];
+  const p=curPat(),ev=[];
   if(cfg.cue)ev.push({chord:true,beats:1.5,root});
   let phrases=p.phrases||[p.deg];
   if((cfg.pat==='up'||cfg.pat==='arch')&&cfg.desc)phrases=phrases.map(ph=>ph.map(d=>6-d));
@@ -550,13 +566,13 @@ function show(e){shownRoot=e.root;shownDir=e.dir;paintKey(e.root,e.rest?null:e.d
   if(e.rest)$('status').textContent='Breathe…';else if(e.chord)$('status').textContent='Listen for the key';else $('status').textContent='Sing: '+NAMES[e.midi%12]}
 function paintKey(r,deg,chord){
   $('keyName').firstChild.textContent=NAMES[r%12]+' major';
-  const P=PATTERNS[cfg.pat],pd=P.phrases?P.phrases.flat():P.deg,nd=Math.max(5,...pd),sc=MAJ.slice(0,nd);
+  const P=curPat(),pd=P.phrases?P.phrases.flat():P.deg,nd=Math.max(5,...pd),sc=MAJ.slice(0,nd);
   $('tiles').style.gridTemplateColumns=`repeat(${nd},minmax(0,1fr))`;
   $('tiles').innerHTML=sc.map((o,i)=>`<div class="tile${pd.includes(i+1)?'':' off'}${deg===i+1||(chord&&[1,3,5].includes(i+1))?' hit':''}">${nn(r+o)}</div>`).join('');
   $('rep').textContent=playing?`Round ${reps+1}`:'';
   drawKb(r,deg,chord,sc)}
 function drawKb(r,deg,chord,sc=MAJ.slice(0,5)){const s=$('kb'),W=s.clientWidth||600,H=s.clientHeight||86;
-  const lo=Math.max(24,Math.min(r,cfg.start)-5),hi=Math.min(108,Math.max(r+11,cfg.top+11)+4);
+  const lo=Math.max(24,Math.min(r,cfg.start)-5),hi=Math.min(108,Math.max(r+MAJ[Math.min(8,Math.max(4,...(curPat().phrases?curPat().phrases.flat():curPat().deg))-1)],cfg.top+7)+4);
   const white=[];for(let m=lo;m<=hi;m++)if(![1,3,6,8,10].includes(m%12))white.push(m);
   const w=W/white.length,cur=new Set(sc.map(o=>r+o)),act=new Set(chord?[r,r+4,r+7]:deg?[r+MAJ[deg-1]]:[]);
   let h='';white.forEach((m,i)=>{const on=cur.has(m);h+=`<rect x="${i*w+1}" y="0" width="${w-2}" height="${H}" rx="3" fill="${act.has(m)?'#ff6b4a':on?'#9fe3e6':'#f4fbfb'}"/>`;
@@ -580,7 +596,10 @@ $('playBtn').addEventListener('click',()=>playing?stop():start());
 $('resetBtn').addEventListener('click',()=>{const was=playing;if(was)stop();root=cfg.start;dir=1;reps=0;paintKey(root,null,false);$('status').textContent='Back at '+nn(root)+'.';if(was)start()});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|TEXTAREA|SELECT|BUTTON|A/.test(document.activeElement.tagName)){e.preventDefault();playing?stop():start()}});
 function pickPat(e){const t=e.target;
-  if(t.closest('[data-asc]')){cfg.desc=!cfg.desc;cfg.pat=cfg.scaleDir||'arch'}
+  if(t.closest('[data-lasc]')){cfg.longDesc=!cfg.longDesc;cfg.pat='long'}
+  else if(t.closest('[data-lback]')){cfg.longBack=cfg.longBack===false;cfg.pat='long'}
+  else if(t.closest('[data-ln]')){cfg.longN=+t.closest('[data-ln]').dataset.ln;cfg.pat='long'}
+  else if(t.closest('[data-asc]')){cfg.desc=!cfg.desc;cfg.pat=cfg.scaleDir||'arch'}
   else if(t.closest('[data-back]')){cfg.scaleDir=(cfg.pat==='arch'||(cfg.pat!=='up'&&(cfg.scaleDir||'arch')==='arch'))?'up':'arch';cfg.pat=cfg.scaleDir}
   else if(t.closest('[data-ivl]')){cfg.ivl=t.closest('[data-ivl]').dataset.ivl;cfg.pat=cfg.ivl}
   else{const b=t.closest('[data-p]');if(!b)return;const k=b.dataset.p;cfg.pat=k==='scale'?(cfg.scaleDir||'arch'):k==='ivl'?(cfg.ivl||'three'):k}
