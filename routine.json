@@ -2070,6 +2070,62 @@
       "start": 400,
       "end": null,
       "note": ""
+    },
+    {
+      "uid": "vb0",
+      "lesson": "Vibrato",
+      "label": "Vibrato: intro and overview",
+      "id": "e2QE9URixEE",
+      "start": 0,
+      "end": 136,
+      "note": ""
+    },
+    {
+      "uid": "vb0a",
+      "lesson": "Vibrato",
+      "label": "Intro",
+      "id": "e2QE9URixEE",
+      "start": 0,
+      "end": 38,
+      "note": "",
+      "parent": "vb0"
+    },
+    {
+      "uid": "vb0b",
+      "lesson": "Vibrato",
+      "label": "Overview",
+      "id": "e2QE9URixEE",
+      "start": 38,
+      "end": 136,
+      "note": "",
+      "parent": "vb0"
+    },
+    {
+      "uid": "vb1",
+      "lesson": "Vibrato",
+      "label": "Ghost exercise",
+      "id": "e2QE9URixEE",
+      "start": 136,
+      "end": 230,
+      "note": ""
+    },
+    {
+      "uid": "vb2",
+      "lesson": "Vibrato",
+      "label": "Opera singer exercise",
+      "id": "e2QE9URixEE",
+      "start": 230,
+      "end": 267,
+      "note": ""
+    },
+    {
+      "uid": "vb3",
+      "lesson": "Vibrato",
+      "label": "Straight tone to vibrato",
+      "id": "e2QE9URixEE",
+      "start": 267,
+      "end": null,
+      "note": ""
     }
   ]
 }
