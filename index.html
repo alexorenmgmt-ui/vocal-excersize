@@ -193,7 +193,7 @@ body.big .player{padding:26px;gap:20px}body.big .key{font-size:clamp(40px,3.4vw,
 .asc{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;min-height:32px;padding:0;display:grid;place-items:center;border-radius:9px;background:#0a3338;border:1px solid #3d7f86;color:#fff}
 .asc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .dirs button.txt{width:auto;padding:0 9px;font:800 13px Archivo,sans-serif}
-.pat small{display:block;font-weight:500;color:#bfe0e2;font-size:13px}
+.pat small{display:block;font-weight:500;color:#bfe0e2;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pat[aria-pressed=true]{border-color:var(--coral);background:#0a3338}
 .set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .player label{color:#a9d3d6}
@@ -427,8 +427,9 @@ $('span').innerHTML=[1,2,3].map(n=>`<button type="button" data-n="${n}" aria-lab
 // Card 2 = one interval to the root and back (major 3rd or perfect 5th). Card 3 = Intervals. A 4th slot is free.
 const IC={up:'<svg viewBox="0 0 24 24"><path d="M12 20V4M6 10l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></svg>',
   one:'<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>',both:'<svg viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg>'};
-const IVL={three:{name:'Major 3rd',sub:'1 3 1'},five:{name:'Perfect 5th',sub:'1 5 1, long notes'}};
-function scaleSeq(){const sh=cfg.pat==='arch'?'arch':(cfg.scaleDir||'arch'),d=PATTERNS[sh].deg;return (cfg.desc?d.map(x=>6-x):d).join(' ')}
+const IVL={three:{name:'Major 3rd',sub:'1–3–1'},five:{name:'Perfect 5th',sub:'1–5–1 · held'}};
+function scaleSeq(){const sh=cfg.pat==='arch'?'arch':(cfg.scaleDir||'arch');
+  return sh==='arch'?(cfg.desc?'Down & back':'Up & back'):(cfg.desc?'Descending':'Ascending')}
 function renderPats(){const isScale=cfg.pat==='up'||cfg.pat==='arch',sh=cfg.pat==='arch'?'arch':(cfg.scaleDir||'arch'),iv=cfg.pat==='five'||cfg.pat==='three'?cfg.pat:(cfg.ivl||'three');
   $('pats').innerHTML=
    `<div class="pat has-dirs has-left" role="button" tabindex="0" data-p="scale" aria-pressed="${isScale}">
@@ -437,7 +438,7 @@ function renderPats(){const isScale=cfg.pat==='up'||cfg.pat==='arch',sh=cfg.pat=
       <span class="dirs" role="group" aria-label="Shape"><button type="button" data-dir="up" aria-pressed="${sh==='up'}" aria-label="One way" title="One way">${IC.one}</button><button type="button" data-dir="arch" aria-pressed="${sh==='arch'}" aria-label="There and back" title="There and back">${IC.both}</button></span></div>`+
    `<div class="pat has-dirs" role="button" tabindex="0" data-p="ivl" aria-pressed="${cfg.pat==='five'||cfg.pat==='three'}">${IVL[iv].name}<small>${IVL[iv].sub}</small>
       <span class="dirs" role="group" aria-label="Interval"><button type="button" class="txt" data-ivl="three" aria-pressed="${iv==='three'}" aria-label="Major 3rd">3rd</button><button type="button" class="txt" data-ivl="five" aria-pressed="${iv==='five'}" aria-label="Perfect 5th">5th</button></span></div>`+
-   `<div class="pat" role="button" tabindex="0" data-p="intervals" aria-pressed="${cfg.pat==='intervals'}">Intervals<small>1 2 1 2 1 … 1 7 1 7 1, with a pause between each</small></div>`}
+   `<div class="pat" role="button" tabindex="0" data-p="intervals" aria-pressed="${cfg.pat==='intervals'}">Intervals<small>2nds to 7ths</small></div>`}
 if(cfg.pat==='arch')cfg.scaleDir='arch';
 if(cfg.pat==='five'||cfg.pat==='three')cfg.ivl=cfg.pat;
 renderPats();
