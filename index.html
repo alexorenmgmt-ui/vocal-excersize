@@ -170,13 +170,17 @@ details textarea{min-height:110px;font-size:13px;margin:8px 0}
 .ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .pht{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .bpmBig{white-space:nowrap;font-variant-numeric:tabular-nums}
-.keyrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.key{font:800 clamp(30px,5vw,46px)/1 Archivo,sans-serif;color:#fff}
+.keyrow{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.keyrow .tiles{flex:1 1 230px;min-width:0;gap:4px}
+.ph{flex-wrap:nowrap!important}
+.tempoTop{flex:none}
+.pht .key{line-height:1}
+.key{font:800 clamp(26px,3vw,36px)/1 Archivo,sans-serif;color:#fff;white-space:nowrap}
 .key small{font:600 16px Manrope,sans-serif;color:#a9d3d6;margin-left:8px}
 .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.tile{text-align:center;padding:4px 0;font:800 clamp(22px,3vw,34px)/1.1 Archivo,sans-serif;color:#fff;transition:transform .12s,color .12s}
+.tile{text-align:center;padding:2px 0;font:500 clamp(15px,1.3vw,19px)/1.2 Manrope,sans-serif;color:#eaf6f6;transition:transform .12s,color .12s}
 .tile.off{opacity:.3}
-.tile.hit{color:var(--coral);transform:translateY(-4px) scale(1.12)}
+.tile.hit{color:var(--coral);font-weight:800;transform:translateY(-2px) scale(1.1)}
 .kb{position:relative;height:86px;background:#0a3338;border-radius:10px;overflow:hidden}
 .kb svg{position:absolute;inset:0;width:100%;height:100%}
 .status{font-size:14px;color:#a9d3d6;min-height:1.4em}
@@ -198,7 +202,7 @@ details textarea{min-height:110px;font-size:13px;margin:8px 0}
 .nudge .ic{width:44px;height:44px;min-height:44px}
 .nudge output{min-width:54px;text-align:center;font:800 20px Archivo,sans-serif;color:#fff}
 @media(max-width:600px){.range{grid-template-columns:minmax(0,1fr)}.sep{display:none}}
-body.big .player{padding:26px;gap:20px}body.big .key{font-size:clamp(40px,3.4vw,60px)}body.big .tile{font-size:clamp(30px,2.6vw,44px)}body.big .kb{height:120px}body.big .player h2{font-size:28px}
+body.big .player{padding:26px;gap:20px}body.big .key{font-size:clamp(30px,2.3vw,40px)}body.big .tile{font-size:clamp(16px,1.2vw,21px)}body.big .kb{height:120px}body.big .player h2{font-size:28px}
 @media(min-width:901px){.player{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}}
 .pats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .pat{position:relative;background:var(--teal2);color:#fff;border:2px solid transparent;border-radius:10px;text-align:left;padding:10px 12px;line-height:1.3;min-height:44px;font-weight:700;cursor:pointer}
@@ -234,14 +238,13 @@ body.big .player{padding:26px;gap:20px}body.big .key{font-size:clamp(40px,3.4vw,
 @media(max-width:520px){.pats,.set{grid-template-columns:minmax(0,1fr)}.tile span{font-size:12px}}
 </style>
 <section class="player" aria-labelledby="pt">
-  <div class="ph"><div class="pht"><h2 id="pt">5-note scale</h2><span class="status" id="rep"></span></div><div class="tempoTop"><button type="button" class="tap" data-tap aria-label="Tap tempo" title="Tap tempo (T)">Tap</button><h2 class="bpmBig" aria-live="off" title="Double-click to type a tempo"><span id="bpmBig">100</span> BPM</h2></div></div>
-  <div class="keyrow"><div class="key" id="keyName" aria-live="polite">C major<small id="nextKey"></small></div>
+  <div class="ph"><div class="pht"><div class="key" id="keyName" aria-live="polite">C major<small id="nextKey"></small></div><span class="status" id="rep"></span></div><div class="tempoTop"><button type="button" class="tap" data-tap aria-label="Tap tempo" title="Tap tempo (T)">Tap</button><h2 class="bpmBig" aria-live="off" title="Double-click to type a tempo"><span id="bpmBig">100</span> BPM</h2></div></div>
+  <div class="keyrow"><div class="tiles" id="tiles"></div>
     <div class="modes sounds" role="group" aria-label="Sound">
       <button class="ic mode" type="button" data-s="grand" aria-label="Grand piano" title="Grand piano"><svg viewBox="0 0 24 24"><path d="M3 20V9a6 6 0 0 1 12 0c0 2.2 1.6 3.2 3.4 4.2C20 14 21 15.3 21 17v3z"/><path d="M3 16.5h18M6.5 16.5V20M10 16.5V20M13.5 16.5V20M17 16.5V20"/></svg></button>
       <button class="ic mode" type="button" data-s="mallet" aria-label="Mallet guitar" title="Mallet guitar"><svg viewBox="0 0 24 24"><path d="M12 2.5v8M10.3 2.5h3.4"/><path d="M12 10.5c-2.4 0-3.8 1.5-3.8 3.2 0 1 .6 1.6.6 2.2 0 .7-1.9 1.4-1.9 3.4 0 2.1 2.2 3.4 5.1 3.4s5.1-1.3 5.1-3.4c0-2-1.9-2.7-1.9-3.4 0-.6.6-1.2.6-2.2 0-1.7-1.4-3.2-3.8-3.2z"/><circle cx="12" cy="16.4" r="1.3"/><path d="M10.6 19.8h2.8"/></svg></button>
       <button class="ic mode" type="button" data-s="pure" aria-label="Pure tone (sine wave)" title="Pure tone"><svg viewBox="0 0 24 24"><path d="M2 12c1.8-6.5 4.2-6.5 6 0s4.2 6.5 6 0 4.2-6.5 6 0 1.6 3.2 2 3"/></svg></button>
     </div></div>
-  <div class="tiles" id="tiles"></div>
   <div class="kb"><svg id="kb" role="img" aria-label="Keyboard showing the current five notes"></svg></div>
   <div class="go">
     <button id="playBtn" class="ic big" type="button" aria-label="Start" title="Start (space)"></button>
@@ -533,7 +536,7 @@ function show(e){shownRoot=e.root;shownDir=e.dir;paintKey(e.root,e.rest?null:e.d
 function paintKey(r,deg,chord){
   $('keyName').firstChild.textContent=NAMES[r%12]+' major';
   const P=PATTERNS[cfg.pat],pd=P.phrases?P.phrases.flat():P.deg,nd=Math.max(5,...pd),sc=MAJ.slice(0,nd);
-  $('tiles').style.gridTemplateColumns=`repeat(${nd},minmax(0,1fr))`;$('pt').textContent=`${nd}-note scale`;
+  $('tiles').style.gridTemplateColumns=`repeat(${nd},minmax(0,1fr))`;
   $('tiles').innerHTML=sc.map((o,i)=>`<div class="tile${pd.includes(i+1)?'':' off'}${deg===i+1||(chord&&[1,3,5].includes(i+1))?' hit':''}">${nn(r+o)}</div>`).join('');
   $('rep').textContent=playing?`Round ${reps+1}`:'';
   drawKb(r,deg,chord,sc)}
