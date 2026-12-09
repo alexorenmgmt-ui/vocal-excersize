@@ -1811,6 +1811,73 @@
       "note": ""
     },
     {
+      "uid": "ld0",
+      "lesson": "Strength Training",
+      "label": "Sing louder without strain: intro and 3 must-haves",
+      "id": "BMiie0LczfI",
+      "start": 0,
+      "end": 358,
+      "note": ""
+    },
+    {
+      "uid": "ld0a",
+      "lesson": "Strength Training",
+      "label": "Intro",
+      "id": "BMiie0LczfI",
+      "start": 0,
+      "end": 75,
+      "note": "",
+      "parent": "ld0"
+    },
+    {
+      "uid": "ld0b",
+      "lesson": "Strength Training",
+      "label": "Must-have element 1",
+      "id": "BMiie0LczfI",
+      "start": 75,
+      "end": 130,
+      "note": "",
+      "parent": "ld0"
+    },
+    {
+      "uid": "ld0c",
+      "lesson": "Strength Training",
+      "label": "Must-have element 2",
+      "id": "BMiie0LczfI",
+      "start": 130,
+      "end": 216,
+      "note": "",
+      "parent": "ld0"
+    },
+    {
+      "uid": "ld0d",
+      "lesson": "Strength Training",
+      "label": "Must-have element 3",
+      "id": "BMiie0LczfI",
+      "start": 216,
+      "end": 358,
+      "note": "",
+      "parent": "ld0"
+    },
+    {
+      "uid": "ld1",
+      "lesson": "Strength Training",
+      "label": "Exercise 1",
+      "id": "BMiie0LczfI",
+      "start": 358,
+      "end": 483,
+      "note": ""
+    },
+    {
+      "uid": "ld2",
+      "lesson": "Strength Training",
+      "label": "Exercise 2",
+      "id": "BMiie0LczfI",
+      "start": 483,
+      "end": null,
+      "note": ""
+    },
+    {
       "uid": "o1",
       "lesson": "Vocal Onset",
       "label": "Vocal onset: intro and explanation",
