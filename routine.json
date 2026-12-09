@@ -3623,6 +3623,83 @@
       "note": ""
     },
     {
+      "uid": "py0",
+      "lesson": "Pitch",
+      "label": "Pitchy singing: intro and explanation",
+      "id": "vLpZdmPpl8E",
+      "start": 0,
+      "end": 142,
+      "note": ""
+    },
+    {
+      "uid": "py0a",
+      "lesson": "Pitch",
+      "label": "Intro",
+      "id": "vLpZdmPpl8E",
+      "start": 0,
+      "end": 40,
+      "note": "",
+      "parent": "py0"
+    },
+    {
+      "uid": "py0b",
+      "lesson": "Pitch",
+      "label": "Style vs. default",
+      "id": "vLpZdmPpl8E",
+      "start": 40,
+      "end": 83,
+      "note": "",
+      "parent": "py0"
+    },
+    {
+      "uid": "py0c",
+      "lesson": "Pitch",
+      "label": "The overlooked reason for pitchy (flat) singing",
+      "id": "vLpZdmPpl8E",
+      "start": 83,
+      "end": 142,
+      "note": "",
+      "parent": "py0"
+    },
+    {
+      "uid": "py1",
+      "lesson": "Pitch",
+      "label": "Exercise 1",
+      "id": "vLpZdmPpl8E",
+      "start": 142,
+      "end": 182,
+      "note": ""
+    },
+    {
+      "uid": "py2",
+      "lesson": "Pitch",
+      "label": "Exercise 2",
+      "id": "vLpZdmPpl8E",
+      "start": 182,
+      "end": null,
+      "note": ""
+    },
+    {
+      "uid": "py2a",
+      "lesson": "Pitch",
+      "label": "Exercise 2A",
+      "id": "vLpZdmPpl8E",
+      "start": 182,
+      "end": 241,
+      "note": "",
+      "parent": "py2"
+    },
+    {
+      "uid": "py2b",
+      "lesson": "Pitch",
+      "label": "Exercise 2B",
+      "id": "vLpZdmPpl8E",
+      "start": 241,
+      "end": null,
+      "note": "",
+      "parent": "py2"
+    },
+    {
       "uid": "vb0",
       "lesson": "Vibrato",
       "label": "Vibrato: intro and overview",
