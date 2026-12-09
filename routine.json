@@ -3317,6 +3317,16 @@
       "note": ""
     },
     {
+      "uid": "vs0",
+      "lesson": "Breath Support",
+      "label": "Subglottal and supraglottal pressure",
+      "id": "cKTuIEksa3Y",
+      "start": 0,
+      "end": null,
+      "note": "",
+      "vtitle": "Vocal Science Basics: 02 - Subglottal and Supraglottal Pressure"
+    },
+    {
       "uid": "hv0",
       "lesson": "Head Voice",
       "label": "Head voice: intro and explanation",
@@ -4092,6 +4102,60 @@
       "end": null,
       "note": "",
       "parent": "bt5"
+    },
+    {
+      "uid": "ts0",
+      "lesson": "To Sort",
+      "label": "Full video (to sort)",
+      "id": "cX0j9qPFd2w",
+      "start": 0,
+      "end": null,
+      "note": ""
+    },
+    {
+      "uid": "ts1",
+      "lesson": "To Sort",
+      "label": "Full video (to sort)",
+      "id": "7QWqtW7J4hw",
+      "start": 0,
+      "end": null,
+      "note": ""
+    },
+    {
+      "uid": "ts2",
+      "lesson": "To Sort",
+      "label": "Full video (to sort)",
+      "id": "nDKATj2Pnhk",
+      "start": 0,
+      "end": null,
+      "note": ""
+    },
+    {
+      "uid": "ts3",
+      "lesson": "To Sort",
+      "label": "Full video (to sort)",
+      "id": "9SNT2Aji_FE",
+      "start": 0,
+      "end": null,
+      "note": ""
+    },
+    {
+      "uid": "ts4",
+      "lesson": "To Sort",
+      "label": "Full video (to sort)",
+      "id": "Mpr7qOwAmlc",
+      "start": 0,
+      "end": null,
+      "note": ""
+    },
+    {
+      "uid": "ts5",
+      "lesson": "To Sort",
+      "label": "Full video (to sort)",
+      "id": "MQuRHvk4-Qo",
+      "start": 0,
+      "end": null,
+      "note": ""
     }
   ]
 }
