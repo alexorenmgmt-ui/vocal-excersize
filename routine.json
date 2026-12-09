@@ -1115,6 +1115,16 @@
       "vtitle": "How to Raise Your Soft Palate and Open Your Voice"
     },
     {
+      "uid": "sl0",
+      "lesson": "Resonance",
+      "label": "Soft palate: lift it or not?",
+      "id": "pUySHAa6Isk",
+      "start": 0,
+      "end": null,
+      "note": "",
+      "vtitle": "Soft Palate and Singing - DO I LIFT THE SOFT PALATE OR NOT?"
+    },
+    {
       "uid": "t1",
       "lesson": "Tongue",
       "label": "The tongue: where tension often begins in singing",
@@ -1982,6 +1992,64 @@
       "label": "Bonus tip",
       "id": "d9UUpg1AkmU",
       "start": 276,
+      "end": null,
+      "note": ""
+    },
+    {
+      "uid": "ot0",
+      "lesson": "Throat Tension",
+      "label": "Open throat: intro and explanation",
+      "id": "ka2OHNFHdzk",
+      "start": 0,
+      "end": 369,
+      "note": ""
+    },
+    {
+      "uid": "ot0a",
+      "lesson": "Throat Tension",
+      "label": "Intro",
+      "id": "ka2OHNFHdzk",
+      "start": 0,
+      "end": 44,
+      "note": "",
+      "parent": "ot0"
+    },
+    {
+      "uid": "ot0b",
+      "lesson": "Throat Tension",
+      "label": "What is the open throat?",
+      "id": "ka2OHNFHdzk",
+      "start": 44,
+      "end": 112,
+      "note": "",
+      "parent": "ot0"
+    },
+    {
+      "uid": "ot0c",
+      "lesson": "Throat Tension",
+      "label": "Yawning",
+      "id": "ka2OHNFHdzk",
+      "start": 112,
+      "end": 275,
+      "note": "",
+      "parent": "ot0"
+    },
+    {
+      "uid": "ot0d",
+      "lesson": "Throat Tension",
+      "label": "Level of yawn",
+      "id": "ka2OHNFHdzk",
+      "start": 275,
+      "end": 369,
+      "note": "",
+      "parent": "ot0"
+    },
+    {
+      "uid": "ot1",
+      "lesson": "Throat Tension",
+      "label": "Exercises",
+      "id": "ka2OHNFHdzk",
+      "start": 369,
       "end": null,
       "note": ""
     },
