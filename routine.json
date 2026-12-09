@@ -3664,6 +3664,91 @@
       "parent": "hn4"
     },
     {
+      "uid": "la0",
+      "lesson": "Singing High Notes",
+      "label": "Less air for high notes: intro and explanation",
+      "id": "jSX8dTEsDDM",
+      "start": 0,
+      "end": 139,
+      "note": ""
+    },
+    {
+      "uid": "la0a",
+      "lesson": "Singing High Notes",
+      "label": "Why less air helps high notes",
+      "id": "jSX8dTEsDDM",
+      "start": 0,
+      "end": 31,
+      "note": "",
+      "parent": "la0"
+    },
+    {
+      "uid": "la0b",
+      "lesson": "Singing High Notes",
+      "label": "Vocal fold tension and airflow",
+      "id": "jSX8dTEsDDM",
+      "start": 31,
+      "end": 44,
+      "note": "",
+      "parent": "la0"
+    },
+    {
+      "uid": "la0c",
+      "lesson": "Singing High Notes",
+      "label": "Rubber band analogy",
+      "id": "jSX8dTEsDDM",
+      "start": 44,
+      "end": 68,
+      "note": "",
+      "parent": "la0"
+    },
+    {
+      "uid": "la0d",
+      "lesson": "Singing High Notes",
+      "label": "Phonation threshold pressure explained",
+      "id": "jSX8dTEsDDM",
+      "start": 68,
+      "end": 139,
+      "note": "",
+      "parent": "la0"
+    },
+    {
+      "uid": "la1",
+      "lesson": "Singing High Notes",
+      "label": "Straw and water exercise",
+      "id": "jSX8dTEsDDM",
+      "start": 139,
+      "end": 245,
+      "note": ""
+    },
+    {
+      "uid": "la2",
+      "lesson": "Singing High Notes",
+      "label": "Keep a feeling of expansion",
+      "id": "jSX8dTEsDDM",
+      "start": 245,
+      "end": 304,
+      "note": ""
+    },
+    {
+      "uid": "la3",
+      "lesson": "Singing High Notes",
+      "label": "Cup and straw trick for back pressure",
+      "id": "jSX8dTEsDDM",
+      "start": 304,
+      "end": 358,
+      "note": ""
+    },
+    {
+      "uid": "la4",
+      "lesson": "Singing High Notes",
+      "label": "\"Cry\" exercise for cord closure",
+      "id": "jSX8dTEsDDM",
+      "start": 358,
+      "end": null,
+      "note": ""
+    },
+    {
       "uid": "pf0",
       "lesson": "Pitch",
       "label": "Singing flat: intro",
