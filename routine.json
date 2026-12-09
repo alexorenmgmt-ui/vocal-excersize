@@ -2921,6 +2921,74 @@
       "note": ""
     },
     {
+      "uid": "nb0",
+      "lesson": "Breath Support",
+      "label": "Naabhi singing: intro and explanation",
+      "id": "j8GELlbYlBk",
+      "start": 0,
+      "end": 208,
+      "note": ""
+    },
+    {
+      "uid": "nb0a",
+      "lesson": "Breath Support",
+      "label": "Introduction",
+      "id": "j8GELlbYlBk",
+      "start": 0,
+      "end": 63,
+      "note": "",
+      "parent": "nb0"
+    },
+    {
+      "uid": "nb0b",
+      "lesson": "Breath Support",
+      "label": "Singing from the throat vs. the naabhi",
+      "id": "j8GELlbYlBk",
+      "start": 63,
+      "end": 113,
+      "note": "",
+      "parent": "nb0"
+    },
+    {
+      "uid": "nb0c",
+      "lesson": "Breath Support",
+      "label": "Improving your voice tone",
+      "id": "j8GELlbYlBk",
+      "start": 113,
+      "end": 140,
+      "note": "",
+      "parent": "nb0"
+    },
+    {
+      "uid": "nb0d",
+      "lesson": "Breath Support",
+      "label": "Developing clarity in notes",
+      "id": "j8GELlbYlBk",
+      "start": 140,
+      "end": 172,
+      "note": "",
+      "parent": "nb0"
+    },
+    {
+      "uid": "nb0e",
+      "lesson": "Breath Support",
+      "label": "Singing at fast speeds",
+      "id": "j8GELlbYlBk",
+      "start": 172,
+      "end": 208,
+      "note": "",
+      "parent": "nb0"
+    },
+    {
+      "uid": "nb1",
+      "lesson": "Breath Support",
+      "label": "The naabhi singing technique",
+      "id": "j8GELlbYlBk",
+      "start": 208,
+      "end": 360,
+      "note": ""
+    },
+    {
       "uid": "hv0",
       "lesson": "Head Voice",
       "label": "Head voice: intro and explanation",
