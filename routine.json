@@ -1249,6 +1249,83 @@
       "note": ""
     },
     {
+      "uid": "md0",
+      "lesson": "Tongue",
+      "label": "Muddy voice: intro and the tongue",
+      "id": "nITgyu8K-Kw",
+      "start": 0,
+      "end": 184,
+      "note": ""
+    },
+    {
+      "uid": "md0a",
+      "lesson": "Tongue",
+      "label": "Intro",
+      "id": "nITgyu8K-Kw",
+      "start": 0,
+      "end": 47,
+      "note": "",
+      "parent": "md0"
+    },
+    {
+      "uid": "md0b",
+      "lesson": "Tongue",
+      "label": "Your tongue's home base",
+      "id": "nITgyu8K-Kw",
+      "start": 47,
+      "end": 100,
+      "note": "",
+      "parent": "md0"
+    },
+    {
+      "uid": "md0c",
+      "lesson": "Tongue",
+      "label": "4 tongue mistakes",
+      "id": "nITgyu8K-Kw",
+      "start": 100,
+      "end": 184,
+      "note": "",
+      "parent": "md0"
+    },
+    {
+      "uid": "md1",
+      "lesson": "Tongue",
+      "label": "Exercise 1",
+      "id": "nITgyu8K-Kw",
+      "start": 184,
+      "end": 341,
+      "note": ""
+    },
+    {
+      "uid": "md1a",
+      "lesson": "Tongue",
+      "label": "Exercise 1a",
+      "id": "nITgyu8K-Kw",
+      "start": 184,
+      "end": 220,
+      "note": "",
+      "parent": "md1"
+    },
+    {
+      "uid": "md1b",
+      "lesson": "Tongue",
+      "label": "Exercise 1b",
+      "id": "nITgyu8K-Kw",
+      "start": 220,
+      "end": 341,
+      "note": "",
+      "parent": "md1"
+    },
+    {
+      "uid": "md2",
+      "lesson": "Tongue",
+      "label": "Exercise 2",
+      "id": "nITgyu8K-Kw",
+      "start": 341,
+      "end": null,
+      "note": ""
+    },
+    {
       "uid": "v1",
       "lesson": "Vowels",
       "label": "Vowels: explanation",
