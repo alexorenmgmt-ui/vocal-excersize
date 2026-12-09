@@ -1908,6 +1908,102 @@
       "note": ""
     },
     {
+      "uid": "bh0",
+      "lesson": "Vocal Onset",
+      "label": "Breathy voice: intro and first things first",
+      "id": "8D5FEx1dj-c",
+      "start": 0,
+      "end": 46,
+      "note": ""
+    },
+    {
+      "uid": "bh1",
+      "lesson": "Vocal Onset",
+      "label": "Exercise 1",
+      "id": "8D5FEx1dj-c",
+      "start": 46,
+      "end": 203,
+      "note": ""
+    },
+    {
+      "uid": "bh2",
+      "lesson": "Vocal Onset",
+      "label": "Exercise 2",
+      "id": "8D5FEx1dj-c",
+      "start": 203,
+      "end": 381,
+      "note": ""
+    },
+    {
+      "uid": "bh2a",
+      "lesson": "Vocal Onset",
+      "label": "Story time",
+      "id": "8D5FEx1dj-c",
+      "start": 203,
+      "end": 245,
+      "note": "",
+      "parent": "bh2"
+    },
+    {
+      "uid": "bh2b",
+      "lesson": "Vocal Onset",
+      "label": "Exercise 2a (option 1)",
+      "id": "8D5FEx1dj-c",
+      "start": 245,
+      "end": 327,
+      "note": "",
+      "parent": "bh2"
+    },
+    {
+      "uid": "bh2c",
+      "lesson": "Vocal Onset",
+      "label": "Exercise 2b (option 2)",
+      "id": "8D5FEx1dj-c",
+      "start": 327,
+      "end": 381,
+      "note": "",
+      "parent": "bh2"
+    },
+    {
+      "uid": "bh3",
+      "lesson": "Vocal Onset",
+      "label": "Exercise 3",
+      "id": "8D5FEx1dj-c",
+      "start": 381,
+      "end": null,
+      "note": ""
+    },
+    {
+      "uid": "bh3a",
+      "lesson": "Vocal Onset",
+      "label": "Important note",
+      "id": "8D5FEx1dj-c",
+      "start": 381,
+      "end": 445,
+      "note": "",
+      "parent": "bh3"
+    },
+    {
+      "uid": "bh3b",
+      "lesson": "Vocal Onset",
+      "label": "Pre-exercise",
+      "id": "8D5FEx1dj-c",
+      "start": 445,
+      "end": 511,
+      "note": "",
+      "parent": "bh3"
+    },
+    {
+      "uid": "bh3c",
+      "lesson": "Vocal Onset",
+      "label": "Exercise 3",
+      "id": "8D5FEx1dj-c",
+      "start": 511,
+      "end": null,
+      "note": "",
+      "parent": "bh3"
+    },
+    {
       "uid": "w1",
       "lesson": "Throat Tension",
       "label": "My #1 vocal exercise: intro",
