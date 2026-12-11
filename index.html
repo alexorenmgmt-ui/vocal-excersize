@@ -78,12 +78,54 @@ body.big:not(.local) .wrap{grid-template-columns:minmax(0,1fr) minmax(380px,.8fr
 .auto{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mute);margin:0 4px 0 0;cursor:pointer}
 .auto input{width:18px;height:18px;min-height:18px;accent-color:var(--coral)}
 body.big .stage{position:sticky;top:16px}
+@media(max-width:900px){body.big .stage{position:static}}
+</style>
+<style>
+.pitch{border:1px solid var(--line);border-radius:16px;background:#0b1719;color:#dcefef;padding:10px 12px;display:grid;gap:8px}
+.pbar{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap}
+.micbtn{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px;border-radius:10px;background:transparent;color:#fff;border:1px solid #2f5a60;font:800 14px Archivo,sans-serif;white-space:nowrap}
+.micbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.micbtn[aria-pressed=true]{background:var(--coral);border-color:var(--coral)}
+.pitch select{min-height:38px;max-width:220px;padding:0 8px;font-size:13px;background:#071012;color:#dcefef;border:1px solid #2f5a60;border-radius:10px}
+.pitch select[hidden]{display:none}
+.lvl{width:70px;height:8px;border-radius:4px;background:#163036;overflow:hidden}
+.lvl i{display:block;height:100%;background:linear-gradient(90deg,#3fd0e6,#52d982 70%,#ffd84a);transform-origin:left;transform:scaleX(0);transition:transform .06s}
+.lvl i.hot{background:#ff5d5d}
+.pread{margin-left:auto;display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
+.pread b{font:800 24px/1 Archivo,sans-serif;color:#fff;min-width:2.6em;text-align:right}
+.pread span{font:700 13px Manrope,sans-serif;min-width:3.4em;color:#93a7a9}
+.pread .ok{color:#6dffa0}.pread .near{color:#ffd84a}.pread .off{color:#ff8a6b}
+.pitch{display:flex;flex-direction:column}
+.pcw{position:relative;height:250px}
+.pcw[hidden]{display:none}
+.pcw canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:10px;display:block}
+@media(min-width:901px){
+  .stage .frame{flex:none}
+  .stage{overflow-y:auto;scrollbar-width:thin}
+  .pitch{flex:none}
+  .pitch.live{flex:2 1 300px;min-height:270px}
+  .pitch.live .pcw{flex:1;height:auto;min-height:190px}
+  .stage .notes{flex:1 1 140px;min-height:120px}
+}
+.pmsg{font-size:12.5px;color:#93a7a9;line-height:1.4}
+.pmsg:empty{display:none}
 </style>
 <section class="stage" id="vid" hidden aria-label="Video">
   <div class="frame"><div id="yt"></div><div class="idle" id="idle"><div><b>Pick a step to start</b>Your clips play here, and each one stops at its end time.</div></div></div>
   <div class="nowbar"><div class="np"><span class="k">Now playing</span><b id="nowLabel">Nothing yet</b></div>
     <div class="speeds" id="speeds" role="group" aria-label="Video speed"></div>
     <div class="btns"><label class="auto" title="When a clip ends, start the next one"><input type="checkbox" id="autoNext"> Auto-play next</label><button type="button" id="keepBtn" disabled title="Keep playing the video past this clip">▶ Keep watching</button><button type="button" id="replayBtn" disabled>↺ Replay clip</button><button type="button" class="primary" id="nextBtn">Next step →</button></div></div>
+  <div class="pitch" id="pitch">
+    <div class="pbar">
+      <button type="button" class="micbtn" id="micBtn" aria-pressed="false" title="Show your pitch over time"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21.5M8.5 21.5h7"/></svg> Track my pitch</button>
+      <select id="micDev" aria-label="Microphone or audio interface"></select>
+      <select id="micCh" aria-label="Interface input" hidden></select>
+      <div class="lvl" title="Input level"><i id="micLvl"></i></div>
+      <div class="pread" aria-live="off"><b id="pNote">—</b><span id="pCents"></span></div>
+    </div>
+    <div class="pcw" id="pcw" hidden><canvas id="pcv" aria-label="Your pitch over time, drawn over note lines"></canvas></div>
+    <div class="pmsg" id="pmsg">Pick your audio interface, then press Track my pitch.</div>
+  </div>
   <div class="notes" id="notes" hidden aria-live="polite"></div>
 </section>
 
@@ -533,6 +575,7 @@ function setStart(m){cfg.start=Math.min(84,Math.max(36,m));if(!playing){root=hom
 const bind=()=>{$('bpm').value=cfg.bpm;$('bpmVal').textContent=cfg.bpm+' BPM';$('bpmBig').textContent=cfg.bpm;$('gap').value=cfg.gap;$('vol').value=cfg.vol;$('cue').checked=cfg.cue};
 bind();
 
+const PT=[];// target notes the scale player plays, for the pitch graph {t,d,m}
 let root=cfg.start,dir=1,ctx=null,master=null,playing=false,timer=null,nextT=0,queue=[],visQ=[],raf=null,reps=0;
 function buildRound(){ // events for one round at current root
   const p=curPat(),ev=[];
@@ -579,7 +622,7 @@ function schedule(){if(!playing){clearInterval(timer);timer=null;return}const be
     if(!queue.length)queue=buildRound();
     const e=queue.shift(),dur=e.beats*beat;
     if(e.chord)chordDegs().map(d=>MAJ[d-1]).forEach(x=>tone(e.root+x,nextT,dur*(e.main?.92:.8),e.main?.2:.13));
-    else if(!e.rest)tone(e.midi,nextT,dur*.9,.3);
+    else if(!e.rest){tone(e.midi,nextT,dur*.9,.3);PT.push({t:nextT,d:dur*.9,m:e.midi})}
     visQ.push({t:nextT,e});nextT+=dur;
     if(e.end){reps++;if(!advance()){visQ.push({t:nextT,stop:true});timer&&clearInterval(timer);timer=null;return}}
   }}
@@ -616,7 +659,7 @@ function stop(msg){playing=false;clearInterval(timer);timer=null;cancelAnimation
   if(master&&ctx){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(master.gain.value,ctx.currentTime);master.gain.linearRampToValueAtTime(0,ctx.currentTime+.08);const old=master;setTimeout(()=>old.disconnect(),200);master=null}
   // resume from the start of the round that was showing
   if(shownRoot!=null){root=shownRoot;dir=shownDir}
-  queue=[];visQ=[];$('playBtn').innerHTML=ICON.play;$('playBtn').setAttribute('aria-label','Start');$('status').textContent=msg||`Paused on ${NAMES[root%12]} major.`;paintKey(root,null,false)}
+  pitchCut();queue=[];visQ=[];$('playBtn').innerHTML=ICON.play;$('playBtn').setAttribute('aria-label','Start');$('status').textContent=msg||`Paused on ${NAMES[root%12]} major.`;paintKey(root,null,false)}
 $('playBtn').addEventListener('click',()=>playing?stop():start());
 $('resetBtn').addEventListener('click',()=>{const was=playing;if(was)stop();root=homeKey();dir=homeDir();reps=0;paintKey(root,null,false);$('status').textContent='Back at '+nn(root)+'.';if(was)start()});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|TEXTAREA|SELECT|BUTTON|A/.test(document.activeElement.tagName)){e.preventDefault();playing?stop():start()}});
@@ -691,6 +734,134 @@ root=homeKey();dir=homeDir();syncRange();paintKey(root,null,false);
   if(Array.isArray(j.credits)&&j.credits.length){const c=$('credit');c.hidden=false;
     c.innerHTML='Sounds: '+j.credits.map(x=>x&&x.url&&/^https:\/\//.test(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.text)}</a>`:esc(x&&x.text)).join(' · ')}}}catch{}
   loadSet(cfg.sound)})();
+
+// ---- Pitch tracker: mic / audio-interface input → live pitch line over note lanes ----
+// (PT declared near the player state) from the scale player {t,d,m}
+const DEGC=['#ff5d5d','#ff9b45','#ffd84a','#52d982','#3fd0e6','#5f86ff','#b46dff'];
+const pit={on:false,stream:null,src:null,split:null,mix:null,an:null,buf:null,taps:[],hist:[],center:null,raf:null,off:null,last:[],nCh:1};
+function pitchCut(){if(!ctx)return;const now=ctx.currentTime;for(let i=PT.length-1;i>=0;i--)if(PT[i].t>now)PT.splice(i,1)}
+function pmsg(t){$('pmsg').textContent=t||''}
+async function listMics(){if(!navigator.mediaDevices?.enumerateDevices)return;
+  const sel=$('micDev'),want=store.get('vw.mic','');let ds=[];
+  try{ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput')}catch{}
+  const named=ds.some(d=>d.label);
+  sel.innerHTML=(named?'':'<option value="">Default microphone</option>')+ds.filter(d=>named||d.deviceId).map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||'Microphone '+(i+1))}</option>`).join('');
+  if(!sel.options.length)sel.innerHTML='<option value="">Default microphone</option>';
+  const byName=[...sel.options].find(o=>o.value&&o.text===store.get('vw.micName',''));
+  if([...sel.options].some(o=>o.value===want))sel.value=want;else if(byName)sel.value=byName.value;
+  else if(pit.stream){const id=pit.stream.getAudioTracks()[0]?.getSettings().deviceId;if(id&&[...sel.options].some(o=>o.value===id))sel.value=id}}
+function fillCh(){const sel=$('micCh'),n=pit.nCh;sel.hidden=n<2;if(n<2)return;
+  const want=store.get('vw.micCh','0');
+  sel.innerHTML=Array.from({length:n},(_,i)=>`<option value="${i}">Input ${i+1}</option>`).join('')+'<option value="mix">All inputs mixed</option>';
+  sel.value=[...sel.options].some(o=>o.value===want)?want:'0'}
+function routeCh(){if(!pit.split)return;pit.taps.forEach(g=>g.disconnect());pit.taps=[];
+  const v=pit.nCh<2?'0':$('micCh').value,chs=v==='mix'?[...Array(pit.nCh).keys()]:[+v||0];
+  chs.forEach(c=>{const g=ctx.createGain();g.gain.value=1/chs.length;pit.split.connect(g,c);g.connect(pit.mix);pit.taps.push(g)})}
+function micOff(keep){pit.on=false;cancelAnimationFrame(pit.raf);
+  pit.stream?.getTracks().forEach(t=>t.stop());pit.stream=null;
+  try{pit.src?.disconnect();pit.split?.disconnect();pit.mix?.disconnect()}catch{}
+  pit.src=pit.split=null;$('micLvl').style.transform='scaleX(0)';
+  $('micBtn').setAttribute('aria-pressed','false');$('micBtn').lastChild.textContent=' Track my pitch';
+  $('pNote').textContent='—';$('pCents').textContent='';if(!keep)pmsg('Stopped. The graph stays put so you can look back at it.')}
+async function micOn(){
+  if(!navigator.mediaDevices?.getUserMedia){pmsg('This browser can’t use the microphone here. Open the page from its web address in Chrome or Safari.');return}
+  try{ensureCtx();await ctx.resume()}catch{pmsg('Audio isn’t available in this browser.');return}
+  const id=$('micDev').value||store.get('vw.mic','');pmsg('Asking for the microphone…');
+  const ask=d=>navigator.mediaDevices.getUserMedia({audio:{deviceId:d?{exact:d}:undefined,echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:{ideal:8}}});
+  let st;try{try{st=await ask(id)}catch(e){if(id&&!$('micDev').value&&e&&e.name==='OverconstrainedError')st=await ask('');else throw e}}
+  catch(e){micOff(true);pmsg(e&&e.name==='NotAllowedError'?'Microphone access was blocked. Allow it in the address bar’s site settings, then try again.':e&&e.name==='OverconstrainedError'?'That input isn’t available any more. Pick another one.':'Couldn’t open that input.');listMics();return}
+  if(pit.stream)micOff(true);
+  pit.stream=st;const tr=st.getAudioTracks()[0],s=tr.getSettings();
+  pit.src=ctx.createMediaStreamSource(st);
+  pit.nCh=Math.max(1,Math.min(8,s.channelCount||pit.src.channelCount||1));
+  pit.split=ctx.createChannelSplitter(Math.max(pit.nCh,1));pit.src.connect(pit.split);
+  if(!pit.mix){pit.mix=ctx.createGain();pit.mix.channelCount=1;pit.mix.channelCountMode='explicit';
+    pit.an=ctx.createAnalyser();pit.an.fftSize=2048;pit.buf=new Float32Array(pit.an.fftSize);
+    const mute=ctx.createGain();mute.gain.value=0;pit.mix.connect(pit.an);pit.an.connect(mute).connect(ctx.destination)}
+  else pit.mix.connect(pit.an);
+  fillCh();routeCh();await listMics();
+  if(s.deviceId&&[...$('micDev').options].some(o=>o.value===s.deviceId))$('micDev').value=s.deviceId;
+  pit.on=true;$('pcw').hidden=false;$('pitch').classList.add('live');sizePcv();$('micBtn').setAttribute('aria-pressed','true');$('micBtn').lastChild.textContent=' Stop';
+  pmsg(`Listening to ${tr.label||'your microphone'}${pit.nCh>1?' · pick the input your mic is plugged into':''}. Use headphones so the piano doesn’t show up as your voice.`);
+  cancelAnimationFrame(pit.raf);pit.raf=requestAnimationFrame(pitchLoop)}
+// YIN pitch detection (de Cheveigné & Kawahara), returns Hz or 0
+let yd=null;
+function yin(x,sr){const N=x.length,W=N>>1,minT=Math.max(2,Math.floor(sr/1200)),maxT=Math.min(W-2,Math.floor(sr/58));
+  if(!yd||yd.length<maxT+2)yd=new Float32Array(maxT+2);
+  yd[0]=1;let run=0,best=-1;
+  for(let t=1;t<=maxT+1;t++){let s=0;for(let i=0;i<W;i++){const d=x[i]-x[i+t];s+=d*d}run+=s;yd[t]=run?s*t/run:1}
+  for(let t=minT;t<=maxT;t++){if(yd[t]<.15){while(t+1<=maxT&&yd[t+1]<yd[t])t++;best=t;break}}
+  if(best<0)return 0;
+  const a=yd[best-1],b=yd[best],c=yd[best+1],den=a+c-2*b,sh=den?(a-c)/(2*den):0;
+  return sr/(best+(Math.abs(sh)<1?sh:0))}
+function clock(){// smooth audio-clock seconds (output time), for drawing
+  const p=performance.now()/1000;
+  if(ctx.getOutputTimestamp){const ts=ctx.getOutputTimestamp();if(ts.performanceTime){const o=ts.contextTime-ts.performanceTime/1000;pit.off=pit.off==null||Math.abs(o-pit.off)>.25?o:pit.off+(o-pit.off)*.05}}
+  if(pit.off==null)pit.off=ctx.currentTime-p;return p+pit.off}
+function pitchLoop(){if(!pit.on)return;pit.raf=requestAnimationFrame(pitchLoop);
+  const now=clock();pit.an.getFloatTimeDomainData(pit.buf);
+  let r=0,pk=0;for(const v of pit.buf){r+=v*v;const a=Math.abs(v);if(a>pk)pk=a}r=Math.sqrt(r/pit.buf.length);
+  $('micLvl').style.transform=`scaleX(${Math.min(1,Math.max(0,(20*Math.log10(pk+1e-9)+60)/60)).toFixed(3)})`;
+  $('micLvl').classList.toggle('hot',pk>.89);
+  let m=null;if(r>.0025){const f=yin(pit.buf,ctx.sampleRate);if(f>55&&f<1250)m=69+12*Math.log2(f/440)}
+  // median of 3 to drop single-frame octave slips
+  pit.last.push(m);if(pit.last.length>3)pit.last.shift();
+  const vs=pit.last.filter(v=>v!=null);let out=null;
+  if(m!=null)out=vs.length===3?[...vs].sort((a,b)=>a-b)[1]:m;
+  const t=now-pit.buf.length/ctx.sampleRate/2;pit.hist.push({t,m:out});
+  while(pit.hist.length&&pit.hist[0].t<now-40)pit.hist.shift();
+  while(PT.length&&PT[0].t+PT[0].d<now-40)PT.shift();
+  if(out!=null){const n=Math.round(out),c=Math.round((out-n)*100);$('pNote').textContent=nn(n);$('pCents').textContent=(c>0?'+':c<0?'−':'±')+Math.abs(c)+'¢';
+    $('pCents').className=Math.abs(c)<=15?'ok':Math.abs(c)<=35?'near':'off'}
+  else if(!pit.hist.slice(-12).some(h=>h.m!=null)){$('pNote').textContent='—';$('pCents').textContent=''}
+  drawPitch(now)}
+let pcvW=0,pcvH=0;
+function sizePcv(){const c=$('pcv');if($('pcw').hidden)return;const dpr=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
+  if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}pcvW=w;pcvH=h;
+  c.getContext('2d').setTransform(dpr,0,0,dpr,0,0);if(!pit.on&&ctx)drawPitch(pit.hist.length?pit.hist[pit.hist.length-1].t:0)}
+new ResizeObserver(sizePcv).observe($('pcv'));
+function drawPitch(now){const c=$('pcv'),g=c.getContext('2d'),W=pcvW,H=pcvH;if(!W||!H)return;
+  const secs=Math.max(5,Math.min(12,W/85)),nowX=W-24,LX=34,pxs=(nowX-LX)/secs;
+  const span=Math.max(12,Math.min(26,Math.round(H/19))),lane=H/span;
+  // where to look: the notes being played, else your voice
+  const tg=PT.filter(p=>p.t<now+1.5&&p.t+p.d>now-secs*.5),vh=pit.hist.filter(h=>h.m!=null&&h.t>now-2);
+  let want=null;
+  if(tg.length){const ms=tg.map(p=>p.m);want=(Math.min(...ms)+Math.max(...ms))/2;
+    if(vh.length){const v=vh[vh.length-1].m;if(v<want-span/2+1||v>want+span/2-1)want=(want+v)/2}}
+  else if(vh.length){const s=vh.map(h=>h.m).sort((a,b)=>a-b);want=s[s.length>>1]}
+  if(pit.center==null)pit.center=want??(cfg.start+6);
+  else if(want!=null){const d=want-pit.center;pit.center+=d*(Math.abs(d)>span/2?.2:.04)}
+  const lo=pit.center-span/2,Y=m=>H-(m-lo)*lane,X=t=>nowX+(t-now)*pxs;
+  g.fillStyle='#061012';g.fillRect(0,0,W,H);
+  const key=((playing&&shownRoot!=null?shownRoot:root)%12+12)%12,deg={};MAJ.slice(0,7).forEach((o,i)=>deg[(key+o)%12]=i);
+  g.font='700 10px Manrope,sans-serif';g.textBaseline='middle';
+  for(let n=Math.floor(lo);n<=Math.ceil(lo+span);n++){const y=Y(n),d=deg[((n%12)+12)%12];if(y<-4||y>H+4)continue;
+    if(d==null){g.strokeStyle='rgba(120,150,155,.16)';g.lineWidth=1}else{g.strokeStyle=DEGC[d];g.globalAlpha=d===0?.95:.6;g.lineWidth=d===0?2.5:1.6}
+    g.beginPath();g.moveTo(LX,y);g.lineTo(W,y);g.stroke();g.globalAlpha=1;
+    if(lane>11||d===0){g.fillStyle=d==null?'rgba(150,175,180,.45)':DEGC[d];g.fillText(nn(n),4,y)}}
+  // target notes
+  for(const p of PT){const x0=X(p.t),x1=X(p.t+p.d);if(x1<LX||x0>W)continue;const d=deg[((p.m%12)+12)%12]??0,y=Y(p.m),h=Math.max(6,lane*.62);
+    g.fillStyle=DEGC[d];g.globalAlpha=p.t<=now&&now<p.t+p.d?.42:.22;g.beginPath();g.roundRect?g.roundRect(Math.max(LX,x0),y-h/2,x1-Math.max(LX,x0),h,h/2):g.rect(Math.max(LX,x0),y-h/2,x1-Math.max(LX,x0),h);g.fill();g.globalAlpha=1}
+  // now line
+  g.strokeStyle='rgba(255,255,255,.18)';g.lineWidth=1;g.beginPath();g.moveTo(nowX,0);g.lineTo(nowX,H);g.stroke();
+  // your voice
+  g.lineWidth=3;g.lineJoin=g.lineCap='round';g.shadowBlur=10;
+  let prev=null;
+  for(const h of pit.hist){if(h.m==null||h.t<now-secs-.5){prev=null;continue}
+    const x=X(h.t),y=Y(h.m);
+    if(prev&&h.t-prev.t<.09){const hit=PT.some(p=>h.t>=p.t&&h.t<=p.t+p.d+.1&&Math.abs(((h.m-p.m)%12+18)%12-6)<.35);
+      g.strokeStyle=g.shadowColor=hit?'#6dffa0':'#8ff3ff';g.beginPath();g.moveTo(prev.x,prev.y);g.lineTo(x,y);g.stroke()}
+    prev={t:h.t,x,y}}
+  g.shadowBlur=0;
+  const lv=pit.on&&pit.hist.length?pit.hist[pit.hist.length-1]:null;
+  if(lv&&lv.m!=null&&now-lv.t<.15){g.fillStyle='#fff';g.beginPath();g.arc(X(lv.t),Y(lv.m),4.5,0,7);g.fill()}
+}
+$('micBtn').addEventListener('click',()=>pit.on?micOff():micOn());
+$('micDev').addEventListener('change',()=>{const o=$('micDev').selectedOptions[0];store.set('vw.mic',$('micDev').value);store.set('vw.micName',o&&o.value?o.text:'');if(pit.on)micOn()});
+$('micCh').addEventListener('change',()=>{store.set('vw.micCh',$('micCh').value);routeCh()});
+navigator.mediaDevices?.addEventListener?.('devicechange',listMics);
+listMics();
+
 }
 </script>
 <style>
