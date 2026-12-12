@@ -1135,6 +1135,66 @@
       "vtitle": "Soft Palate and Singing - DO I LIFT THE SOFT PALATE OR NOT?"
     },
     {
+      "uid": "fp0",
+      "lesson": "Resonance",
+      "label": "Forward / mask placement explained",
+      "id": "pRn9wWAWPjQ",
+      "start": 0,
+      "end": 716,
+      "note": "",
+      "vtitle": "How to sing with Forward / Mask Placement (The REAL Way most vocal coaches don't tell you)"
+    },
+    {
+      "uid": "fp0a",
+      "lesson": "Resonance",
+      "label": "Intro and the myth of forward singing",
+      "id": "pRn9wWAWPjQ",
+      "start": 0,
+      "end": 154,
+      "note": "",
+      "parent": "fp0"
+    },
+    {
+      "uid": "fp0b",
+      "lesson": "Resonance",
+      "label": "The reality of vocal placement",
+      "id": "pRn9wWAWPjQ",
+      "start": 154,
+      "end": 269,
+      "note": "",
+      "parent": "fp0"
+    },
+    {
+      "uid": "fp0c",
+      "lesson": "Resonance",
+      "label": "How resonance actually works",
+      "id": "pRn9wWAWPjQ",
+      "start": 269,
+      "end": 430,
+      "note": "",
+      "parent": "fp0"
+    },
+    {
+      "uid": "fp0d",
+      "lesson": "Resonance",
+      "label": "Standing waves and energy",
+      "id": "pRn9wWAWPjQ",
+      "start": 430,
+      "end": 572,
+      "note": "",
+      "parent": "fp0"
+    },
+    {
+      "uid": "fp0e",
+      "lesson": "Resonance",
+      "label": "Teaching methods and talent",
+      "id": "pRn9wWAWPjQ",
+      "start": 572,
+      "end": 716,
+      "note": "",
+      "parent": "fp0"
+    },
+    {
       "uid": "t1",
       "lesson": "Tongue",
       "label": "The tongue: where tension often begins in singing",
@@ -3757,6 +3817,76 @@
       "start": 358,
       "end": null,
       "note": ""
+    },
+    {
+      "uid": "mx0",
+      "lesson": "Singing High Notes",
+      "label": "Mixed voice past the break",
+      "id": "cmBFmf4Bahw",
+      "start": 0,
+      "end": 840,
+      "note": "",
+      "vtitle": "How to Sing Mixed Voice past your Bridge / Vocal Break / Passaggio (No Falsetto!)"
+    },
+    {
+      "uid": "mx0a",
+      "lesson": "Singing High Notes",
+      "label": "Intro and the passaggio myth",
+      "id": "cmBFmf4Bahw",
+      "start": 0,
+      "end": 66,
+      "note": "",
+      "parent": "mx0"
+    },
+    {
+      "uid": "mx0b",
+      "lesson": "Singing High Notes",
+      "label": "What the passaggio is",
+      "id": "cmBFmf4Bahw",
+      "start": 66,
+      "end": 141,
+      "note": "",
+      "parent": "mx0"
+    },
+    {
+      "uid": "mx0c",
+      "lesson": "Singing High Notes",
+      "label": "The mixed voice technique",
+      "id": "cmBFmf4Bahw",
+      "start": 141,
+      "end": 287,
+      "note": "",
+      "parent": "mx0"
+    },
+    {
+      "uid": "mx0d",
+      "lesson": "Singing High Notes",
+      "label": "Placement, compression and common mistakes",
+      "id": "cmBFmf4Bahw",
+      "start": 287,
+      "end": 425,
+      "note": "",
+      "parent": "mx0"
+    },
+    {
+      "uid": "mx0e",
+      "lesson": "Singing High Notes",
+      "label": "Practicing the technique",
+      "id": "cmBFmf4Bahw",
+      "start": 425,
+      "end": 634,
+      "note": "",
+      "parent": "mx0"
+    },
+    {
+      "uid": "mx0f",
+      "lesson": "Singing High Notes",
+      "label": "Vowels and the work it takes",
+      "id": "cmBFmf4Bahw",
+      "start": 634,
+      "end": 840,
+      "note": "",
+      "parent": "mx0"
     },
     {
       "uid": "pf0",
