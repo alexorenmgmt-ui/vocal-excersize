@@ -1195,6 +1195,16 @@
       "parent": "fp0"
     },
     {
+      "uid": "sim0",
+      "lesson": "Resonance",
+      "label": "Singing in the mask",
+      "id": "0UcDL4o_FTw",
+      "start": 0,
+      "end": null,
+      "note": "",
+      "vtitle": "Singing Placement Techniques"
+    },
+    {
       "uid": "t1",
       "lesson": "Tongue",
       "label": "The tongue: where tension often begins in singing",
@@ -1609,6 +1619,16 @@
       "start": 462,
       "end": null,
       "note": ""
+    },
+    {
+      "uid": "vex0",
+      "lesson": "Vowels",
+      "label": "Why vowels matter: simple vowel exercises",
+      "id": "EheDDJv1c1o",
+      "start": 0,
+      "end": null,
+      "note": "",
+      "vtitle": "Singing Vowel Exercises - Simple Tricks For Singing"
     },
     {
       "uid": "s1",
@@ -2362,6 +2382,16 @@
       "start": 369,
       "end": null,
       "note": ""
+    },
+    {
+      "uid": "ptn0",
+      "lesson": "Throat Tension",
+      "label": "Preventing throat tension",
+      "id": "PJsBMQFyes8",
+      "start": 0,
+      "end": null,
+      "note": "",
+      "vtitle": "Preventing Throat Tension When Singing"
     },
     {
       "uid": "nk0",
