@@ -91,7 +91,32 @@ body.big .stage{position:sticky;top:16px}
 .lvl{width:70px;height:8px;border-radius:4px;background:#163036;overflow:hidden}
 .lvl i{display:block;height:100%;background:linear-gradient(90deg,#3fd0e6,#52d982 70%,#ffd84a);transform-origin:left;transform:scaleX(0);transition:transform .06s}
 .lvl i.hot{background:#ff5d5d}
-.pread{margin-left:auto;display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
+.pviews{margin-left:auto;display:flex;gap:6px}
+.pvb{width:38px;height:38px;min-height:38px;padding:0;display:grid;place-items:center;border-radius:10px;background:transparent;border:1px solid #2f5a60;color:#dcefef}
+.pvb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pvb:disabled{opacity:.35}
+.pvsep{width:1px;background:#2f5a60;margin:4px 2px}
+.pvb[aria-pressed=true]{border-color:var(--coral);color:var(--coral);background:#0a3338}
+.midib{display:grid;place-items:center;align-content:center;gap:1px;font:800 9.5px/1 Archivo,sans-serif;letter-spacing:.06em}
+.midib span{font:800 9.5px/1 Archivo,sans-serif;letter-spacing:.06em}
+#micDev{max-width:200px}#micCh{max-width:120px}
+.lvl{width:56px}
+.midib svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.midib[aria-pressed=true]{border-color:#9b6bff;color:#cdb6ff;background:#1d1838}
+.midib.hit{background:#3a2a78}
+@media(min-width:1101px){body.big.local.vwide .wrap{grid-template-columns:minmax(0,1fr) minmax(380px,.42fr);grid-template-areas:"vid player"}body.big.local.vwide .routine{display:none}}
+@media(min-width:901px){
+  body.vwide:not(.big) .wrap{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+  .stage.pfull{display:grid;grid-template-columns:minmax(220px,32%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;align-items:start;gap:12px 16px}
+  .stage.pfull .frame{grid-column:1;grid-row:1}
+  .stage.pfull .nowbar{grid-column:2;grid-row:1;align-self:center}
+  .stage.pfull .nowbar .btns{flex-wrap:wrap}
+  .stage.pfull .pitch{grid-column:1/-1;grid-row:2;align-self:stretch;min-height:260px}
+  .stage.pfull .pitch .pcw{flex:1;height:auto;min-height:200px}
+  .stage.pfull .notes{grid-column:1/-1;grid-row:3;max-height:22vh;overflow:auto;min-height:0}
+}
+@media(max-width:900px){.stage.pfull .pcw{height:62vh}}
+.pread{display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
 .pread b{font:800 24px/1 Archivo,sans-serif;color:#fff;min-width:2.6em;text-align:right}
 .pread span{font:700 13px Manrope,sans-serif;min-width:3.4em;color:#93a7a9}
 .pread .ok{color:#6dffa0}.pread .near{color:#ffd84a}.pread .off{color:#ff8a6b}
@@ -121,6 +146,13 @@ body.big .stage{position:sticky;top:16px}
       <select id="micDev" aria-label="Microphone or audio interface"></select>
       <select id="micCh" aria-label="Interface input" hidden></select>
       <div class="lvl" title="Input level"><i id="micLvl"></i></div>
+      <div class="pviews">
+        <button type="button" class="pvb" id="pZoomOut" title="Zoom out: show more notes" aria-label="Zoom out, show more notes"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5M7.5 10.5h6"/></svg></button>
+        <button type="button" class="pvb" id="pZoomIn" title="Zoom in: show fewer notes, bigger" aria-label="Zoom in, show fewer notes"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5M7.5 10.5h6M10.5 7.5v6"/></svg></button>
+        <span class="pvsep"></span>
+        <button type="button" class="pvb" id="vidWide" aria-pressed="false" title="Bigger video area (hides the routine list; Next step still works)" aria-label="Bigger video area, hides the routine list"><svg viewBox="0 0 24 24"><path d="M14.5 3.5h6v6M9.5 20.5h-6v-6M20.5 3.5l-7 7M3.5 20.5l7-7"/></svg></button>
+        <button type="button" class="pvb" id="pitchFull" aria-pressed="false" title="Let the pitch graph fill the video area" aria-label="Let the pitch graph fill the video area"><svg viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="17" rx="2.5"/><path d="M5.5 15c2-5 3.5-5 5 0s3 2 4.5-2 2.5-3 3.5-1"/></svg></button>
+      </div>
       <div class="pread" aria-live="off"><b id="pNote">—</b><span id="pCents"></span></div>
     </div>
     <div class="pcw" id="pcw" hidden><canvas id="pcv" aria-label="Your pitch over time, drawn over note lines"></canvas></div>
@@ -309,7 +341,8 @@ body.big .player{padding:26px;gap:20px}body.big .key{font-size:clamp(30px,2.3vw,
     <div class="modes sounds" role="group" aria-label="Sound">
       <button class="ic mode" type="button" data-s="grand" aria-label="Grand piano" title="Grand piano"><svg viewBox="0 0 24 24"><path d="M3 20V9a6 6 0 0 1 12 0c0 2.2 1.6 3.2 3.4 4.2C20 14 21 15.3 21 17v3z"/><path d="M3 16.5h18M6.5 16.5V20M10 16.5V20M13.5 16.5V20M17 16.5V20"/></svg></button>
       <button class="ic mode" type="button" data-s="mallet" aria-label="Mallet guitar" title="Mallet guitar"><svg viewBox="0 0 24 24"><path d="M12 2.5v8M10.3 2.5h3.4"/><path d="M12 10.5c-2.4 0-3.8 1.5-3.8 3.2 0 1 .6 1.6.6 2.2 0 .7-1.9 1.4-1.9 3.4 0 2.1 2.2 3.4 5.1 3.4s5.1-1.3 5.1-3.4c0-2-1.9-2.7-1.9-3.4 0-.6.6-1.2.6-2.2 0-1.7-1.4-3.2-3.8-3.2z"/><circle cx="12" cy="16.4" r="1.3"/><path d="M10.6 19.8h2.8"/></svg></button>
-      <button class="ic mode" type="button" data-s="pure" aria-label="Pure tone (sine wave)" title="Pure tone"><svg viewBox="0 0 24 24"><path d="M2 12c1.8-6.5 4.2-6.5 6 0s4.2 6.5 6 0 4.2-6.5 6 0 1.6 3.2 2 3"/></svg></button>
+            <button class="ic mode" type="button" data-s="pure" aria-label="Pure tone (sine wave)" title="Pure tone"><svg viewBox="0 0 24 24"><path d="M2 12c1.8-6.5 4.2-6.5 6 0s4.2 6.5 6 0 4.2-6.5 6 0 1.6 3.2 2 3"/></svg></button>
+      <button class="ic midib" type="button" id="midiBtn" aria-pressed="false" title="Play the piano from your MIDI keyboard"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M7 5v8.5M12 5v8.5M17 5v8.5M2.5 13.5h19"/></svg><span>MIDI</span></button>
     </div></div>
   <div class="kb"><svg id="kb" role="img" aria-label="Keyboard showing the current five notes"></svg></div>
   <div class="go">
@@ -576,6 +609,7 @@ const bind=()=>{$('bpm').value=cfg.bpm;$('bpmVal').textContent=cfg.bpm+' BPM';$(
 bind();
 
 const PT=[];// target notes the scale player plays, for the pitch graph {t,d,m}
+let kbArgs=null,midiBus=null;const midiDown=new Set();
 let root=cfg.start,dir=1,ctx=null,master=null,playing=false,timer=null,nextT=0,queue=[],visQ=[],raf=null,reps=0;
 function buildRound(){ // events for one round at current root
   const p=curPat(),ev=[];
@@ -639,13 +673,13 @@ function paintKey(r,deg,chord){
   $('tiles').innerHTML=sc.map((o,i)=>`<div class="tile${pd.includes(i+1)?'':' off'}${deg===i+1||(chord&&chordDegs().includes(i+1))?' hit':''}">${nn(r+o)}</div>`).join('');
   $('rep').textContent=playing?`Round ${reps+1}`:'';
   drawKb(r,deg,chord,sc)}
-function drawKb(r,deg,chord,sc=MAJ.slice(0,5)){const s=$('kb'),W=s.clientWidth||600,H=s.clientHeight||86;
+function drawKb(r,deg,chord,sc=MAJ.slice(0,5)){kbArgs=[r,deg,chord,sc];const s=$('kb'),W=s.clientWidth||600,H=s.clientHeight||86;
   const lo=Math.max(24,Math.min(r,cfg.start)-5),hi=Math.min(108,Math.max(r+MAJ[Math.min(8,Math.max(4,...(curPat().phrases?curPat().phrases.flat():curPat().deg))-1)],cfg.top+7)+4);
   const white=[];for(let m=lo;m<=hi;m++)if(![1,3,6,8,10].includes(m%12))white.push(m);
   const w=W/white.length,cur=new Set(sc.map(o=>r+o)),act=new Set(chord?chordDegs().map(d=>r+MAJ[d-1]):deg?[r+MAJ[deg-1]]:[]);
-  let h='';white.forEach((m,i)=>{const on=cur.has(m);h+=`<rect x="${i*w+1}" y="0" width="${w-2}" height="${H}" rx="3" fill="${act.has(m)?'#ff6b4a':on?'#9fe3e6':'#f4fbfb'}"/>`;
+  let h='';white.forEach((m,i)=>{const on=cur.has(m);h+=`<rect x="${i*w+1}" y="0" width="${w-2}" height="${H}" rx="3" fill="${midiDown.has(m)?'#9b6bff':act.has(m)?'#ff6b4a':on?'#9fe3e6':'#f4fbfb'}"/>`;
     if(m%12===0&&w>14)h+=`<text x="${i*w+w/2}" y="${H-8}" font-size="10" text-anchor="middle" fill="#44686b" font-family="Manrope">${nn(m)}</text>`});
-  white.forEach((m,i)=>{const b=m+1;if(b<=hi&&[1,3,6,8,10].includes(b%12)){const on=cur.has(b);h+=`<rect x="${(i+1)*w-w*.3}" y="0" width="${w*.6}" height="${H*.6}" rx="2" fill="${act.has(b)?'#ff6b4a':on?'#3fb6bd':'#0d2224'}"/>`}});
+  white.forEach((m,i)=>{const b=m+1;if(b<=hi&&[1,3,6,8,10].includes(b%12)){const on=cur.has(b);h+=`<rect x="${(i+1)*w-w*.3}" y="0" width="${w*.6}" height="${H*.6}" rx="2" fill="${midiDown.has(b)?'#9b6bff':act.has(b)?'#ff6b4a':on?'#3fb6bd':'#0d2224'}"/>`}});
   s.innerHTML=h}
 new ResizeObserver(()=>paintKey(root,null,false)).observe($('kb'));
 function start(){
@@ -723,7 +757,7 @@ $('keyDir').addEventListener('click',()=>{cfg.keyDown=!cfg.keyDown;saveCfg();con
 on('gap',el=>cfg.gap=+el.value);document.querySelector('.sounds').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;cfg.sound=b.dataset.s;saveCfg();syncSound();loadSet(cfg.sound)});
 function syncSound(){document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===cfg.sound))}
 syncSound();
-on('vol',el=>{cfg.vol=+el.value;if(master)master.gain.value=cfg.vol});on('cue',el=>cfg.cue=el.checked);
+on('vol',el=>{cfg.vol=+el.value;if(master)master.gain.value=cfg.vol;if(midiBus)midiBus.gain.value=cfg.vol});on('cue',el=>cfg.cue=el.checked);
 root=homeKey();dir=homeDir();syncRange();paintKey(root,null,false);
 // Optional sounds.json beside the page swaps in other sample sets (used by the hosted copy).
 (async()=>{try{const r=await fetch('sounds.json',{cache:'no-store'});if(r.ok){const j=await r.json();
@@ -748,7 +782,9 @@ async function listMics(){if(!navigator.mediaDevices?.enumerateDevices)return;
   sel.innerHTML=(named?'':'<option value="">Default microphone</option>')+ds.filter(d=>named||d.deviceId).map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||'Microphone '+(i+1))}</option>`).join('');
   if(!sel.options.length)sel.innerHTML='<option value="">Default microphone</option>';
   const byName=[...sel.options].find(o=>o.value&&o.text===store.get('vw.micName',''));
+  const volt=named&&!want&&!store.get('vw.micName','')&&([...sel.options].find(o=>/volt\s*4/i.test(o.text)&&o.value!=='default'&&!/^default/i.test(o.text))||[...sel.options].find(o=>/volt\s*4/i.test(o.text)));
   if([...sel.options].some(o=>o.value===want))sel.value=want;else if(byName)sel.value=byName.value;
+  else if(volt){sel.value=volt.value;store.set('vw.mic',volt.value);store.set('vw.micName',volt.text)}
   else if(pit.stream){const id=pit.stream.getAudioTracks()[0]?.getSettings().deviceId;if(id&&[...sel.options].some(o=>o.value===id))sel.value=id}}
 function fillCh(){const sel=$('micCh'),n=pit.nCh;sel.hidden=n<2;if(n<2)return;
   const want=store.get('vw.micCh','0');
@@ -780,8 +816,11 @@ async function micOn(){
     const mute=ctx.createGain();mute.gain.value=0;pit.mix.connect(pit.an);pit.an.connect(mute).connect(ctx.destination)}
   else pit.mix.connect(pit.an);
   fillCh();routeCh();await listMics();
+  const pick=$('micDev').value;
+  if(pick&&s.deviceId&&pick!==s.deviceId&&pick===store.get('vw.mic','')&&!pit.retry){pit.retry=true;micOff(true);return micOn()}
+  pit.retry=false;
   if(s.deviceId&&[...$('micDev').options].some(o=>o.value===s.deviceId))$('micDev').value=s.deviceId;
-  pit.on=true;$('pcw').hidden=false;$('pitch').classList.add('live');sizePcv();$('micBtn').setAttribute('aria-pressed','true');$('micBtn').lastChild.textContent=' Stop';
+  pit.on=true;showGraph();sizePcv();$('micBtn').setAttribute('aria-pressed','true');$('micBtn').lastChild.textContent=' Stop';
   pmsg(`Listening to ${tr.label||'your microphone'}${pit.nCh>1?' · pick the input your mic is plugged into':''}. Use headphones so the piano doesn’t show up as your voice.`);
   cancelAnimationFrame(pit.raf);pit.raf=requestAnimationFrame(pitchLoop)}
 // YIN pitch detection (de Cheveigné & Kawahara), returns Hz or 0
@@ -799,7 +838,7 @@ function clock(){// smooth audio-clock seconds (output time), for drawing
   if(ctx.getOutputTimestamp){const ts=ctx.getOutputTimestamp();if(ts.performanceTime){const o=ts.contextTime-ts.performanceTime/1000;pit.off=pit.off==null||Math.abs(o-pit.off)>.25?o:pit.off+(o-pit.off)*.05}}
   if(pit.off==null)pit.off=ctx.currentTime-p;return p+pit.off}
 function pitchLoop(){if(!pit.on)return;pit.raf=requestAnimationFrame(pitchLoop);
-  const now=clock();pit.an.getFloatTimeDomainData(pit.buf);
+  const now=clock();for(const p of PT)if(p.open)p.d=Math.max(.05,ctx.currentTime-p.t);pit.an.getFloatTimeDomainData(pit.buf);
   let r=0,pk=0;for(const v of pit.buf){r+=v*v;const a=Math.abs(v);if(a>pk)pk=a}r=Math.sqrt(r/pit.buf.length);
   $('micLvl').style.transform=`scaleX(${Math.min(1,Math.max(0,(20*Math.log10(pk+1e-9)+60)/60)).toFixed(3)})`;
   $('micLvl').classList.toggle('hot',pk>.89);
@@ -818,11 +857,11 @@ function pitchLoop(){if(!pit.on)return;pit.raf=requestAnimationFrame(pitchLoop);
 let pcvW=0,pcvH=0;
 function sizePcv(){const c=$('pcv');if($('pcw').hidden)return;const dpr=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
   if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}pcvW=w;pcvH=h;
-  c.getContext('2d').setTransform(dpr,0,0,dpr,0,0);if(!pit.on&&ctx)drawPitch(pit.hist.length?pit.hist[pit.hist.length-1].t:0)}
+  c.getContext('2d').setTransform(dpr,0,0,dpr,0,0);if(!pit.on)drawPitch(pit.hist.length?pit.hist[pit.hist.length-1].t:0)}
 new ResizeObserver(sizePcv).observe($('pcv'));
 function drawPitch(now){const c=$('pcv'),g=c.getContext('2d'),W=pcvW,H=pcvH;if(!W||!H)return;
   const secs=Math.max(5,Math.min(12,W/85)),nowX=W-24,LX=34,pxs=(nowX-LX)/secs;
-  const span=Math.max(12,Math.min(26,Math.round(H/19))),lane=H/span;
+  const span=pit.span||Math.max(12,Math.min(26,Math.round(H/19))),lane=H/span;
   // where to look: the notes being played, else your voice
   const tg=PT.filter(p=>p.t<now+1.5&&p.t+p.d>now-secs*.5),vh=pit.hist.filter(h=>h.m!=null&&h.t>now-2);
   let want=null;
@@ -861,6 +900,68 @@ $('micDev').addEventListener('change',()=>{const o=$('micDev').selectedOptions[0
 $('micCh').addEventListener('change',()=>{store.set('vw.micCh',$('micCh').value);routeCh()});
 navigator.mediaDevices?.addEventListener?.('devicechange',listMics);
 listMics();
+
+function showGraph(){$('pcw').hidden=false;$('pitch').classList.add('live');sizePcv()}
+// ---- view buttons: bigger video area, pitch graph fills the video area ----
+function applyViews(){const w=!!store.get('vw.vwide',false),f=!!store.get('vw.pfull',false);
+  document.body.classList.toggle('vwide',w);$('vid').classList.toggle('pfull',f);
+  $('vidWide').setAttribute('aria-pressed',w);$('pitchFull').setAttribute('aria-pressed',f);
+  if(f)showGraph();else if(!pit.on&&!pit.hist.length){$('pcw').hidden=true;$('pitch').classList.remove('live')}
+  requestAnimationFrame(sizePcv)}
+$('vidWide').addEventListener('click',()=>{store.set('vw.vwide',!store.get('vw.vwide',false));applyViews()});
+$('pitchFull').addEventListener('click',()=>{store.set('vw.pfull',!store.get('vw.pfull',false));applyViews()});
+applyViews();
+window.__vw={PT,pit};
+// ---- vertical zoom: how many semitones the pitch graph shows ----
+const SPANS=[5,7,9,12,15,19,24,30,36];
+pit.span=store.get('vw.pspan',null);
+function pitchZoom(dir){const cur=pit.span||Math.max(12,Math.min(26,Math.round((pcvH||240)/19)));
+  const nx=dir>0?SPANS.find(v=>v>cur):[...SPANS].reverse().find(v=>v<cur);if(nx==null)return;
+  pit.span=nx;store.set('vw.pspan',nx);zoomBtns();if(!pit.on)drawPitch(pit.hist.length?pit.hist[pit.hist.length-1].t:0)}
+function zoomBtns(){$('pZoomIn').disabled=pit.span===SPANS[0];$('pZoomOut').disabled=pit.span===SPANS[SPANS.length-1]}
+$('pZoomIn').addEventListener('click',()=>pitchZoom(-1));
+$('pZoomOut').addEventListener('click',()=>pitchZoom(1));
+let wheelAcc=0;$('pcv').addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();wheelAcc+=e.deltaY;if(Math.abs(wheelAcc)>40){pitchZoom(wheelAcc>0?1:-1);wheelAcc=0}},{passive:false});
+zoomBtns();
+// ---- MIDI keyboard → piano sound, keyboard picture and pitch graph ----
+let midiAcc=null,midiSus=false;const midiV=new Map(),midiHeldSus=new Map();
+function midiOut(){ensureCtx();if(!midiBus){midiBus=ctx.createGain();midiBus.gain.value=cfg.vol;midiBus.connect(comp)}return midiBus}
+function voiceOn(m,vel){const bus=midiOut(),t=ctx.currentTime,lvl=.08+.34*Math.pow(vel/127,1.6);
+  const S=SETS[cfg.sound],B=bufs[cfg.sound];let best=null;
+  if(S&&B)for(const n of S.notes)if(B[n]&&(best==null||Math.abs(n-m)<Math.abs(best-m)))best=n;
+  const g=ctx.createGain();g.connect(bus);let srcs=[];
+  if(best!=null){const src=ctx.createBufferSource();src.buffer=B[best];src.playbackRate.value=2**((m-best)/12);g.gain.setValueAtTime(lvl*S.gain,t);src.connect(g);src.start(t);srcs=[src]}
+  else{if(S&&!loading[cfg.sound])loadSet(cfg.sound);
+    const kinds=cfg.sound==='pure'?[['sine',1,1]]:[['triangle',1,.7],['sine',2,.18]];
+    srcs=kinds.map(([type,mul,a])=>{const o=ctx.createOscillator(),og=ctx.createGain();o.type=type;o.frequency.value=hz(m)*mul;og.gain.value=a;o.connect(og).connect(g);o.start(t);return o});
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(lvl,t+.015);if(cfg.sound!=='pure')g.gain.setTargetAtTime(lvl*.4,t+.02,.6)}
+  const tg={t,d:.05,m,open:true};PT.push(tg);return{g,srcs,tg}}
+function voiceOff(v){if(!v)return;const t=ctx.currentTime;try{v.g.gain.cancelScheduledValues(t);v.g.gain.setValueAtTime(v.g.gain.value,t);v.g.gain.setTargetAtTime(0,t,.09);v.srcs.forEach(s=>s.stop(t+.6))}catch{}
+  v.tg.open=false;v.tg.d=Math.max(.05,t-v.tg.t)}
+function midiRedraw(){if(kbArgs)drawKb(...kbArgs);const b=$('midiBtn');b.classList.toggle('hit',midiDown.size>0)}
+function noteOn(m,vel){ensureCtx();if(ctx.state!=='running')ctx.resume().catch(()=>{});
+  if(ctx.state==='suspended')$('status').textContent='Click anywhere on the page once so the browser lets the MIDI keyboard make sound.';
+  voiceOff(midiV.get(m)||midiHeldSus.get(m));midiHeldSus.delete(m);midiV.set(m,voiceOn(m,vel));midiDown.add(m);midiRedraw()}
+function noteOff(m){const v=midiV.get(m);midiV.delete(m);midiDown.delete(m);if(v){if(midiSus)midiHeldSus.set(m,v);else voiceOff(v)}midiRedraw()}
+function allOff(){[...midiV.values(),...midiHeldSus.values()].forEach(voiceOff);midiV.clear();midiHeldSus.clear();midiDown.clear();midiRedraw()}
+function onMidi(e){const [st,a,b]=e.data,c=st&0xf0;
+  if(c===0x90&&b>0)noteOn(a,b);else if(c===0x80||(c===0x90&&b===0))noteOff(a);
+  else if(c===0xB0){if(a===64){midiSus=b>=64;if(!midiSus){midiHeldSus.forEach(voiceOff);midiHeldSus.clear()}}else if(a===120||a===123)allOff()}}
+function bindMidi(){if(!midiAcc)return;const ins=[...midiAcc.inputs.values()];ins.forEach(i=>i.onmidimessage=onMidi);
+  const b=$('midiBtn'),on=ins.length>0;b.setAttribute('aria-pressed',on);
+  b.title=on?'MIDI keyboard: '+ins.map(i=>i.name).join(', ')+' · click to disconnect':'No MIDI keyboard found. Plug one in.';
+  return ins}
+async function midiConnect(auto){
+  if(!navigator.requestMIDIAccess){if(!auto)$('status').textContent='MIDI keyboards need Chrome or Edge. This browser can’t use them.';return}
+  try{midiAcc=await navigator.requestMIDIAccess()}catch{if(!auto)$('status').textContent='MIDI access was blocked. Allow it in the address bar’s site settings.';return}
+  store.set('vw.midi',1);midiAcc.onstatechange=bindMidi;const ins=bindMidi();
+  if(!playing)$('status').textContent=ins.length?`MIDI keyboard ready: ${ins.map(i=>i.name).join(', ')}.`:'No MIDI keyboard found. Plug one in and it connects by itself.';
+  if(!auto&&SETS[cfg.sound]&&!loading[cfg.sound])loadSet(cfg.sound)}
+function midiDisconnect(){if(midiAcc){[...midiAcc.inputs.values()].forEach(i=>i.onmidimessage=null);midiAcc.onstatechange=null}midiAcc=null;allOff();store.set('vw.midi',0);
+  $('midiBtn').setAttribute('aria-pressed','false');$('midiBtn').title='Play the piano from your MIDI keyboard';if(!playing)$('status').textContent='MIDI keyboard disconnected.'}
+$('midiBtn').addEventListener('click',()=>midiAcc?midiDisconnect():midiConnect(false));
+(async()=>{let st='prompt';try{st=(await navigator.permissions.query({name:'midi'})).state}catch{}
+  if(store.get('vw.midi',0)===1&&st!=='denied'||st==='granted'&&store.get('vw.midi',null)!==0)midiConnect(true)})();
 
 }
 </script>
