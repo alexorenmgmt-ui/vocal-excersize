@@ -178,6 +178,20 @@ body.big .stage{position:sticky;top:16px}
 .rtl h1{font-size:22px;margin:0;white-space:nowrap}
 .rtl .bigbtn{min-height:34px;padding:0 10px;font-size:13px}
 .rtl .bigbtn svg{width:16px;height:16px}
+.foldbtn[aria-pressed=true]{background:transparent;border-color:var(--coral);color:var(--coral)}
+.steps{position:relative;overflow-anchor:none}
+.fold,.fmeta{display:grid;grid-template-rows:1fr;transition:grid-template-rows .55s cubic-bezier(.22,1,.36,1),opacity .4s cubic-bezier(.22,1,.36,1)}
+.fmeta{grid-template-rows:0fr;opacity:0}
+.fold-in{overflow:hidden;min-height:0}
+.steps.folded .vgroup:not(.open) .fold{grid-template-rows:0fr;opacity:0}
+.steps.folded .vgroup:not(.open) .fmeta{grid-template-rows:1fr;opacity:1}
+.vgroup.noanim .fold,.vgroup.noanim .fmeta{transition:none}
+.vmeta{margin:0 3% 10px;font:700 12.5px/1.3 Manrope,sans-serif;color:var(--mute);display:flex;align-items:center;gap:4px;cursor:pointer;width:max-content}
+.vmeta svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.vmeta:hover{color:var(--ink)}
+.steps.folded .vtitle{cursor:pointer}
+.steps.folded .vgroup.open .vtitle::after{content:" ⌃";color:var(--mute);font-size:13px}
+@media(prefers-reduced-motion:reduce){.fold,.fmeta{transition:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .rh .right{display:flex;align-items:center;gap:8px}
 .ring{--p:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--coral) calc(var(--p)*1%),var(--line) 0);font:800 12px Archivo,sans-serif}
@@ -244,7 +258,7 @@ details textarea{min-height:110px;font-size:13px;margin:8px 0}
 @media(max-width:520px){.preview{grid-template-columns:110px minmax(0,1fr)}}
 </style>
 <section class="routine" id="routine" aria-labelledby="rt">
-  <div class="rh"><div class="rtl"><h1 id="rt">Daily Vocal Warm-up</h1><button type="button" class="bigbtn" id="bigBtn" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Big screen</span></button><div class="sub sr"><span id="count"></span> <span id="saved"></span></div></div>
+  <div class="rh"><div class="rtl"><h1 id="rt">Daily Vocal Warm-up</h1><button type="button" class="bigbtn" id="bigBtn" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Big screen</span></button><button type="button" class="bigbtn foldbtn" id="foldBtn" aria-pressed="false" title="Collapse the chapter lists (a fast scroll does this too)"><svg viewBox="0 0 24 24"><path d="M7 4.5l5 5 5-5M7 19.5l5-5 5 5"/></svg><span>Collapse</span></button><div class="sub sr"><span id="count"></span> <span id="saved"></span></div></div>
     <div class="right"><div class="ring" id="ring" aria-hidden="true"><span id="ringTxt">0</span></div></div></div>
   <ol class="steps" id="steps"></ol>
 </section>
@@ -455,6 +469,35 @@ async function lookupTitles(){const need=[...new Set(steps.map(s=>s.id))].filter
   for(const id of need){for(const u of[`https://noembed.com/embed?url=${encodeURIComponent('https://www.youtube.com/watch?v='+id)}`,`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent('https://www.youtube.com/watch?v='+id)}`]){
     try{const r=await fetch(u);if(!r.ok)continue;const j=await r.json();if(j&&typeof j.title==='string'&&j.title){titles[id]=j.title.slice(0,200);got=true;break}}catch{}}}
   if(got){store.set('vw.titles',titles);renderSteps()}}
+/* ---------- Collapse the routine list: button, or a fast scroll ---------- */
+const openCards=new Set();let progScroll=0,foldAnim=0;
+function foldAnchor(list){const lt=list.getBoundingClientRect().top;const gs=[...list.querySelectorAll('.vgroup')];
+  return gs.find(g=>g.getBoundingClientRect().top>=lt-2)||gs.findLast?.(g=>g.getBoundingClientRect().top<lt)||gs[gs.length-1]}
+// keep the card at the top of the view still while heights animate, without fighting the user's own scrolling
+function holdAnchor(list,anchor,ms,prev0){if(!anchor)return;const id=++foldAnim;let prev=prev0??anchor.offsetTop;const end=performance.now()+ms;progScroll=Math.max(progScroll,end+250);
+  const step=()=>{if(id!==foldAnim||!anchor.isConnected)return;const cur=anchor.offsetTop,d=cur-prev;if(d){list.scrollTop+=d;prev=cur}
+    if(performance.now()<end)requestAnimationFrame(step)};step();requestAnimationFrame(step)}
+function setFold(on,why){const list=$('steps');if(list.classList.contains('folded')===on)return;
+  const anchor=foldAnchor(list),top0=anchor?.offsetTop,r=list.getBoundingClientRect(),pad=r.height*1.2;
+  // only cards near the screen animate; the rest switch at once (cheap, and the anchor hides the jump)
+  const far=[...list.querySelectorAll('.vgroup')].filter(g=>{const b=g.getBoundingClientRect();return b.bottom<r.top-pad||b.top>r.bottom+pad});
+  far.forEach(g=>g.classList.add('noanim'));
+  if(on)openCards.clear(),list.querySelectorAll('.vgroup.open').forEach(g=>g.classList.remove('open'));
+  list.classList.toggle('folded',on);store.set('vw.fold',on);foldBtnSync();
+  holdAnchor(list,anchor,750,top0);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>far.forEach(g=>g.classList.remove('noanim'))))}
+function foldBtnSync(){const on=$('steps').classList.contains('folded'),b=$('foldBtn');b.setAttribute('aria-pressed',on);
+  b.querySelector('span').textContent=on?'Expand':'Collapse';b.title=on?'Show every chapter again':'Collapse the chapter lists (a fast scroll does this too)';
+  b.querySelector('svg').innerHTML=on?'<path d="M7 9.5l5-5 5 5M7 14.5l5 5 5-5"/>':'<path d="M7 4.5l5 5 5-5M7 19.5l5-5 5 5"/>'}
+function toggleCard(g){const list=$('steps');if(!g||!list.classList.contains('folded'))return;const u=g.dataset.g,op=!g.classList.contains('open');
+  g.classList.toggle('open',op);op?openCards.add(u):openCards.delete(u);holdAnchor(list,null,0)}
+// fast-scroll detector: distance over the last ~120 ms
+const scrollHist=[];
+function onListScroll(){const list=$('steps'),t=performance.now(),y=list.scrollTop;
+  if(t<progScroll||list.classList.contains('folded')){scrollHist.length=0;return}
+  scrollHist.push([t,y]);while(scrollHist.length&&t-scrollHist[0][0]>120)scrollHist.shift();
+  if(scrollHist.length<3)return;const [t0,y0]=scrollHist[0],v=Math.abs(y-y0)/Math.max(16,t-t0);
+  if(v>2.6){scrollHist.length=0;setFold(true,'scroll')}}
 function renderSteps(){
   const leaves=steps.filter(s=>!s.parent),n=leaves.length,d=leaves.filter(isDone).length;
   const numOf={};let c=0;steps.forEach(s=>{if(!s.parent)numOf[s.uid]=++c});
@@ -470,21 +513,27 @@ function renderSteps(){
       const grp=steps.slice(g,h),first=steps[g],allD=grp.every(isDone),isNow=grp.some(s=>s.uid===nowUid);
       const startAt=grp.findIndex(s=>!s.parent&&!isDone(s)),pi=g+(startAt<0?0:startAt);
       const vt=grp.find(s=>s.vtitle)?.vtitle||titles[first.id]||'',vn=grp.find(s=>s.vnote)?.vnote||'';
-      out.push(`<li class="vgroup${allD?' alldone':''}${isNow?' now':''}">
+      const lv=grp.filter(s=>!s.parent),dn=lv.filter(isDone).length,pts=grp.length-lv.length;
+      out.push(`<li class="vgroup${allD?' alldone':''}${isNow?' now':''}${openCards.has(first.uid)?' open':''}" data-g="${esc(first.uid)}">
         <a class="thumb" href="${esc(clipUrl(steps[pi]))}" target="_blank" rel="noopener" data-a="open" data-i="${pi}" aria-label="Play ${esc(steps[pi].label)}">
           <img src="${thumb(first.id)}" alt="" loading="lazy" onerror="this.remove()"><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></a>
-        <h4 class="vtitle">${esc(vt)}</h4>${vn?`<p class="vnote">${esc(vn)}</p>`:''}
+        <h4 class="vtitle" data-a="card">${esc(vt)}</h4>
+        <div class="fmeta"><div class="fold-in"><p class="vmeta" data-a="card">${lv.length} clip${lv.length===1?'':'s'}${pts?` · ${pts} parts`:''}${dn?` · ${dn} done`:''}<svg viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg></p></div></div>
+        <div class="fold"><div class="fold-in">${vn?`<p class="vnote">${esc(vn)}</p>`:''}
         <ol class="chaps">${grp.map((s,x)=>{const idx=g+x,isD=isDone(s),sub=!!s.parent,tc=s.end!=null?`${fmt(s.start||0)} – ${fmt(s.end)}`:`${fmt(s.start||0)} – end`;
           return `<li class="chap${sub?' sub':''}${isD?' done':''}${s.uid===nowUid?' now':''}"><a href="${esc(clipUrl(s))}" target="_blank" rel="noopener" data-a="open" data-i="${idx}"><span class="n">${sub?'':numOf[s.uid]}</span><b>${esc(s.label)}</b><span class="tc">${tc}</span>${s.note?`<span class="note">${esc(s.note)}</span>`:''}</a>
-            ${sub?'<span class="tick-sp" aria-hidden="true"></span>':`<button class="tick" type="button" data-a="done" data-i="${idx}" aria-label="Mark ${esc(s.label)} ${isD?'not done':'done'}" title="Mark done">✓</button>`}</li>`}).join('')}</ol></li>`);
+            ${sub?'<span class="tick-sp" aria-hidden="true"></span>':`<button class="tick" type="button" data-a="done" data-i="${idx}" aria-label="Mark ${esc(s.label)} ${isD?'not done':'done'}" title="Mark done">✓</button>`}</li>`}).join('')}</ol></div></div></li>`);
       g=h}
     i=j}
   $('steps').innerHTML=out.join('');
 }
-$('steps').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=+b.dataset.i,a=b.dataset.a,s=steps[i];
+$('steps').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='card'){toggleCard(b.closest('.vgroup'));return}const i=+b.dataset.i,a=b.dataset.a,s=steps[i];
   if(a==='open'&&LOCAL){e.preventDefault();playStep(i);return}
   if(a==='done'){setDone(s,!isDone(s));save();renderSteps()}});
 renderSteps();
+if(store.get('vw.fold',false))$('steps').classList.add('folded');foldBtnSync();
+$('foldBtn').addEventListener('click',()=>setFold(!$('steps').classList.contains('folded'),'button'));
+$('steps').addEventListener('scroll',onListScroll,{passive:true});
 const setBig=on=>{document.body.classList.toggle('big',on);$('bigBtn').setAttribute('aria-pressed',on);$('bigBtn').querySelector('span').textContent=on?'Normal size':'Big screen';store.set('vw.big2',on);drawKbSoon()};
 const drawKbSoon=()=>setTimeout(()=>window.dispatchEvent(new Event('resize')),50);
 $('bigBtn').addEventListener('click',()=>setBig(!document.body.classList.contains('big')));
@@ -521,7 +570,7 @@ function clipEnded(){if(!curStep||freeRun||endedUid===curStep.uid)return;
   endedUid=curStep.uid;if(!isDone(curStep)){setDone(curStep,true);save();renderSteps()}
   if($('autoNext').checked){const n=nextIdx();clearTimeout(advT);if(steps[n])advT=setTimeout(()=>playStep(n),400)}}
 async function playStep(i){const s=steps[i];if(!s)return;curStep=s;clearTimeout(advT);loadedAt=performance.now();endedUid=null;nowUid=s.uid;$('vid').hidden=false;$('idle').hidden=true;$('replayBtn').disabled=false;freeRun=false;$('keepBtn').disabled=s.end==null;showNotes(s);$('nowLabel').textContent=s.parent?`${(steps.find(x=>x.uid===s.parent)||{}).label||''} › ${s.label}`:s.label;
-  $('nextBtn').disabled=i>=steps.length-1;renderSteps();document.querySelector('.chap.now')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+  $('nextBtn').disabled=i>=steps.length-1;renderSteps();progScroll=performance.now()+1200;(document.querySelector('#steps.folded .vgroup.now:not(.open)')||document.querySelector('.chap.now'))?.scrollIntoView({behavior:'smooth',block:'nearest'});
   const opts={videoId:s.id,startSeconds:s.start||0};if(s.end!=null)opts.endSeconds=s.end;
   if(await loadYT()){
     if(yt&&yt.loadVideoById){yt.loadVideoById(opts);applySpeed();return}
