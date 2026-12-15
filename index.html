@@ -48,47 +48,44 @@ body.big:not(.local) .wrap{grid-template-columns:minmax(0,1fr) minmax(380px,.8fr
 body:not(.theater) .thp{display:none}
 .thp[aria-pressed=true] svg{transform:none}
 @media(max-width:900px){.thbtn{display:none}}
-/* Theater mode: routine stays on the left, big video with a control column, scale player underneath */
+/* Theater mode: routine on the left, video across the rest, controls beside the scale player */
 @media(min-width:901px){
   html:has(body.theater),body.theater{height:auto}
-  body.theater{overflow:auto}
-  body.theater main.wrap,body.big.theater main.wrap{max-width:none;grid-template-columns:clamp(220px,14vw,290px) minmax(0,1fr);grid-template-areas:"routine vid" "routine player";grid-template-rows:auto 1fr;align-items:start;column-gap:16px;padding-left:16px;padding-right:16px}
-  body.theater .routine{position:sticky;top:16px;height:calc(100vh - 32px);align-self:start}
-  body.theater .player{position:static;max-height:none;overflow:visible;justify-self:start;width:calc(100% - clamp(176px,11vw,215px) - 14px);max-width:calc((100vh - 40px) * 16 / 9)}
-  body.theater .stage,body.big.theater .stage{position:static;align-self:start;top:auto}
-  body.theater .stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(176px,11vw,215px);grid-template-rows:auto auto auto 1fr auto;column-gap:14px;row-gap:10px;align-items:start}
-  body.theater .stage .frame{grid-column:1;grid-row:1/5;width:100%;max-width:calc((100vh - 40px) * 16 / 9);margin:0}
-  body.theater .routine{padding:12px}
+  body.theater{overflow:auto;--tg:14px;--cc:clamp(176px,11vw,215px)}
+  body.theater main.wrap,body.big.theater main.wrap{max-width:none;grid-template-columns:clamp(220px,14vw,290px) minmax(0,1fr) var(--cc);grid-template-areas:none;grid-template-rows:auto auto auto auto 1fr;align-items:start;gap:var(--tg);padding:var(--tg)}
+  body.theater .routine{grid-area:auto;grid-column:1;grid-row:1/span 5;position:sticky;top:var(--tg);height:calc(100vh - var(--tg) * 2);align-self:start;padding:10px}
+  body.theater .stage,body.big.theater .stage{display:contents}
+  body.theater .stage .frame{grid-column:2/4;grid-row:1;width:100%;max-width:calc((100vh - var(--tg) * 2) * 16 / 9);margin:0}
+  body.theater .stage .nowbar{display:contents}
+  body.theater .nowbar .np{grid-column:3;grid-row:2}
+  body.theater .nowbar .np .k{font-size:11px}
+  body.theater .nowbar .np b{font-size:15px;line-height:1.3}
+  body.theater .nowbar .vmode{grid-column:3;grid-row:3;display:flex;flex-wrap:wrap;gap:8px}
+  body.theater .nowbar .vmode .thbtn{flex:1 1 0;justify-content:center}
+  body.theater .nowbar .speeds{flex:1 1 100%;flex-wrap:wrap;gap:4px}
+  body.theater .nowbar .speeds .k{flex:1 1 100%;font-size:11px}
+  body.theater .nowbar .btns{grid-column:3;grid-row:4;display:grid;gap:8px;margin:0}
+  body.theater .nowbar .btns>*{justify-content:center}
+  body.theater .nowbar .btns .auto{justify-content:flex-start}
+  body.theater .nowbar button,body.theater .nowbar .thbtn{min-height:34px;height:34px;font-size:12.5px;padding:0 8px}
+  body.theater .nowbar .speeds button{padding:0 6px;font-size:12px}
+  body.theater .nowbar .auto{font-size:12.5px}
+  body.theater .stage .notes{grid-column:3;grid-row:5;max-height:40vh;overflow:auto;min-height:0;font-size:13px}
+  body.theater .player{grid-area:auto;grid-column:2;grid-row:2/span 4;position:static;max-height:none;overflow:visible}
+  body.theater .stage .pitch{grid-column:2;grid-row:2/span 4}
+  body.theater:not(.thpitch) .stage .pitch{display:none}
+  body.theater.thpitch .player{display:none}
+  body.theater.thpitch .stage .pitch .pcw,body.theater.thpitch .stage .pitch.live .pcw{height:320px;flex:none}
   body.theater .routine .rtl h1{font-size:18px}
-  body.theater .vgroup{margin-left:6px}
+  body.theater .rh .rtl{gap:6px}
+  body.theater .vgroup{margin-left:0}
   body.theater .vgroup>.thumb{width:70%}
   body.theater .chap{gap:6px}
   body.theater .chap a{grid-template-columns:22px minmax(0,1fr);row-gap:1px;column-gap:7px}
   body.theater .chap .n{grid-row:1/3}
   body.theater .chap .tc{grid-column:2;font-size:10px}
   body.theater .chap .note{grid-column:2}
-  body.theater .rh .rtl{gap:6px}
   body.theater .lesson span:first-child{font-size:17px}
-  body.theater .nowbar .np .k{font-size:11px}
-  body.theater .nowbar .np b{font-size:15px}
-  body.theater .nowbar button,body.theater .nowbar .thbtn{min-height:34px;height:34px;font-size:12.5px;padding:0 8px}
-  body.theater .nowbar .speeds button{padding:0 6px;font-size:12px}
-  body.theater .nowbar .speeds .k{flex:1 1 100%;font-size:11px}
-  body.theater .nowbar .auto{font-size:12.5px}
-  body.theater .stage .nowbar{display:contents}
-  body.theater .nowbar .np{grid-column:2;grid-row:1}
-  body.theater .nowbar .np b{line-height:1.3}
-  body.theater .nowbar .vmode{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;gap:8px}
-  body.theater .nowbar .vmode .thbtn{flex:1 1 0;justify-content:center}
-  body.theater .nowbar .speeds{flex:1 1 100%;flex-wrap:wrap;gap:4px}
-  body.theater .nowbar .btns{grid-column:2;grid-row:3;display:grid;gap:8px;margin:0}
-  body.theater .nowbar .btns>*{justify-content:center}
-  body.theater .nowbar .btns .auto{justify-content:flex-start}
-  body.theater .stage .notes{grid-column:2;grid-row:4;align-self:stretch;max-height:40vh;overflow:auto;min-height:0;font-size:13px}
-  body.theater .stage .pitch{grid-column:1;grid-row:5;max-width:calc((100vh - 40px) * 16 / 9)}
-  body.theater:not(.thpitch) .stage .pitch{display:none}
-  body.theater.thpitch .player{display:none}
-  body.theater.thpitch .stage .pitch .pcw,body.theater.thpitch .stage .pitch.live .pcw{height:300px;flex:none}
 }
 </style>
 <main class="wrap">
@@ -199,7 +196,7 @@ body.big .stage{position:sticky;top:16px}
 <section class="stage" id="vid" hidden aria-label="Video">
   <div class="frame"><div id="yt"></div><div class="idle" id="idle"><div><b>Pick a step to start</b>Your clips play here, and each one stops at its end time.</div></div></div>
   <div class="nowbar"><div class="np"><span class="k">Now playing</span><b id="nowLabel">Nothing yet</b></div>
-    <div class="vmode"><button type="button" class="thbtn" id="theaterBtn" aria-pressed="false" title="Theater mode: bigger video, panels underneath"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/></svg><span>Theater</span></button><button type="button" class="thbtn thp" id="thPitchBtn" aria-pressed="false" title="Swap the scale player for the pitch tracker"><svg viewBox="0 0 24 24"><path d="M3 15c2.5-6 4.5-6 6.5 0s4 3 6-2 3.5-3.5 5.5-1"/></svg><span>Pitch</span></button>
+    <div class="vmode"><button type="button" class="thbtn" id="theaterBtn" aria-pressed="false" title="Theater mode (T)"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/></svg><span>Theater</span></button><button type="button" class="thbtn thp" id="thPitchBtn" aria-pressed="false" title="Swap the scale player for the pitch tracker"><svg viewBox="0 0 24 24"><path d="M3 15c2.5-6 4.5-6 6.5 0s4 3 6-2 3.5-3.5 5.5-1"/></svg><span>Pitch</span></button>
     <div class="speeds" id="speeds" role="group" aria-label="Video speed"></div></div>
     <div class="btns"><label class="auto" title="When a clip ends, start the next one"><input type="checkbox" id="autoNext"> Auto-play next</label><button type="button" id="keepBtn" disabled title="Keep playing the video past this clip">▶ Keep watching</button><button type="button" id="replayBtn" disabled>↺ Replay clip</button><button type="button" class="primary" id="nextBtn">Next step →</button></div></div>
   <div class="pitch" id="pitch">
@@ -461,7 +458,7 @@ body.big .player{padding:26px;gap:20px}body.big .key{font-size:clamp(30px,2.3vw,
 .player select{min-height:36px}
 </style>
 <section class="player" aria-labelledby="pt">
-  <div class="ph"><div class="pht"><div class="key" id="keyName" aria-live="polite">C major<small id="nextKey"></small></div><span class="status" id="rep"></span></div><div class="tempoTop"><button type="button" class="tap" data-tap aria-label="Tap tempo" title="Tap tempo (T)">Tap</button><h2 class="bpmBig" aria-live="off" title="Double-click to type a tempo"><span id="bpmBig">100</span> BPM</h2></div></div>
+  <div class="ph"><div class="pht"><div class="key" id="keyName" aria-live="polite">C major<small id="nextKey"></small></div><span class="status" id="rep"></span></div><div class="tempoTop"><button type="button" class="tap" data-tap aria-label="Tap tempo" title="Tap tempo (B)">Tap</button><h2 class="bpmBig" aria-live="off" title="Double-click to type a tempo"><span id="bpmBig">100</span> BPM</h2></div></div>
   <div class="keyrow"><div class="tiles" id="tiles"></div>
     <div class="modes sounds" role="group" aria-label="Sound">
       <button class="ic mode" type="button" data-s="grand" aria-label="Grand piano" title="Grand piano"><svg viewBox="0 0 24 24"><path d="M3 20V9a6 6 0 0 1 12 0c0 2.2 1.6 3.2 3.4 4.2C20 14 21 15.3 21 17v3z"/><path d="M3 16.5h18M6.5 16.5V20M10 16.5V20M13.5 16.5V20M17 16.5V20"/></svg></button>
@@ -486,7 +483,7 @@ body.big .player{padding:26px;gap:20px}body.big .key{font-size:clamp(30px,2.3vw,
   <div class="pats" id="pats" role="group" aria-label="Pattern"></div>
 
   <div>
-    <div class="bpm"><label for="bpm" style="margin:0">Tempo</label><span class="bpmR"><span id="bpmVal">100 BPM</span><button type="button" class="tap small-tap" data-tap aria-label="Tap tempo" title="Tap tempo (T)">Tap</button></span></div>
+    <div class="bpm"><label for="bpm" style="margin:0">Tempo</label><span class="bpmR"><span id="bpmVal">100 BPM</span><button type="button" class="tap small-tap" data-tap aria-label="Tap tempo" title="Tap tempo (B)">Tap</button></span></div>
     <div class="rng" data-ticks="80,100,120,140,160,180,200,220,240" data-labels="80,120,160,200,240"><input type="range" id="bpm" min="70" max="250" step="1" value="100"></div>
   </div>
   <div class="range">
@@ -660,7 +657,7 @@ setTimeout(lookupTitles,300);
 let thBusy=false;
 function thApply(on){document.body.classList.toggle('theater',on);store.set('vw.theater',on);if(on&&document.body.classList.contains('thpitch'))tpApply(false);
   const b=$('theaterBtn');b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Regular':'Theater';
-  b.title=on?'Back to the regular view':'Theater mode: bigger video, panels underneath';
+  b.title=on?'Back to the regular view (T)':'Theater mode (T)';
   window.dispatchEvent(new Event('resize'))}
 async function setTheater(on){if(thBusy||document.body.classList.contains('theater')===on)return;
   const st=$('vid'),fr=st.querySelector('.frame'),fade=thVisible();
@@ -959,7 +956,9 @@ $('bpmBig').closest('.bpmBig').addEventListener('dblclick',()=>{const h=$('bpmBi
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();finish(true)}else if(e.key==='Escape'){e.preventDefault();finish(false)}e.stopPropagation()});
   inp.addEventListener('blur',()=>finish(true))});
 document.querySelectorAll('[data-tap]').forEach(b=>b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}}));
-document.addEventListener('keydown',e=>{if((e.key==='t'||e.key==='T')&&!e.repeat&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();tap()}});
+document.addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+  if(e.key==='b'||e.key==='B'){e.preventDefault();tap()}                                       // B: tap tempo (beat)
+  else if((e.key==='t'||e.key==='T')&&innerWidth>=901){e.preventDefault();setTheater(!document.body.classList.contains('theater'))}}); // T: theater mode
 $('octs').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)setStart(12*(+b.dataset.o+1))});
 $('minus').addEventListener('click',()=>setStart(cfg.start-1));
 $('plus').addEventListener('click',()=>setStart(cfg.start+1));
