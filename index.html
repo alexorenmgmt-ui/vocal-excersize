@@ -52,26 +52,43 @@ body:not(.theater) .thp{display:none}
 @media(min-width:901px){
   html:has(body.theater),body.theater{height:auto}
   body.theater{overflow:auto}
-  body.theater main.wrap,body.big.theater main.wrap{max-width:none;grid-template-columns:minmax(300px,.85fr) minmax(0,3fr);grid-template-areas:"routine vid" "routine player";grid-template-rows:auto 1fr;align-items:start}
+  body.theater main.wrap,body.big.theater main.wrap{max-width:none;grid-template-columns:clamp(220px,14vw,290px) minmax(0,1fr);grid-template-areas:"routine vid" "routine player";grid-template-rows:auto 1fr;align-items:start;column-gap:16px;padding-left:16px;padding-right:16px}
   body.theater .routine{position:sticky;top:16px;height:calc(100vh - 32px);align-self:start}
-  body.theater .player{position:static;max-height:none;overflow:visible}
+  body.theater .player{position:static;max-height:none;overflow:visible;justify-self:start;width:calc(100% - clamp(176px,11vw,215px) - 14px);max-width:calc((100vh - 40px) * 16 / 9)}
   body.theater .stage,body.big.theater .stage{position:static;align-self:start;top:auto}
-  body.theater .stage{display:grid;grid-template-columns:minmax(0,calc(62vh * 16 / 9)) minmax(220px,1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:20px;row-gap:12px;align-items:start}
-  body.theater .stage .frame{grid-column:1;grid-row:1/5;width:100%;margin:0}
+  body.theater .stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(176px,11vw,215px);grid-template-rows:auto auto auto 1fr auto;column-gap:14px;row-gap:10px;align-items:start}
+  body.theater .stage .frame{grid-column:1;grid-row:1/5;width:100%;max-width:calc((100vh - 40px) * 16 / 9);margin:0}
+  body.theater .routine{padding:12px}
+  body.theater .routine .rtl h1{font-size:18px}
+  body.theater .vgroup{margin-left:6px}
+  body.theater .vgroup>.thumb{width:70%}
+  body.theater .chap{gap:6px}
+  body.theater .chap a{grid-template-columns:22px minmax(0,1fr);row-gap:1px;column-gap:7px}
+  body.theater .chap .n{grid-row:1/3}
+  body.theater .chap .tc{grid-column:2;font-size:10px}
+  body.theater .chap .note{grid-column:2}
+  body.theater .rh .rtl{gap:6px}
+  body.theater .lesson span:first-child{font-size:17px}
+  body.theater .nowbar .np .k{font-size:11px}
+  body.theater .nowbar .np b{font-size:15px}
+  body.theater .nowbar button,body.theater .nowbar .thbtn{min-height:34px;height:34px;font-size:12.5px;padding:0 8px}
+  body.theater .nowbar .speeds button{padding:0 6px;font-size:12px}
+  body.theater .nowbar .speeds .k{flex:1 1 100%;font-size:11px}
+  body.theater .nowbar .auto{font-size:12.5px}
   body.theater .stage .nowbar{display:contents}
   body.theater .nowbar .np{grid-column:2;grid-row:1}
-  body.theater .nowbar .np b{font-size:17px;line-height:1.3}
+  body.theater .nowbar .np b{line-height:1.3}
   body.theater .nowbar .vmode{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;gap:8px}
   body.theater .nowbar .vmode .thbtn{flex:1 1 0;justify-content:center}
   body.theater .nowbar .speeds{flex:1 1 100%;flex-wrap:wrap;gap:4px}
   body.theater .nowbar .btns{grid-column:2;grid-row:3;display:grid;gap:8px;margin:0}
   body.theater .nowbar .btns>*{justify-content:center}
   body.theater .nowbar .btns .auto{justify-content:flex-start}
-  body.theater .stage .notes{grid-column:2;grid-row:4;align-self:stretch;max-height:calc(62vh * .5);overflow:auto;min-height:0;font-size:14px}
-  body.theater .stage .pitch{grid-column:1/-1;grid-row:5}
+  body.theater .stage .notes{grid-column:2;grid-row:4;align-self:stretch;max-height:40vh;overflow:auto;min-height:0;font-size:13px}
+  body.theater .stage .pitch{grid-column:1;grid-row:5;max-width:calc((100vh - 40px) * 16 / 9)}
   body.theater:not(.thpitch) .stage .pitch{display:none}
   body.theater.thpitch .player{display:none}
-  body.theater.thpitch .stage .pitch .pcw,body.theater.thpitch .stage .pitch.live .pcw{height:max(220px,calc(100vh - 62vh * 1 - 190px));flex:none}
+  body.theater.thpitch .stage .pitch .pcw,body.theater.thpitch .stage .pitch.live .pcw{height:300px;flex:none}
 }
 </style>
 <main class="wrap">
