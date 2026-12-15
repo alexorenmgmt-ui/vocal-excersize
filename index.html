@@ -637,7 +637,6 @@ async function setThPitch(on){if(tpBusy||document.body.classList.contains('thpit
   catch{}finally{tpBusy=false}}
 $('thPitchBtn').addEventListener('click',()=>setThPitch(!document.body.classList.contains('thpitch')));
 $('theaterBtn').addEventListener('click',()=>setTheater(!document.body.classList.contains('theater')));
-if(store.get('vw.theater',false))thApply(true);
 /* ---------- Embedded video (local mode) ---------- */
 let yt=null,ytReady=null,curStep=null;
 function loadYT(){if(ytReady)return ytReady;ytReady=new Promise(res=>{window.onYouTubeIframeAPIReady=()=>res(true);
