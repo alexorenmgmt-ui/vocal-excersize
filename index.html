@@ -76,6 +76,18 @@ body:not(.theater) .thp{display:none}
   body.theater:not(.thpitch) .stage .pitch{display:none}
   body.theater.thpitch .player{display:none}
   body.theater.thpitch .stage .pitch .pcw,body.theater.thpitch .stage .pitch.live .pcw{height:320px;flex:none}
+  /* scale player, theater layout: sounds beside Tap, keyboard left, pattern grid right */
+  body.theater .player{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) auto;column-gap:16px;row-gap:10px;align-items:start}
+  body.theater .player>*{grid-column:1/-1}
+  body.theater .player>.keyrow{display:contents}
+  body.theater .player>.ph{grid-column:1/-1;grid-row:1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+  body.theater .player .ph .go{margin-left:auto;flex-wrap:nowrap;gap:5px}
+  body.theater .player .ph .sounds{padding-left:10px;border-left:1px solid #3d7f86}
+  body.theater .player .ph .tempoTop{margin-left:6px;padding-left:12px;border-left:1px solid #3d7f86}
+  body.theater .player .keyrow .tiles{grid-column:1;grid-row:2}
+  body.theater .player>.kb{grid-column:1;grid-row:3;height:84px}
+  body.theater .player>#status{grid-column:1;grid-row:4;margin:0;text-align:left}
+  body.theater .player>.pats{grid-column:2/4;grid-row:2/5;grid-template-columns:repeat(2,minmax(0,1fr));align-self:stretch;align-content:start}
   body.theater .routine .rtl h1{font-size:18px}
   body.theater .rh .rtl{gap:6px}
   body.theater .vgroup{margin-left:0}
@@ -268,7 +280,7 @@ body.big .stage{position:sticky;top:16px}
 .vgroup{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:light-dark(#fbfdfd,#0f1a1d)}
 .vgroup{margin-left:22px}
 .vgroup>.thumb{width:62%;margin:12px 0 4px 3%;border-radius:10px}
-.vgroup>.thumb .pl{transform:scale(.8)}
+.vgroup>.thumb .pl svg{width:40px;height:40px}
 .vgroup>.vtitle{font-size:14px;line-height:1.28}
 .vgroup.now{border-color:var(--coral);box-shadow:0 0 0 1px var(--coral),0 14px 36px -16px rgba(255,107,74,.5)}
 .thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#13646d,#0a3338);color:#fff;text-decoration:none}
@@ -655,7 +667,11 @@ setTimeout(lookupTitles,300);
 
 /* ---------- Theater mode, animated like YouTube's ---------- */
 let thBusy=false;
-function thApply(on){document.body.classList.toggle('theater',on);store.set('vw.theater',on);if(on&&document.body.classList.contains('thpitch'))tpApply(false);
+let thHome=null;
+function thPlayer(on){const pl=document.querySelector('.player');if(!pl)return;const ph=pl.querySelector('.ph'),tt=ph?.querySelector('.tempoTop'),go=pl.querySelector('.go'),snd=pl.querySelector('.sounds'),st=$('status'),kb=pl.querySelector('.kb');
+  if(on&&!thHome&&ph&&tt&&go&&snd&&st&&kb){thHome=[go,snd,st].map(n=>[n,n.parentNode,n.nextSibling]);ph.insertBefore(go,tt);ph.insertBefore(snd,tt);kb.after(st)}
+  else if(!on&&thHome){thHome.forEach(([n,par,nx])=>par.insertBefore(n,nx&&nx.parentNode===par?nx:null));thHome=null}}
+function thApply(on){thPlayer(on);document.body.classList.toggle('theater',on);store.set('vw.theater',on);if(on&&document.body.classList.contains('thpitch'))tpApply(false);
   const b=$('theaterBtn');b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Regular':'Theater';
   b.title=on?'Back to the regular view (T)':'Theater mode (T)';
   window.dispatchEvent(new Event('resize'))}
