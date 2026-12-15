@@ -45,6 +45,8 @@ body.big:not(.local) .wrap{grid-template-columns:minmax(0,1fr) minmax(380px,.8fr
 .thbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .thbtn[aria-pressed=true]{border-color:var(--coral);color:var(--coral)}
 .thbtn[aria-pressed=true] svg{transform:scaleX(1.12)}
+body:not(.theater) .thp{display:none}
+.thp[aria-pressed=true] svg{transform:none}
 @media(max-width:900px){.thbtn{display:none}}
 /* Theater mode: video across the top, routine and scale player underneath */
 @media(min-width:901px){
@@ -52,8 +54,12 @@ body.big:not(.local) .wrap{grid-template-columns:minmax(0,1fr) minmax(380px,.8fr
   body.theater{overflow:auto}
   body.theater main.wrap,body.big.theater main.wrap{max-width:none;grid-template-columns:minmax(0,1.15fr) minmax(400px,1fr);grid-template-areas:"vid vid" "routine player";grid-template-rows:auto auto;align-items:start}
   body.theater .stage{position:static;align-self:start}
-  body.theater .stage .frame{width:min(100%,calc((100vh - 170px) * 16 / 9));margin-inline:auto}
-  body.theater .stage>:not(.frame){width:min(100%,calc((100vh - 170px) * 16 / 9));margin-inline:auto}
+  body.theater .stage .frame{width:min(100%,calc(58vh * 16 / 9));margin-inline:auto}
+  body.theater .stage>:not(.frame){width:min(100%,calc(58vh * 16 / 9));margin-inline:auto}
+  body.theater:not(.thpitch) .stage .pitch{display:none}
+  body.theater.thpitch .routine,body.theater.thpitch .player{display:none}
+  body.theater.thpitch .stage .pitch .pcw,body.theater.thpitch .stage .pitch.live .pcw{height:max(220px,calc(42vh - 185px));flex:none}
+  body.theater .stage .notes{max-height:140px;overflow:auto}
   body.theater .pitch.live .pcw{height:300px;flex:none}
   body.theater .stage .notes{min-height:0;flex:none}
   body.theater .routine{height:min(85vh,1000px);align-self:start}
@@ -168,7 +174,7 @@ body.big .stage{position:sticky;top:16px}
 <section class="stage" id="vid" hidden aria-label="Video">
   <div class="frame"><div id="yt"></div><div class="idle" id="idle"><div><b>Pick a step to start</b>Your clips play here, and each one stops at its end time.</div></div></div>
   <div class="nowbar"><div class="np"><span class="k">Now playing</span><b id="nowLabel">Nothing yet</b></div>
-    <div class="vmode"><button type="button" class="thbtn" id="theaterBtn" aria-pressed="false" title="Theater mode: bigger video, panels underneath"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/></svg><span>Theater</span></button>
+    <div class="vmode"><button type="button" class="thbtn" id="theaterBtn" aria-pressed="false" title="Theater mode: bigger video, panels underneath"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/></svg><span>Theater</span></button><button type="button" class="thbtn thp" id="thPitchBtn" aria-pressed="false" title="Show the pitch tracker under the video"><svg viewBox="0 0 24 24"><path d="M3 15c2.5-6 4.5-6 6.5 0s4 3 6-2 3.5-3.5 5.5-1"/></svg><span>Pitch</span></button>
     <div class="speeds" id="speeds" role="group" aria-label="Video speed"></div></div>
     <div class="btns"><label class="auto" title="When a clip ends, start the next one"><input type="checkbox" id="autoNext"> Auto-play next</label><button type="button" id="keepBtn" disabled title="Keep playing the video past this clip">▶ Keep watching</button><button type="button" id="replayBtn" disabled>↺ Replay clip</button><button type="button" class="primary" id="nextBtn">Next step →</button></div></div>
   <div class="pitch" id="pitch">
@@ -594,25 +600,42 @@ setTimeout(lookupTitles,300);
 
 /* ---------- Theater mode, animated like YouTube's ---------- */
 let thBusy=false;
-function thApply(on){document.body.classList.toggle('theater',on);store.set('vw.theater',on);
+function thApply(on){document.body.classList.toggle('theater',on);store.set('vw.theater',on);if(on&&document.body.classList.contains('thpitch'))tpApply(false);
   const b=$('theaterBtn');b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Regular':'Theater';
   b.title=on?'Back to the regular view':'Theater mode: bigger video, panels underneath';
   window.dispatchEvent(new Event('resize'))}
 async function setTheater(on){if(thBusy||document.body.classList.contains('theater')===on)return;
-  const side=[document.querySelector('.routine'),document.querySelector('.player')].filter(Boolean),st=$('vid'),fr=st.querySelector('.frame'),
-    rest=[...st.children].filter(c=>c!==fr&&c.offsetParent!==null),fade=[...side,...rest];
+  const st=$('vid'),fr=st.querySelector('.frame'),fade=thVisible();
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||innerWidth<901||!fr||!fr.animate){thApply(on);if(!on)scrollTo(0,0);return}
   thBusy=true;const ease='cubic-bezier(.22,1,.36,1)';
   try{
     await Promise.all(fade.map(el=>el.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(6px)'}],{duration:220,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).finished));
     const a=fr.getBoundingClientRect();if(!on)scrollTo(0,0);thApply(on);const b=fr.getBoundingClientRect();
+    const hide=thVisible().filter(el=>!fade.includes(el)).map(el=>el.animate([{opacity:0},{opacity:0}],{duration:1e4,fill:'forwards'}));
     const sc=a.width/b.width,dx=a.left-b.left,dy=a.top-b.top;
     const mv=fr.animate([{transformOrigin:'0 0',transform:`translate(${dx}px,${dy}px) scale(${sc})`},{transformOrigin:'0 0',transform:'none'}],{duration:520,easing:ease});
     await new Promise(r=>setTimeout(r,240));
-    fade.forEach(el=>{el.getAnimations().forEach(x=>x.cancel());el.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:440,easing:ease})});
+    fade.forEach(el=>el.getAnimations().forEach(x=>x.cancel()));hide.forEach(x=>x.cancel());
+    thVisible().forEach(el=>el.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:440,easing:ease}));
     await mv.finished}
   catch{fade.forEach(el=>el.getAnimations().forEach(x=>x.cancel()))}
   finally{thBusy=false;window.dispatchEvent(new Event('resize'))}}
+function thVisible(){const st=$('vid'),fr=st.querySelector('.frame');
+  return [document.querySelector('.routine'),document.querySelector('.player'),...[...st.children].filter(c=>c!==fr)].filter(el=>el&&el.offsetParent!==null)}
+// in theater mode: swap the two panels for the pitch tracker, with a cross-fade
+let tpBusy=false;
+function tpApply(on){document.body.classList.toggle('thpitch',on);store.set('vw.thpitch',on);const b=$('thPitchBtn');b.setAttribute('aria-pressed',on);
+  b.querySelector('span').textContent=on?'Panels':'Pitch';b.title=on?'Show the routine and scale player again':'Show the pitch tracker under the video';
+  if(on&&!store.get('vw.pmin',false))showGraph();window.dispatchEvent(new Event('resize'))}
+async function setThPitch(on){if(tpBusy||document.body.classList.contains('thpitch')===on)return;
+  const ease='cubic-bezier(.22,1,.36,1)',out=thVisible();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!document.body.animate){tpApply(on);return}
+  tpBusy=true;try{
+    await Promise.all(out.map(el=>el.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(6px)'}],{duration:220,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).finished));
+    tpApply(on);out.forEach(el=>el.getAnimations().forEach(x=>x.cancel()));
+    const inn=thVisible();await Promise.all(inn.map(el=>el.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:440,easing:ease}).finished))}
+  catch{}finally{tpBusy=false}}
+$('thPitchBtn').addEventListener('click',()=>setThPitch(!document.body.classList.contains('thpitch')));
 $('theaterBtn').addEventListener('click',()=>setTheater(!document.body.classList.contains('theater')));
 if(store.get('vw.theater',false))thApply(true);
 /* ---------- Embedded video (local mode) ---------- */
