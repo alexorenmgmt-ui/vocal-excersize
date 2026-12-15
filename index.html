@@ -85,8 +85,9 @@ body:not(.theater) .thp{display:none}
   body.theater .player .ph .sounds{padding-left:10px;border-left:1px solid #3d7f86}
   body.theater .player .ph .tempoTop{margin-left:6px;padding-left:12px;border-left:1px solid #3d7f86}
   body.theater .player .keyrow .tiles{grid-column:1;grid-row:2}
-  body.theater .player>.kb{grid-column:1;grid-row:3;height:84px}
-  body.theater .player>#status{grid-column:1;grid-row:4;margin:0;text-align:left}
+  body.theater .player>.kb{grid-column:1;grid-row:2;height:96px}
+  body.theater .player>#status{grid-column:1;grid-row:3;margin:0;text-align:left}
+  body.theater .player>.kbmap{grid-column:1;grid-row:4}
   body.theater .player>.pats{grid-column:2/4;grid-row:2/5;grid-template-columns:repeat(2,minmax(0,1fr));align-self:stretch;align-content:start}
   body.theater .routine .rtl h1{font-size:18px}
   body.theater .rh .rtl{gap:6px}
@@ -210,7 +211,7 @@ body.big .stage{position:sticky;top:16px}
   <div class="nowbar"><div class="np"><span class="k">Now playing</span><b id="nowLabel">Nothing yet</b></div>
     <div class="vmode"><button type="button" class="thbtn" id="theaterBtn" aria-pressed="false" title="Theater mode (T)"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/></svg><span>Theater</span></button><button type="button" class="thbtn thp" id="thPitchBtn" aria-pressed="false" title="Swap the scale player for the pitch tracker"><svg viewBox="0 0 24 24"><path d="M3 15c2.5-6 4.5-6 6.5 0s4 3 6-2 3.5-3.5 5.5-1"/></svg><span>Pitch</span></button>
     <div class="speeds" id="speeds" role="group" aria-label="Video speed"></div></div>
-    <div class="btns"><label class="auto" title="When a clip ends, start the next one"><input type="checkbox" id="autoNext"> Auto-play next</label><button type="button" id="keepBtn" disabled title="Keep playing the video past this clip">▶ Keep watching</button><button type="button" id="replayBtn" disabled>↺ Replay clip</button><button type="button" class="primary" id="nextBtn">Next step →</button></div></div>
+    <div class="btns"><label class="auto" title="Auto-play next: when a clip ends, start the next one"><input type="checkbox" id="autoNext"> <span class="alw">Auto-play next</span><span class="als">Auto</span></label><button type="button" id="keepBtn" disabled title="Keep playing the video past this clip">▶ Keep watching</button><button type="button" id="replayBtn" disabled>↺ Replay clip</button><button type="button" class="primary" id="nextBtn">Next step →</button></div></div>
   <div class="pitch" id="pitch">
     <div class="pbar">
       <button type="button" class="micbtn" id="micBtn" aria-pressed="false" title="Show your pitch over time"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21.5M8.5 21.5h7"/></svg> Track my pitch</button>
@@ -468,6 +469,38 @@ body.big .player{padding:26px;gap:20px}body.big .key{font-size:clamp(30px,2.3vw,
 .nudge .ic{width:36px;height:36px;min-height:36px}
 .nudge output{font-size:18px;min-width:46px}
 .player select{min-height:36px}
+
+.theater .keyrow .tiles{display:none}
+.theater .nowbar .np .k{display:inline;margin-right:5px}
+.theater .nowbar .np .k::after{content:":"}
+.theater .nowbar .np b{display:inline}
+/* theater: auto-play as its own toggle pill, in line with the speeds */
+.theater .vmode .speeds{display:contents}
+.theater .vmode .speeds .k{flex:1 1 100%}
+.theater .vmode .speeds button{flex:0 0 calc((100% - 24px) / 4);min-width:0;width:auto;padding:0;font-size:12px}
+.auto .als{display:none}
+.theater .vmode .auto .alw{display:none}
+.theater .vmode .auto .als{display:inline}
+.theater .vmode .thbtn{flex:1 1 calc(50% - 4px)!important}
+.theater .vmode .auto{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 10px;border-radius:10px;border:1px solid var(--line);font:800 12.5px Archivo,sans-serif;color:var(--mute);cursor:pointer;user-select:none;transition:background .25s cubic-bezier(.22,1,.36,1),color .25s,border-color .25s}
+.theater .vmode .auto input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.theater .vmode .auto::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l7 6-7 6zM13 6l7 6-7 6z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l7 6-7 6zM13 6l7 6-7 6z'/%3E%3C/svg%3E") center/contain no-repeat}
+.theater .vmode .auto:has(input:checked){background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 6px 16px -8px rgba(255,107,74,.8)}
+.theater .vmode .auto:has(input:focus-visible){outline:2px solid var(--coral);outline-offset:2px}
+/* Computer-keyboard notes (Ableton style) */
+.kbmap{display:grid;gap:8px;padding:10px;border-radius:10px;background:#0a3338}
+.kbmap[hidden]{display:none}
+.kbkeys{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));grid-template-rows:auto auto;gap:4px 0}
+.kbkeys kbd{display:grid;place-items:center;gap:1px;margin:0 2px;padding:3px 0 2px;border-radius:6px;font:800 12px/1 Archivo,sans-serif;color:#0d2224;background:#eaf6f6;box-shadow:0 2px 0 #9fc4c7;transition:transform .08s,background .08s}
+.kbkeys kbd small{font:600 9px/1 Manrope,sans-serif;color:#3d6d72}
+.kbkeys kbd.blk{background:#123b40;color:#eaf6f6;box-shadow:0 2px 0 #06191b}
+.kbkeys kbd.blk small{color:#8fbcc0}
+.kbkeys kbd.on{background:var(--coral);color:#fff;transform:translateY(2px);box-shadow:none}
+.kbkeys kbd.on small{color:#fff}
+.kbctl{display:flex;flex-wrap:wrap;gap:6px 14px;font:600 12px Manrope,sans-serif;color:#a9d3d6;align-items:center}
+.kbctl kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;margin-right:2px;border-radius:5px;background:#eaf6f6;color:#0d2224;font:800 11px Archivo,sans-serif;box-shadow:0 2px 0 #9fc4c7}
+.kbctl b{color:#fff;font-variant-numeric:tabular-nums}
+.kbctl .flash{color:var(--coral)}
 </style>
 <section class="player" aria-labelledby="pt">
   <div class="ph"><div class="pht"><div class="key" id="keyName" aria-live="polite">C major<small id="nextKey"></small></div><span class="status" id="rep"></span></div><div class="tempoTop"><button type="button" class="tap" data-tap aria-label="Tap tempo" title="Tap tempo (B)">Tap</button><h2 class="bpmBig" aria-live="off" title="Double-click to type a tempo"><span id="bpmBig">100</span> BPM</h2></div></div>
@@ -477,8 +510,10 @@ body.big .player{padding:26px;gap:20px}body.big .key{font-size:clamp(30px,2.3vw,
       <button class="ic mode" type="button" data-s="mallet" aria-label="Mallet guitar" title="Mallet guitar"><svg viewBox="0 0 24 24"><path d="M12 2.5v8M10.3 2.5h3.4"/><path d="M12 10.5c-2.4 0-3.8 1.5-3.8 3.2 0 1 .6 1.6.6 2.2 0 .7-1.9 1.4-1.9 3.4 0 2.1 2.2 3.4 5.1 3.4s5.1-1.3 5.1-3.4c0-2-1.9-2.7-1.9-3.4 0-.6.6-1.2.6-2.2 0-1.7-1.4-3.2-3.8-3.2z"/><circle cx="12" cy="16.4" r="1.3"/><path d="M10.6 19.8h2.8"/></svg></button>
             <button class="ic mode" type="button" data-s="pure" aria-label="Pure tone (sine wave)" title="Pure tone"><svg viewBox="0 0 24 24"><path d="M2 12c1.8-6.5 4.2-6.5 6 0s4.2 6.5 6 0 4.2-6.5 6 0 1.6 3.2 2 3"/></svg></button>
       <button class="ic midib" type="button" id="midiBtn" aria-pressed="false" title="Play the piano from your MIDI keyboard"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M7 5v8.5M12 5v8.5M17 5v8.5M2.5 13.5h19"/></svg><span>MIDI</span></button>
+      <button class="ic midib" type="button" id="kbBtn" aria-pressed="false" title="Play notes from your computer keyboard (M): A–’ notes, Z/X semitone, Shift+Z/X octave, C/V velocity"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M7.5 14h9"/></svg><span>KEYS</span></button>
     </div></div>
   <div class="kb"><svg id="kb" role="img" aria-label="Keyboard showing the current five notes"></svg></div>
+  <div class="kbmap" id="kbMap" hidden></div>
   <div class="go">
     <button id="playBtn" class="ic big" type="button" aria-label="Start" title="Start (space)"></button>
     <button id="resetBtn" class="ic" type="button" aria-label="Back to start note" title="Back to start note"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button>
@@ -515,6 +550,7 @@ body.big .player{padding:26px;gap:20px}body.big .key{font-size:clamp(30px,2.3vw,
 <style>.credit{padding:0 max(4vw,16px) 30px;font-size:13px;color:var(--mute)}.credit a{color:inherit}</style>
 
 <script>
+function isTyping(){const a=document.activeElement;if(!a)return false;if(a.isContentEditable||a.tagName==='TEXTAREA'||a.tagName==='SELECT')return true;return a.tagName==='INPUT'&&!/^(checkbox|radio|range|button|submit|color)$/i.test(a.type)}
 {
 const NAMES=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
 const MAJ=[0,2,4,5,7,9,11,12,14]; // major scale degrees 1–9 (8 = octave, 9 = the 2nd above it)
@@ -669,9 +705,10 @@ setTimeout(lookupTitles,300);
 let thBusy=false;
 let thHome=null;
 function thPlayer(on){const pl=document.querySelector('.player');if(!pl)return;const ph=pl.querySelector('.ph'),tt=ph?.querySelector('.tempoTop'),go=pl.querySelector('.go'),snd=pl.querySelector('.sounds'),st=$('status'),kb=pl.querySelector('.kb');
-  if(on&&!thHome&&ph&&tt&&go&&snd&&st&&kb){thHome=[go,snd,st].map(n=>[n,n.parentNode,n.nextSibling]);ph.insertBefore(go,tt);ph.insertBefore(snd,tt);kb.after(st)}
+  const au=document.querySelector('.nowbar .auto'),vm=document.querySelector('.nowbar .vmode');
+  if(on&&!thHome&&ph&&tt&&go&&snd&&st&&kb&&au&&vm){thHome=[go,snd,st,au].map(n=>[n,n.parentNode,n.nextSibling]);ph.insertBefore(go,tt);ph.insertBefore(snd,tt);kb.after(st);vm.appendChild(au)}
   else if(!on&&thHome){thHome.forEach(([n,par,nx])=>par.insertBefore(n,nx&&nx.parentNode===par?nx:null));thHome=null}}
-function thApply(on){thPlayer(on);document.body.classList.toggle('theater',on);store.set('vw.theater',on);if(on&&document.body.classList.contains('thpitch'))tpApply(false);
+function thApply(on){thPlayer(on);document.body.classList.toggle('theater',on);if(kbArgs)requestAnimationFrame(()=>drawKb(...kbArgs));store.set('vw.theater',on);if(on&&document.body.classList.contains('thpitch'))tpApply(false);
   const b=$('theaterBtn');b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Regular':'Theater';
   b.title=on?'Back to the regular view (T)':'Theater mode (T)';
   window.dispatchEvent(new Event('resize'))}
@@ -720,7 +757,7 @@ function renderSpeeds(){const off=yt&&!canSpeed();
   $('speeds').innerHTML='<span class="k">Speed</span>'+SPEEDS.map(v=>`<button type="button" data-speed="${v}" aria-pressed="${v===vSpeed}"${off?' disabled':''}>${v}×</button>`).join('')+(off?'<span class="k">Speed control isn’t available in this player</span>':'')}
 function setSpeed(v){vSpeed=v;store.set('vw.speed',v);applySpeed();renderSpeeds()}
 $('speeds').addEventListener('click',e=>{const b=e.target.closest('[data-speed]');if(b&&!b.disabled)setSpeed(+b.dataset.speed)});
-document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||$('vid').hidden)return;const i=SPEEDS.indexOf(vSpeed);
+document.addEventListener('keydown',e=>{if(isTyping()||$('vid').hidden)return;const i=SPEEDS.indexOf(vSpeed);
   if(e.key==='['&&i>0){e.preventDefault();setSpeed(SPEEDS[i-1])}else if(e.key===']'&&i<SPEEDS.length-1){e.preventDefault();setSpeed(SPEEDS[i+1])}});
 renderSpeeds();
 // Notes panel: the video's note, the group's note, and this clip's note, whichever exist.
@@ -899,13 +936,16 @@ function paintKey(r,deg,chord){
   $('tiles').innerHTML=sc.map((o,i)=>`<div class="tile${pd.includes(i+1)?'':' off'}${deg===i+1||(chord&&chordDegs().includes(i+1))?' hit':''}">${nn(r+o)}</div>`).join('');
   $('rep').textContent=playing?`Round ${reps+1}`:'';
   drawKb(r,deg,chord,sc)}
-function drawKb(r,deg,chord,sc=MAJ.slice(0,5)){kbArgs=[r,deg,chord,sc];const s=$('kb'),W=s.clientWidth||600,H=s.clientHeight||86;
+function drawKb(r,deg,chord,sc=MAJ.slice(0,5)){kbArgs=[r,deg,chord,sc];const thLabels=document.body.classList.contains('theater'),s=$('kb'),W=s.clientWidth||600,H=s.clientHeight||86;
   const lo=Math.max(24,Math.min(r,cfg.start)-5),hi=Math.min(108,Math.max(r+MAJ[Math.min(8,Math.max(4,...(curPat().phrases?curPat().phrases.flat():curPat().deg))-1)],cfg.top+7)+4);
   const white=[];for(let m=lo;m<=hi;m++)if(![1,3,6,8,10].includes(m%12))white.push(m);
   const w=W/white.length,cur=new Set(sc.map(o=>r+o)),act=new Set(chord?chordDegs().map(d=>r+MAJ[d-1]):deg?[r+MAJ[deg-1]]:[]);
   let h='';white.forEach((m,i)=>{const on=cur.has(m);h+=`<rect x="${i*w+1}" y="0" width="${w-2}" height="${H}" rx="3" fill="${midiDown.has(m)?'#9b6bff':act.has(m)?'#ff6b4a':on?'#9fe3e6':'#f4fbfb'}"/>`;
-    if(m%12===0&&w>14)h+=`<text x="${i*w+w/2}" y="${H-8}" font-size="10" text-anchor="middle" fill="#44686b" font-family="Manrope">${nn(m)}</text>`});
-  white.forEach((m,i)=>{const b=m+1;if(b<=hi&&[1,3,6,8,10].includes(b%12)){const on=cur.has(b);h+=`<rect x="${(i+1)*w-w*.3}" y="0" width="${w*.6}" height="${H*.6}" rx="2" fill="${midiDown.has(b)?'#9b6bff':act.has(b)?'#ff6b4a':on?'#3fb6bd':'#0d2224'}"/>`}});
+    const fs=Math.max(8,Math.min(12.5,w*.42));
+    if(thLabels&&(on||act.has(m)||midiDown.has(m)))h+=`<text x="${i*w+w/2}" y="${H-7}" font-size="${fs}" font-weight="800" text-anchor="middle" fill="${act.has(m)||midiDown.has(m)?'#fff':'#0b4249'}" font-family="Archivo,sans-serif">${nn(m)}</text>`;
+    else if(m%12===0&&w>14)h+=thLabels?`<text x="${i*w+w/2}" y="${H-7}" font-size="${Math.max(8,fs-1.5)}" font-weight="700" text-anchor="middle" fill="#6d9195" font-family="Archivo,sans-serif">${nn(m)}</text>`:`<text x="${i*w+w/2}" y="${H-8}" font-size="10" text-anchor="middle" fill="#44686b" font-family="Manrope">${nn(m)}</text>`});
+  white.forEach((m,i)=>{const b=m+1;if(b<=hi&&[1,3,6,8,10].includes(b%12)){const on=cur.has(b);h+=`<rect x="${(i+1)*w-w*.3}" y="0" width="${w*.6}" height="${H*.6}" rx="2" fill="${midiDown.has(b)?'#9b6bff':act.has(b)?'#ff6b4a':on?'#3fb6bd':'#0d2224'}"/>`;
+      if(thLabels&&(on||act.has(b)||midiDown.has(b))&&w>13)h+=`<text x="${(i+1)*w}" y="${H*.6-5}" font-size="${Math.max(7,Math.min(10,w*.3))}" font-weight="800" text-anchor="middle" fill="#fff" font-family="Archivo,sans-serif">${nn(b).replace(/\d+$/,'')}</text>`}});
   s.innerHTML=h}
 new ResizeObserver(()=>paintKey(root,null,false)).observe($('kb'));
 function start(){
@@ -972,7 +1012,7 @@ $('bpmBig').closest('.bpmBig').addEventListener('dblclick',()=>{const h=$('bpmBi
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();finish(true)}else if(e.key==='Escape'){e.preventDefault();finish(false)}e.stopPropagation()});
   inp.addEventListener('blur',()=>finish(true))});
 document.querySelectorAll('[data-tap]').forEach(b=>b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}}));
-document.addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+document.addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||isTyping())return;
   if(e.key==='b'||e.key==='B'){e.preventDefault();tap()}                                       // B: tap tempo (beat)
   else if((e.key==='t'||e.key==='T')&&innerWidth>=901){e.preventDefault();setTheater(!document.body.classList.contains('theater'))}}); // T: theater mode
 $('octs').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)setStart(12*(+b.dataset.o+1))});
@@ -1189,6 +1229,27 @@ async function midiConnect(auto){
   if(!auto&&SETS[cfg.sound]&&!loading[cfg.sound])loadSet(cfg.sound)}
 function midiDisconnect(){if(midiAcc){[...midiAcc.inputs.values()].forEach(i=>i.onmidimessage=null);midiAcc.onstatechange=null}midiAcc=null;allOff();store.set('vw.midi',0);
   $('midiBtn').setAttribute('aria-pressed','false');$('midiBtn').title='Play the piano from your MIDI keyboard';if(!playing)$('status').textContent='MIDI keyboard disconnected.'}
+// ---- Computer keyboard as a piano, like Ableton's (M): A-row white keys, W/E/T/Y/U/O/P black, Z/X octave, C/V velocity ----
+const KMAP={a:0,w:1,s:2,e:3,d:4,f:5,t:6,g:7,y:8,h:9,u:10,j:11,k:12,o:13,l:14,p:15,';':16,"'":17};
+const KWHITE=['a','s','d','f','g','h','j','k','l',';',"'"],KBLACK={w:0,e:1,t:3,y:4,u:5,o:7,p:8};// black key sits after white key index
+let kbOn=false,kbTr=store.get('vw.kbTr',0),kbVel=store.get('vw.kbVel',100);const kbHeld=new Map();
+const kbBase=()=>60+kbTr;
+function kbLegend(flash){const m=$('kbMap');if(!kbOn){m.hidden=true;return}m.hidden=false;const b=kbBase(),lab=k=>esc(nn(b+KMAP[k]).replace(/\d+$/,''));
+  const held=new Set(kbHeld.keys());
+  m.innerHTML=`<div class="kbkeys">${KWHITE.map((k,i)=>`<kbd class="${held.has(k)?'on':''}" style="grid-row:2;grid-column:${2*i+1}/span 2">${k.toUpperCase()}<small>${lab(k)}</small></kbd>`).join('')}${Object.entries(KBLACK).map(([k,i])=>`<kbd class="blk${held.has(k)?' on':''}" style="grid-row:1;grid-column:${2*i+2}/span 2">${k.toUpperCase()}<small>${lab(k)}</small></kbd>`).join('')}</div>
+    <div class="kbctl"><span><kbd>Z</kbd><kbd>X</kbd> Semitone · <kbd>⇧Z</kbd><kbd>⇧X</kbd> Octave <b class="${flash==='oct'?'flash':''}">${esc(nn(b))}–${esc(nn(b+17))}</b></span><span><kbd>C</kbd><kbd>V</kbd> Velocity <b class="${flash==='vel'?'flash':''}">${kbVel}</b></span><span><kbd>M</kbd> Keys off</span></div>`}
+function kbRelease(){kbHeld.forEach(m=>noteOff(m));kbHeld.clear()}
+function setKbOn(on){kbOn=on;if(!on)kbRelease();const b=$('kbBtn');b.setAttribute('aria-pressed',on);kbLegend();
+  if(!playing)$('status').textContent=on?'Computer keyboard on: A to ’ play notes, Z/X semitone, Shift+Z/X octave, C/V velocity. M turns it off.':'Computer keyboard off.'}
+window.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||isTyping())return;const k=e.key.length===1?e.key.toLowerCase():e.key;
+  if(k==='m'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)setKbOn(!kbOn);return}
+  if(!kbOn)return;
+  if(k in KMAP){e.preventDefault();e.stopImmediatePropagation();if(e.repeat||kbHeld.has(k))return;const m=kbBase()+KMAP[k];if(m>127)return;kbHeld.set(k,m);noteOn(m,kbVel);kbLegend();return}
+  if(k==='z'||k==='x'){e.preventDefault();e.stopImmediatePropagation();const st=(k==='x'?1:-1)*(e.shiftKey?12:1);kbTr=Math.max(-48,Math.min(48,kbTr+st));store.set('vw.kbTr',kbTr);kbLegend('oct');return}
+  if(k==='c'||k==='v'){e.preventDefault();e.stopImmediatePropagation();kbVel=k==='v'?Math.min(127,kbVel+20):Math.max(1,kbVel-20);if(kbVel===121)kbVel=127;store.set('vw.kbVel',kbVel);kbLegend('vel');return}},true);
+window.addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(kbHeld.has(k)){noteOff(kbHeld.get(k));kbHeld.delete(k);kbLegend()}},true);
+window.addEventListener('blur',()=>{if(kbHeld.size){kbRelease();kbLegend()}});
+$('kbBtn').addEventListener('click',()=>setKbOn(!kbOn));
 $('midiBtn').addEventListener('click',()=>midiAcc?midiDisconnect():midiConnect(false));
 (async()=>{let st='prompt';try{st=(await navigator.permissions.query({name:'midi'})).state}catch{}
   if(store.get('vw.midi',0)===1&&st!=='denied'||st==='granted'&&store.get('vw.midi',null)!==0)midiConnect(true)})();
