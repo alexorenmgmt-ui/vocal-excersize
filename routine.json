@@ -1205,6 +1205,61 @@
       "vtitle": "Singing Placement Techniques"
     },
     {
+      "uid": "ff0",
+      "lesson": "Resonance",
+      "label": "Why you hate your recorded voice",
+      "id": "u7D5xQjBQMU",
+      "start": 0,
+      "end": 70,
+      "note": "",
+      "vtitle": "Hate The Sound Of Your Singing Voice? Do This!"
+    },
+    {
+      "uid": "ff1",
+      "lesson": "Resonance",
+      "label": "Step 1: Find it",
+      "id": "u7D5xQjBQMU",
+      "start": 70,
+      "end": 164,
+      "note": ""
+    },
+    {
+      "uid": "ff2",
+      "lesson": "Resonance",
+      "label": "Step 2: Free it",
+      "id": "u7D5xQjBQMU",
+      "start": 164,
+      "end": 300,
+      "note": ""
+    },
+    {
+      "uid": "ff3",
+      "lesson": "Resonance",
+      "label": "Step 3: Fill it",
+      "id": "u7D5xQjBQMU",
+      "start": 300,
+      "end": 431,
+      "note": ""
+    },
+    {
+      "uid": "ff4",
+      "lesson": "Resonance",
+      "label": "Step 4: Form it",
+      "id": "u7D5xQjBQMU",
+      "start": 431,
+      "end": 522,
+      "note": ""
+    },
+    {
+      "uid": "ff5",
+      "lesson": "Resonance",
+      "label": "Step 5: Face it, and the 5 F’s recap",
+      "id": "u7D5xQjBQMU",
+      "start": 522,
+      "end": null,
+      "note": ""
+    },
+    {
       "uid": "t1",
       "lesson": "Tongue",
       "label": "The tongue: where tension often begins in singing",
@@ -2159,6 +2214,64 @@
       "end": null,
       "note": "",
       "parent": "bh3"
+    },
+    {
+      "uid": "on0",
+      "lesson": "Vocal Onset",
+      "label": "Onset explained",
+      "id": "OQXq_dItefI",
+      "start": 0,
+      "end": 221,
+      "note": "",
+      "vtitle": "Your Voice Isn’t Weak. You’re Starting Notes Wrong"
+    },
+    {
+      "uid": "on0a",
+      "lesson": "Vocal Onset",
+      "label": "Intro to vocal onset",
+      "id": "OQXq_dItefI",
+      "start": 0,
+      "end": 57,
+      "note": "",
+      "parent": "on0"
+    },
+    {
+      "uid": "on0b",
+      "lesson": "Vocal Onset",
+      "label": "The three types of onset",
+      "id": "OQXq_dItefI",
+      "start": 57,
+      "end": 153,
+      "note": "",
+      "parent": "on0"
+    },
+    {
+      "uid": "on0c",
+      "lesson": "Vocal Onset",
+      "label": "Hearing the difference",
+      "id": "OQXq_dItefI",
+      "start": 153,
+      "end": 221,
+      "note": "",
+      "parent": "on0"
+    },
+    {
+      "uid": "on1",
+      "lesson": "Vocal Onset",
+      "label": "Balanced onset exercise",
+      "id": "OQXq_dItefI",
+      "start": 221,
+      "end": 383,
+      "note": ""
+    },
+    {
+      "uid": "on2",
+      "lesson": "Vocal Onset",
+      "label": "Applying it to a song in three steps",
+      "id": "OQXq_dItefI",
+      "start": 383,
+      "end": 532,
+      "note": ""
     },
     {
       "uid": "w1",
