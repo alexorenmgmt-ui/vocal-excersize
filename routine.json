@@ -2023,6 +2023,93 @@
       "note": ""
     },
     {
+      "uid": "pl0",
+      "lesson": "Strength Training",
+      "label": "Why pushing backfires",
+      "id": "VKOWINh9HMs",
+      "start": 0,
+      "end": 249,
+      "note": "",
+      "vtitle": "Pushing Less Will Make You Sound More Powerful"
+    },
+    {
+      "uid": "pl0a",
+      "lesson": "Strength Training",
+      "label": "Pushing at the top",
+      "id": "VKOWINh9HMs",
+      "start": 0,
+      "end": 71,
+      "note": "",
+      "parent": "pl0"
+    },
+    {
+      "uid": "pl0b",
+      "lesson": "Strength Training",
+      "label": "A student who strained at the top",
+      "id": "VKOWINh9HMs",
+      "start": 71,
+      "end": 123,
+      "note": "",
+      "parent": "pl0"
+    },
+    {
+      "uid": "pl0c",
+      "lesson": "Strength Training",
+      "label": "The 80% rule",
+      "id": "VKOWINh9HMs",
+      "start": 123,
+      "end": 147,
+      "note": "",
+      "parent": "pl0"
+    },
+    {
+      "uid": "pl0d",
+      "lesson": "Strength Training",
+      "label": "Where volume comes from",
+      "id": "VKOWINh9HMs",
+      "start": 147,
+      "end": 184,
+      "note": "",
+      "parent": "pl0"
+    },
+    {
+      "uid": "pl0e",
+      "lesson": "Strength Training",
+      "label": "Why pushing makes your voice crack",
+      "id": "VKOWINh9HMs",
+      "start": 184,
+      "end": 249,
+      "note": "",
+      "parent": "pl0"
+    },
+    {
+      "uid": "pl1",
+      "lesson": "Strength Training",
+      "label": "What 80% feels like",
+      "id": "VKOWINh9HMs",
+      "start": 249,
+      "end": 305,
+      "note": ""
+    },
+    {
+      "uid": "pl2",
+      "lesson": "Strength Training",
+      "label": "Add volume with your whole body",
+      "id": "VKOWINh9HMs",
+      "start": 305,
+      "end": 361,
+      "note": ""
+    },
+    {
+      "uid": "pl3",
+      "lesson": "Strength Training",
+      "label": "Add more power without straining (and pulling back)",
+      "id": "VKOWINh9HMs",
+      "start": 361,
+      "end": null,
+      "note": ""
+    },
+    {
       "uid": "o1",
       "lesson": "Vocal Onset",
       "label": "Vocal onset: intro and explanation",
